@@ -1,0 +1,26 @@
+# Product development lifecycle
+
+This directory is the product's living record from discovery through iteration. Work through the stages in order, while revisiting earlier decisions when evidence changes.
+
+| Stage | Primary document | Purpose |
+| --- | --- | --- |
+| `01-ideation-discovery` | `IdeationDiscovery.md` | Establish the problem, users, evidence, and opportunity |
+| `02-product-definition` | `product-definition.md` | Define scope, outcomes, requirements, and constraints |
+| `03-solution-design` | `solution-design.md` | Describe the experience, system design, data, and trade-offs |
+| `04-delivery-planning` | `delivery-plan.md` | Break the solution into milestones, dependencies, and risks |
+| `05-implementation` | `implementation-notes.md` | Record implementation decisions and deviations from the design |
+| `06-validation` | `validation-report.md` | Verify usability, behavior, quality, and release readiness |
+| `07-launch` | `launch-plan.md` | Coordinate rollout, operations, communication, and rollback |
+| `08-measurement-iteration` | `iteration-report.md` | Measure outcomes and decide what to improve, retain, or stop |
+
+## How agents should use these folders
+
+1. Read the nearest `AGENTS.md` before creating or updating a stage document.
+2. Read completed documents from earlier stages and cite their relevant decisions.
+3. Use evidence from the repository; label assumptions, unknowns, and proposals explicitly.
+4. Ask only for decisions that materially change the document. Otherwise, make a reasonable assumption and mark it.
+5. Update an existing primary document instead of creating competing versions.
+6. Preserve traceability: requirements should connect to discovery evidence, implementation to design, and measurements to success metrics.
+7. Do not mark a stage complete while its exit criteria remain unresolved. Record open questions and the next owner/action.
+
+The lifecycle is not strictly one-way. New validation or production evidence may require updates to earlier documents.

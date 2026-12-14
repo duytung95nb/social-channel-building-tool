@@ -1,0 +1,49 @@
+# Repository agent guide
+
+## Purpose
+
+Maintain this repository's product documentation as a living product-development record. For every prompt, determine whether the requested work creates, changes, validates, launches, or measures a product decision. If it does, create or update the corresponding document under `docs/` as part of the task.
+
+Do not create documentation merely to restate a trivial code edit. Update it when the repository's product truth, scope, design, delivery status, behavior, readiness, rollout, or measured outcome changes.
+
+## Documentation workflow
+
+1. Read `docs/README.md` to identify the lifecycle stage and primary document.
+2. Read the `AGENTS.md` inside that stage before writing.
+3. Read relevant earlier-stage documents and repository evidence.
+4. Update the stage's primary document. Create it using the filename in `docs/README.md` if it does not exist.
+5. Propagate material changes downstream or flag downstream documents that are now stale.
+6. Summarize which documents were created or updated when handing the task back.
+
+## Stage routing
+
+- Problem research, users, workflows, evidence, opportunities, or hypotheses → `docs/01-ideation-discovery/`
+- Goals, scope, requirements, metrics, acceptance criteria, or non-goals → `docs/02-product-definition/`
+- UX flows, architecture, data, interfaces, security, or technical trade-offs → `docs/03-solution-design/`
+- Milestones, sequencing, dependencies, estimates, ownership, or delivery risks → `docs/04-delivery-planning/`
+- Implemented behavior, consequential code decisions, migrations, deviations, or known limitations → `docs/05-implementation/`
+- Test evidence, usability findings, defects, quality, or release readiness → `docs/06-validation/`
+- Rollout, deployment, monitoring, support, communication, or rollback → `docs/07-launch/`
+- Production metrics, feedback, costs, incidents, experiments, or iteration decisions → `docs/08-measurement-iteration/`
+
+A prompt may affect more than one stage. Update each materially affected document, but avoid duplicating the same content across stages.
+
+## Documentation standards
+
+- Prefer updating the canonical document over creating alternate versions.
+- Separate verified facts from assumptions, proposals, and open questions.
+- Base claims on repository evidence or explicit user input; never invent research, metrics, test results, or implementation status.
+- Preserve traceability from discovery evidence → requirements → design → implementation → validation → launch → outcomes.
+- Use stable requirement or decision IDs when cross-stage references need them.
+- Make requirements and exit criteria observable and testable.
+- Record meaningful contradictions and changed decisions instead of silently rewriting history.
+- Keep documents concise, current, and useful to the next agent.
+
+## Source documents
+
+The current process and discovery evidence are in:
+
+- `docs/01-ideation-discovery/CreateProductProcess.md`
+- `docs/01-ideation-discovery/IdeationDiscovery.md`
+
+Treat those copies as canonical for documentation work.
