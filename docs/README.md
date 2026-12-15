@@ -24,3 +24,18 @@ This directory is the product's living record from discovery through iteration. 
 7. Do not mark a stage complete while its exit criteria remain unresolved. Record open questions and the next owner/action.
 
 The lifecycle is not strictly one-way. New validation or production evidence may require updates to earlier documents.
+
+## Run the lifecycle with Cursor
+
+Use Node.js 22.13 or later and set `CURSOR_API_KEY` in your environment using a [Cursor API key](https://cursor.com/dashboard/integrations). From an interactive terminal:
+
+```sh
+npm ci
+npm run lifecycle
+```
+
+By default the CLI starts at discovery. To start at a later stage, or return to a stopped stage after resolving its blockers, run `npm run lifecycle -- --from 03` (or use the full folder name). Starting later is an explicit choice; it does not mark earlier stages approved. Set `CURSOR_MODEL` to override the default `composer-2.5` model.
+
+For each stage, a local Cursor coordinator delegates the document update to a `stage-writer` subagent using that folder's `AGENTS.md`. The SDK `AskQuestion` tool submits exit evidence or blockers. After a successful run, open the primary document and review it against the guide, then type `approve` to advance or `stop` to keep the draft and exit. A blocked stage stops without requesting approval. The CLI does not store approvals between runs, and its agents are tasked with updating documentation only; they do not carry out the implementation, validation, or rollout they describe.
+
+Run `npm test` and `npm run typecheck` to check the workflow without a Cursor API key.

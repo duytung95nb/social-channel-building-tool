@@ -2,7 +2,7 @@
 
 ## Mission
 
-Create or maintain `ideation-discovery.md`. Establish that a valuable, specific problem exists before defining a solution.
+Create or maintain `IdeationDiscovery.md`. Establish that a valuable, specific problem exists before defining a solution.
 
 ## Inputs to inspect
 
