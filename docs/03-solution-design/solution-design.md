@@ -1,8 +1,10 @@
 # Solution design — static web app with AppSync
 
-Source: [`product-definition.md`](../02-product-definition/product-definition.md) (draft), with evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
+Source: [`product-definition.md`](../02-product-definition/product-definition.md) (initial carousel release approved 2026-12-15), with evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
 
-Status: **draft**. Scope is the initial release (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09, AC-01–AC-14). Next and Later requirements only shape the stored data and extension points (section 9).
+Status: **draft**. This is the hosted enhancement after the [Electron MVP](mvp-local.md) (D-28). It covers the full initial release (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09, AC-01–AC-14). Next and Later requirements only shape the stored data and extension points (section 9).
+
+[D-30–D-34](../02-product-definition/product-definition.md#desktop-mvp-review) distinguish desktop sign-off from hosted acceptance. The enhancement must demonstrate the cross-operator portions of AC-02, AC-04, AC-05, AC-11, AC-12 and AC-14. The first-launch folder check is desktop-only; hosted filing still requires a linked private repository.
 
 Revised 2026-12-15 to follow D-25, D-26, and D-27. The API is AWS AppSync (SD-02). Any Google account can sign in (SD-06). Generation is **Generating script**, then **Generating slides**. In-app jobs stay for 30 days after Accepted or Dropped, and the UI shows that date.
 
@@ -38,7 +40,7 @@ A static single-page app (SPA), with a Vietnamese interface, is hosted on Cloudf
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | FR-01, NFR-05, M9, AC-05                 | Every job query is filtered by `ownerId` of the Google caller. Another operator’s job is not returned. Any Google account can sign in and is created on first use (D-25).         | 3, 6    |
 | FR-02, FR-03, FR-04, D-23, AC-14         | `products`, `characters`, `styles` collections with `createdBy`. Product type is free text. Many styles per operator. Readable by both, writable by the creator.                       | 4, 6    |
-| FR-05                                    | One brief schema shared by client and API. Topic, product, character, format `carousel` required. Style resolves to the operator’s own default when none is picked.                    | 2, 5    |
+| FR-05, D-31                              | A carousel requires a topic, product, character and one style. A new operator can create the style in the first brief; imported styles are available for selection. | 2, 5 |
 | FR-06, NFR-03, AC-02                     | On submit the API copies product, character, style, and the loaded patterns and lessons into `job.snapshot`. Lock images are content-addressed and never overwritten.                  | 4       |
 | FR-07, NFR-04, NG10, D-21                | Pipeline `script` step (Claude, SOP carousel template, versioned) → `render` steps (OpenAI image edits with lock references). No fixed slide count.                                    | 5       |
 | FR-08, D-08, D-27                        | `scriptApproval` flag. The job is **Generating script** until the script exists. Opt-in stops at **Awaiting script approval**. Approve, or a default brief with no stop, then shows **Generating slides**. | 2, 4    |
@@ -70,12 +72,12 @@ Screens, in Vietnamese by default: **Hàng đợi** (queue), **Brief mới** (ne
 
 1. **Brief mới**: topic (free Vietnamese text), product picker, character picker, style picker, optional pattern note and source link, and a “duyệt kịch bản trước” (approve script first) toggle, off by default.
    - Each picker opens on **Của tôi** (mine). A second tab lists other operators’ records with a creator badge. Picking from it applies that record to this brief only (FR-45).
-   - Style: pick a stored style or **Tạo phong cách mới** (create new style), which saves a new style owned by this operator and applies it (D-23).
+   - Style: with no saved styles, use **Tạo phong cách mới** in the first brief to save and apply one. Subsequent briefs can select it from the list or create another (D-23, D-31). Existing operators can reuse imported styles; explicit selection of another operator’s style still follows D-16.
    - Patterns and lessons: the operator’s own active records are listed as “sẽ được dùng” (will be loaded). The operator can add the other operator’s records to this brief (FR-19, FR-44). The operator can also archive their own record in the library to stop it loading by default (OD-07).
 2. Submit. The API validates, resolves context, writes the job with its snapshot, and starts a `generate` run. The job appears in the queue as **Generating script** (Đang viết kịch bản). The operator can brief the next job right away (FR-11).
 3. If script approval is on: when the script is ready the job moves to **Awaiting script approval** and shows the slide-by-slide script. **Duyệt** (approve) moves the job to **Generating slides** (Đang tạo slide) and starts a render run. **Gửi lại** (send back) needs a reason and an optional note, returns the job to **Generating script**, and regenerates the script. **Bỏ** (drop) needs a reason.
 4. If script approval is off: when the script step finishes, the job moves straight to **Generating slides** and the same run renders the slides. There is no approval stop (D-27, FR-08).
-5. Rendering finishes, and the job moves to **Needs review**. The contact sheet shows ordered slides with the on-slide text and caption.
+5. Rendering finishes, and the job moves to **Needs review**. The operator manually reviews the ordered slides, on-slide text and caption. The automated visual checker remains Next (D-34).
 6. The operator chooses one of:
    - **Chấp nhận** (accept). The job becomes **Accepted**, and filing shows “Đang lưu…” until the output commit lands, then “Đã lưu”, with a link to the file in GitHub.
    - Select one or more slides, then **Tạo lại** (regenerate). A reason is required and a correction note is optional. The job moves to **Regenerating**, then back to **Needs review**. Unmarked slides are unchanged.
@@ -270,7 +272,7 @@ Live updates use the AppSync subscription, not a poll. The event carries only id
 `resolveBriefContext(operatorId, brief)`:
 
 1. Product and character: the IDs the brief names. Each must exist and not be archived, and may have any creator (FR-45). Missing either one rejects the brief (FR-05).
-2. Style: `brief.styleId` if given (any creator). Otherwise the operator’s `defaultStyleId`. If the operator has no style, the brief is rejected with “chọn hoặc tạo phong cách” (pick or create a style).
+2. Style: use an active `brief.styleId` (any creator), including the result of inline creation (D-31). If omitted, use the operator’s active `defaultStyleId` when available. If no active style resolves, prompt “chọn hoặc tạo phong cách” (pick or create a style) before generation.
 3. Patterns: all of the operator’s own `approved` patterns, plus `brief.selectedPatternIds` (other operator’s, approved only). Empty is allowed (D-04).
 4. Lessons: all of the operator’s own `active` lessons, plus `brief.selectedLessonIds`. Empty is allowed.
 5. Each resolved record is copied into `job.snapshot` with `origin` (`own` or `selected`) and `createdBy`. Nothing is written back to the selector’s defaults.
@@ -461,7 +463,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 
 ## 9. Migration or compatibility considerations
 
-- **Greenfield.** No existing system or data. The first Google sign-in creates the operator (D-25). That person enters products, characters, and styles through the library, uploads existing pack shots and face references once, and links a private GitHub repo in settings before the first accept.
+- **New operator.** The first Google sign-in creates the operator (D-25). A new operator enters products, characters, and styles through the library, uploads existing pack shots and face references once, and links a private GitHub repo in settings before the first accept. Operators arriving from the [desktop MVP](mvp-local.md#9-migration-or-compatibility-considerations) may already have local data; see [OD-24–OD-26](#open-decisions).
 - **SOP continuity (NG10, NFR-04).** The first prompt template is a faithful structured version of the SOP carousel message. Changing a template is a product change and is recorded in `product-definition.md` before it ships. Templates are versioned files, and each job records the version it used.
 - **Model retirement.** Model IDs are configuration, pinned to dated snapshots where the provider offers them. A model change is tested on fixture briefs before the config switch.
 - **Output store switch (OD-06).** Filing goes through an `OutputStore` interface with two implementations, `GitHubRepoStore` (default) and `R2Store` (`output/{operatorId}/…`). Repo rotation or a move to R2 is a configuration change. `job.output` records which store holds each piece.
@@ -500,6 +502,13 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 | OD-06 | When an output repo nears 1 GB: rotate repos per quarter (`…-2027q1`), or switch filing to R2 and keep Git for `meta.json` only?                                                                                                                                                                                            | Operators. Decide before the first repo reaches 800 MB. | FR-12 at volume                |
 | OD-08 | Will the studio’s shared OpenAI organization (D-29) be at Launch tier (150 images a minute) before AC-06, or accept slower runs on Build tier (20 a minute)?                                                                                                                                                                | Operators, VAL-06                                       | AC-06 timing, not pass or fail |
 | OD-10 | At the proposed target, D-26 already deletes in-app jobs after 30 days. When the database reaches 300 MB, move Atlas to a paid tier, which also enables a private network path?                                                                                                                                                               | Revisit when the database reaches 300 MB                | Next scope                     |
+
+**Questions raised by the desktop MVP review.** These gate the enhancement, not the local build.
+
+- **OD-24 — Import mapping (D-28, SD-04, SD-05).** How does a repeat import map local profile IDs to the Google operator without duplicating records or changing authorship? The hosted schema uses `billing.mode = operator` and two model fields; the MVP uses `studio-manual`, per-step models and quality, pin ranks and `regenerationCommands`. Engineering: document the mapping and round-trip a fixture twice, including an accepted folder whose local job was deleted. Local credentials and diagnostic logs stay excluded.
+- **OD-25 — Visibility on import (D-16, D-25, FR-01).** How will operators review which previously local records, including face images, become visible to every signed-in account? Which lesson provenance fields must stay private with the source job and its correction notes? Trân and Trúc: confirm the import preview and permissions before migration; Engineering: test with a second account.
+- **OD-26 — Retention on import (D-26, FR-12).** For an already accepted or dropped local job older than 30 days, what is imported and which date drives removal? D-26 uses acceptance or drop; §4 starts the accepted clock at successful filing. Product and Engineering: agree on the date shown for late filing and old imports, and test that the durable output survives cleanup.
+- **OD-27 — Shared context (D-16, AC-11, AC-12).** §5 still says “all” own records while OD-07 adopts the bounded set from SD-24. How do explicitly selected records compete with pinned defaults if the combined budget is full? Engineering: extend the [local overflow case, OD-18](mvp-local.md#open-decisions-that-still-affect-phase-1) to verify the preview and snapshot include the selection or the brief reports a conflict.
 
 Resolved shared decisions (2026-12-15, detailed in [`mvp-local.md`](mvp-local.md) SD-21–SD-24, SD-26):
 
@@ -541,6 +550,6 @@ Exit is **not met**.
 
 Met: every in-scope requirement (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09) has a design path, including D-25 (any Google account), D-26 (30-day in-app retention shown in the UI), D-27 (Generating script and Generating slides), and D-29 (single studio Anthropic and OpenAI API keys entered manually at setup). Interfaces, data, and the state machine are defined. The API is AppSync (SD-02). Alternatives are evaluated. Each technical risk has a mitigation and a spike.
 
-Unmet: VAL-01, VAL-03, VAL-04, VAL-06, and VAL-07 have not run. (OD-01 through OD-05 and OD-07 are resolved; VAL-04 confirms quality on the chosen defaults.)
+Unmet: VAL-01, VAL-03, VAL-04, VAL-06, and VAL-07 have not run. OD-01 through OD-05 and OD-07 are resolved; VAL-04 checks quality on the chosen defaults. [OD-24–OD-27](#open-decisions) remain open for import and shared context.
 
 Next owner: Engineering (unassigned) for VAL-01–VAL-09; Trân and Trúc for VAL-04 review. Delivery planning has no primary document yet. It can sequence the spikes first, then the slices: Google sign-in and settings → library → brief and pipeline → contact sheet → filing.
