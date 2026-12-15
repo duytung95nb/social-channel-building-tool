@@ -24,13 +24,13 @@ Labels used here:
 | DG-2 | Infrastructure stays inside free tiers at the initial-release volume. Cost at the proposed week target is estimated, not hidden (section 7).                              | User constraint. R2.                                                            |
 | DG-3 | Finished output lands in a free platform the operators can open outside the app. Default: one private Git repository per operator.                                        | User constraint. FR-12, D-18.                                                   |
 | DG-4 | Zero prompt pastes between tools for a carousel.                                                                                                                          | M7, P2.                                                                         |
-| DG-5 | The submitting operator’s records are the default context. The other operator’s records are used only when selected. Their Claude and OpenAI keys pay for their own jobs. | D-16, D-17, FR-45, FR-46.                                                       |
-| DG-6 | A paid generation that finished is never paid for twice because of an infrastructure retry.                                                                               | FR-46 spends the operator’s money. R2.                                          |
+| DG-5 | The submitting operator’s records are the default context. The other operator’s records are used only when selected. Jobs use the studio’s single Anthropic API key and single OpenAI API key entered manually at setup (D-29). | D-16, D-29, FR-45, FR-46.                                                       |
+| DG-6 | A paid generation that finished is never paid for twice because of an infrastructure retry.                                                                               | FR-46 spends pay-as-you-go studio API budget. R2.                               |
 | DG-7 | Vendor model IDs, prompt templates, and the output store are configuration or versioned files, not code paths.                                                            | Models retire (OpenAI shut down `gpt-image-1` on 2026-10-23, verified). NFR-04. |
 
 ### Architecture in one paragraph
 
-A static single-page app (SPA), with a Vietnamese interface, is hosted on Cloudflare Pages. The browser calls an **AWS AppSync** GraphQL API with a Google ID token. AppSync checks that token and invokes a **Lambda resolver**, which holds authorization rules and talks to **MongoDB Atlas (free cluster)**. AppSync has no MongoDB data source, and the Atlas Data API is end of life, so the resolver is the adapter (verified). Generation runs in a separate **pipeline function**, a Lambda durable function that checkpoints each step. It calls the Anthropic API (script and slide prompts) and the OpenAI Image API (slides) with the job owner’s own keys. It writes images to a private **Cloudflare R2** bucket. On accept, it commits the slides and a `meta.json` file to the creating operator’s private **GitHub output repository**, which that operator links in settings. A scheduled **maintenance function** cleans up, backs up, and catches stuck runs. The pipeline reports progress by an IAM-only AppSync mutation, and the owner’s browser receives it on a subscription.
+A static single-page app (SPA), with a Vietnamese interface, is hosted on Cloudflare Pages. The browser calls an **AWS AppSync** GraphQL API with a Google ID token. AppSync checks that token and invokes a **Lambda resolver**, which holds authorization rules and talks to **MongoDB Atlas (free cluster)**. AppSync has no MongoDB data source, and the Atlas Data API is end of life, so the resolver is the adapter (verified). Generation runs in a separate **pipeline function**, a Lambda durable function that checkpoints each step. It calls the Anthropic API (script and slide prompts) and the OpenAI Image API (slides) with the studio’s single Anthropic API key and single OpenAI API key that each operator enters manually during setup (D-29). It writes images to a private **Cloudflare R2** bucket. On accept, it commits the slides and a `meta.json` file to the creating operator’s private **GitHub output repository**, which that operator links in settings. A scheduled **maintenance function** cleans up, backs up, and catches stuck runs. The pipeline reports progress by an IAM-only AppSync mutation, and the owner’s browser receives it on a subscription.
 
 ### Requirement mapping (initial release)
 
@@ -51,7 +51,7 @@ A static single-page app (SPA), with a Vietnamese interface, is hosted on Cloudf
 | FR-16, NFR-09, D-07, D-12                | Optimistic `revision` per record and a `recordRevisions` log (who, when, which fields), readable by both operators. The creator alone can save.                                        | 4, 6    |
 | FR-18, FR-19, FR-43, FR-44, AC-11, AC-12 | Context resolution: own active patterns and lessons, plus records selected on this brief. Selection is stored on the job only.                                                         | 5       |
 | FR-45, M15, NG12                         | Pickers default to the “mine” tab, and the other operator’s tab is read-only selectable. Selection never changes `createdBy` or the default set.                                       | 2, 5    |
-| FR-46, M16, NG13, D-24, AC-13            | Encrypted per-operator Anthropic and OpenAI keys. The pipeline resolves keys by `job.ownerId`, never by the record creator or the session. `usageEvents` record which key was charged. | 5, 6    |
+| FR-46, M16, NG13, D-29, AC-13            | Single studio Anthropic API key and single studio OpenAI API key, entered manually by each operator in Settings during setup (never bundled in source or SPA), stored encrypted per operator. `usageEvents` records `ownerId` and key fingerprint. | 5, 6    |
 | NFR-01, AC-10                            | Vietnamese UI, Vietnamese prompt templates, UTF-8 throughout. Output paths use an ASCII slug.`                                                                                         | 2, 5    |
 | NFR-07, NFR-08                           | Not claimed by this release (no checker).                                                                                                                                              | 9       |
 
@@ -63,7 +63,7 @@ Screens, in Vietnamese by default: **Hàng đợi** (queue), **Brief mới** (ne
 
 1. The operator signs in with Google. Any Google account is accepted (D-25, SD-06). The first successful call creates that operator’s record from the token’s `sub`, email, and name.
 2. If either API key is missing, the queue shows a banner, and **Brief mới** is disabled with a link to settings.
-3. In settings the operator pastes their Anthropic API key and OpenAI API key. The resolver verifies each with a cheap read call, stores it encrypted, and shows only the last four characters and the verification time.
+3. In settings the operator manually pastes the studio’s single Anthropic API key and single OpenAI API key (D-29; never bundled in the SPA or repo). The resolver verifies each with a cheap read call, stores it encrypted, and shows only the last four characters and the verification time.
 4. Settings also asks the operator to link a private GitHub repository for accepted output. Accept stays unavailable until that link is saved. The same screen states the 30-day in-app retention rule (D-26).
 
 ### Flow B: brief a carousel and clear it (JTBD-1)
@@ -113,8 +113,8 @@ flowchart LR
   API --> SSM["SSM Parameter Store (secrets)"]
   PIPE --> DB
   PIPE --> R2
-  PIPE -->|"owner's key"| ANT["Anthropic Messages API"]
-  PIPE -->|"owner's key"| OAI["OpenAI Image API"]
+  PIPE -->|"manually entered studio key"| ANT["Anthropic Messages API"]
+  PIPE -->|"manually entered studio key"| OAI["OpenAI Image API"]
   PIPE -->|"GitHub App token"| GH[("GitHub: output repo per operator")]
   PIPE -->|"IAM mutation"| AS
   SCHED["EventBridge Scheduler"] --> MAINT["Lambda: maintenance"]
@@ -133,8 +133,8 @@ flowchart LR
 | MongoDB Atlas free cluster            | System of record for operators, catalog, patterns, lessons, jobs, revisions, usage, encrypted credentials.                                                                                                                                                | 512 MB data plus indexes, 100 ops/s, 500 connections, 10 GB in and out per rolling 7 days. Backups only in private preview. Idle free clusters may be deactivated (verified).                                               |
 | Cloudflare R2                         | Catalog lock images (permanent), slide drafts and versions (working set), backups.                                                                                                                                                                        | Free: 10 GB-month, 1M Class A and 10M Class B operations a month, free egress (verified). Standard storage only.                                                                                                            |
 | GitHub output repos                   | One private repo per operator, linked in settings. Accepted carousels as files plus `meta.json`. This is the output folder grouped by operator (D-18). The 30-day rule does not delete these files.                                                       | GitHub recommends repos under 1 GB and strongly under 5 GB, and blocks files over 100 MiB. Git Data API commits blobs, a tree, and a commit, then moves the ref (verified). Size plan: OD-06.                               |
-| Anthropic Messages API                | Script and slide prompts, prompt rewrites on regenerate. Called with the job owner’s key.                                                                                                                                                                 | Model ID is configuration. The method for structured output is chosen in VAL-03.                                                                                                                                            |
-| OpenAI Image API (`/v1/images/edits`) | Slide images from the slide prompt plus reference images (product lock, character, style). Called with the job owner’s key.                                                                                                                               | Accepts up to 16 reference images, `output_format` `jpeg` or `webp` with `output_compression`, returns base64 (verified). Current models include `gpt-image-2.5-flare` and `gpt-image-2.5-sunburst`. Choice is OD-02.       |
+| Anthropic Messages API                | Script and slide prompts, prompt rewrites on regenerate. Called with the studio’s Anthropic API key manually entered by the operator at setup (D-29).                                                                                                    | Model ID is configuration. The method for structured output is chosen in VAL-03.                                                                                                                                            |
+| OpenAI Image API (`/v1/images/edits`) | Slide images from the slide prompt plus reference images (product lock, character, style). Called with the studio’s OpenAI API key manually entered by the operator at setup (D-29).                                                                     | Accepts up to 16 reference images, `output_format` `jpeg` or `webp` with `output_compression`, returns base64 (verified). Current models include `gpt-image-2.5-flare` and `gpt-image-2.5-sunburst`. Choice is OD-02.       |
 | SSM Parameter Store                   | Master encryption key, Mongo URI, GitHub App private key.                                                                                                                                                                                                 | Standard parameters with `SecureString`. Pricing not re-verified here. VAL-08 confirms $0 with the AWS-managed key. The Google client ID lives on the AppSync OpenID Connect config and in the SPA’s public config.          |
 
 Region (proposal): AWS `ap-southeast-1` (Singapore) for AppSync and Lambda, an Atlas free cluster in the same AWS region if offered there (VAL-09), and an Asia-Pacific location hint for R2. The original operators work in Vietnam. Sign-in is open, so the region is a latency choice for that studio, not an account boundary.
@@ -243,7 +243,7 @@ AppSync authorization (verified against the AppSync authorization docs and Googl
 | Operation | Purpose | Rules |
 | --- | --- | --- |
 | `me` | Current operator, including whether an output repo is linked and the retention rule text. | Identity comes from the token. |
-| `setCredential`, `credential`, `deleteCredential` | Set, inspect, or remove own API key. | Set verifies the key upstream before storing. Read returns `configured`, `last4`, `verifiedAt` only. |
+| `setCredential`, `credential`, `deleteCredential` | Manually enter, inspect, or remove the studio’s Anthropic or OpenAI API key for this operator (D-29). | Set verifies the key upstream before storing. Read returns `configured`, `last4`, `verifiedAt` only. |
 | `linkOutputRepo` | Save `owner/name` after the operator installs the GitHub App on that private repo. | The resolver checks the installation can write. Accept is refused until this succeeds. |
 | `records(type, owner: ME \| OTHER)` | List products, characters, styles, patterns, or lessons. | Any signed-in operator can read. Archived hidden unless `includeArchived`. |
 | `createRecord` | Create a record owned by the caller. | `createdBy` comes from the token, never the argument. |
@@ -293,7 +293,7 @@ sequenceDiagram
   AS->>API: resolver
   API->>API: resolve context, snapshot, state=Generating script
   API->>P: async invoke {runId, jobId, kind: generate}
-  P->>A: step "script" (owner key)
+  P->>A: step "script" (studio key)
   A-->>P: slides[] {text, prompt}, caption
   alt scriptApproval
     P->>P: Mongo state=Awaiting script approval
@@ -339,7 +339,7 @@ A technical guard rejects fewer than 2 or more than 20 slides as malformed (prop
 - Image size and aspect: OD-04.
 - On-slide Vietnamese text: OD-03.
 
-**Credential resolution.** `resolveCredential(job, provider)` returns the key of `job.billing.operatorId`. That is always the job owner while FR-46 holds. The key never comes from a record’s creator or from who clicked. Each call writes a `usageEvents` row with the key fingerprint (M16, AC-13).
+**Credential resolution.** `resolveCredential(job, provider)` returns the studio API key manually configured by `job.billing.operatorId` (D-29; each operator manually enters the studio’s single Anthropic API key and single OpenAI API key at setup, stored encrypted in `credentials`). Each call writes a `usageEvents` row with `ownerId` and `credentialFingerprint` (M16, AC-13).
 
 **File step.** It mints a GitHub App installation token for the repository that operator linked and creates blobs for the slides, `caption.md`, and `meta.json`. It then creates a tree on the current head, creates a commit, and updates `refs/heads/main`. On a ref conflict from a retried file of the same repo, it re-reads the head and retries.
 
@@ -376,13 +376,13 @@ All checks live in one policy module in the API. The UI hides controls, but the 
 ### Controls
 
 - **Authentication** (SD-06): Google sign-in through AppSync OpenID Connect. Any Google account whose token audience matches this app’s client ID is admitted, and the first call creates the operator (D-25). The browser holds the Google ID token and refreshes it before `exp`. Mutations are GraphQL requests with that token, so a cross-site form cannot call them.
-- **API keys** (FR-46): AES-256-GCM with a master key from SSM `SecureString`. The additional authenticated data (`operatorId + provider`) means a ciphertext moved to another operator fails to decrypt. Keys are decrypted only inside the pipeline (and the resolver’s verify call), never logged, and never returned. Operators are advised to create a dedicated project key with a spend limit in each provider console.
+- **API keys** (FR-46, D-29): the studio uses one single Anthropic API key and one single OpenAI API key, entered manually by each operator during first-run setup (never hardcoded in the SPA or repo). Each stored copy is encrypted with AES-256-GCM using a master key from SSM `SecureString`, with `operatorId + provider` as additional authenticated data. Keys are decrypted only inside the pipeline (and the resolver’s verify call), never logged, and never returned. Because the keys are shared across operators, the studio should use dedicated project keys with spend limits in each provider console.
 - **Resolver entry**: AppSync is the only public API. The resolver Lambda has no public URL. The pipeline’s IAM role can call `notifyJobProgress` and nothing else on the API.
 - **Atlas network** (SD-08): Lambda without a NAT gateway has no fixed egress IP, so the access list is `0.0.0.0/0`. Mitigations: a long random password, TLS, a database user with `readWrite` on one database only, and rotation in SSM. A private endpoint or NAT would add cost. This is an accepted risk for an app any Google account can open. The resolver still enforces ownership. Revisit with OD-10.
 - **R2**: private bucket, short-lived presigned URLs, CORS limited to the app origin, upload type and size limits.
 - **GitHub**: a GitHub App whose private key is in SSM. Each operator installs it on their own private output repo and saves that repo in settings. The installation token is minted for that repo. Each operator has read access to their own repo only.
 - **Copyright and NG6**: no feature stores another brand’s frames. Source links are stored as text and never fetched (this also removes server-side request forgery risk). Operators can still upload any image as a product lock. That is a policy matter for the operators, and FR-27 (Next) adds checks.
-- **Provider terms**: all model calls use official APIs with the operator’s own API keys. The design does not automate the ChatGPT or Claude consumer apps.
+- **Provider terms**: all model calls use official pay-as-you-go APIs with the studio’s single Anthropic API key and single OpenAI API key entered manually at setup (D-29). The design does not automate the ChatGPT or Claude consumer apps.
 - **Personal data**: name, email, and Google subject of each person who signs in. Character face images may be real people, and every other signed-in operator can view them (D-16, D-25). Consent for those images stays with the operator who uploaded them.
 - **Backups**: the free cluster has no general backup feature (verified), so a nightly JSON export goes to R2.
 
@@ -410,7 +410,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 | Atlas                      | Free cluster. A rolling 30 days of jobs (D-26).                  | Free cluster while the 30-day working set plus catalog stays under 512 MB. Otherwise a paid tier (OD-10). |
 | GitHub output repos        | $0. ~3 MB per carousel fills 1 GB in ~7 weeks per operator       | $0, but repo size forces rotation or R2 output (OD-06)           |
 | Cloudflare Pages           | $0. Static hosting only.                                         | $0                                                               |
-| Claude and OpenAI usage    | Paid by each operator’s own account (FR-46). Not infrastructure. | Same. This is the dominant cost and is tracked by `usageEvents`. |
+| Claude and OpenAI usage    | Pay-as-you-go via the studio’s single Anthropic API key and single OpenAI API key, entered manually at setup (FR-46, D-29). Not infrastructure. | Same. This is the dominant cost and is tracked by `usageEvents` (`ownerId` + key fingerprint). |
 
 **AWS account constraint (verified):** a new AWS account on the Free plan closes after 6 months, or when its credits run out, unless upgraded to the Paid plan. Always-free allowances such as Lambda and EventBridge Scheduler continue on the Paid plan. Upgrade before go-live and set an AWS Budgets alert at $1 (SD-09).
 
@@ -441,7 +441,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
   | M11 | API validation makes the reason mandatory. Report counts by reason. |
   | M14 | Sum of `slides[].versions` per accepted job. |
   | M15 | Snapshot `origin` flags per job. |
-  | M16, AC-13 | `usageEvents.credentialFingerprint` matches the job owner’s credential. |
+  | M16, AC-13 | `usageEvents` records `ownerId` and `credentialFingerprint` for the manually entered studio API key (no keys bundled in SPA/repo; D-29). |
 
 ## 8. Alternatives considered and trade-offs
 
@@ -475,7 +475,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
   | Slate (FR-29, FR-30) | `meta.json` and `jobs` keep the pattern fields, product, character, and format. A batch brief creates N jobs through the same endpoint. |
   | TikTok posting (FR-40) | Output pieces are addressable files. TikTok’s posting API access and review process are unverified and belong to that phase’s design. |
   | Shared studio (FR-42) | Only the policy module changes. `ownerId` and `createdBy` stay as audit fields. |
-  | Centralized account (FR-47) | `job.billing` is fixed at creation, and `resolveCredential` is the single switch point. Jobs created before a recorded scale decision keep operator billing. |
+  | Server-managed key provisioning (FR-47) | `job.billing` is fixed at creation, and `resolveCredential` is the single switch point if the studio later moves from manually entered shared keys (D-29) to admin-provisioned SSM keys. |
 
 ## 10. Open decisions and validation needs
 
@@ -487,7 +487,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 | SD-02 | AWS AppSync is the API. A Lambda resolver is the Mongo adapter. The pipeline and maintenance functions stay Lambda. MongoDB Atlas free cluster is the system of record. Revised 2026-12-15. The earlier choice was a Lambda function URL behind a Pages proxy. | Atlas access list is open to `0.0.0.0/0` with credentials (SD-08). The resolver has no public URL. |
 | SD-03 | The pipeline is a Lambda durable function. Human waits happen between runs, not inside them.                                                       | DG-6. Small durable-operation charges with no free tier.                             |
 | SD-04 | Images live in private R2. Accepted pieces are filed to one private GitHub repo per operator through the `OutputStore` interface.                  | DG-3, D-18. Repo size managed by OD-06.                                              |
-| SD-05 | Per-operator Anthropic and OpenAI API keys, encrypted, resolved by `job.billing.operatorId`.                                                       | FR-46. Depends on OD-01.                                                             |
+| SD-05 | Single studio Anthropic API key and single studio OpenAI API key (pay-as-you-go official APIs), entered manually by each operator during setup, encrypted in `credentials`, and resolved by `job.billing.operatorId` (revised 2026-12-15 under D-29, resolving OD-01). | FR-46, D-29. No key is hardcoded in the SPA or repo; `usageEvents` attributes spend by `ownerId`. |
 | SD-06 | Google sign-in through AppSync OpenID Connect. Any Google account for this app’s client ID. The operator record is created on the first call. Revised 2026-12-15. The earlier choice was a two-account allowlist and a session cookie. | D-25, NFR-05. GitHub is only the output repo that operator links.                    |
 | SD-07 | One policy module and one context-resolution function enforce FR-01, FR-16, FR-19, FR-44, FR-45. Both are unit-tested against AC-05, AC-11, AC-12. | Single place to change for FR-42.                                                    |
 | SD-08 | Atlas network access open with strong credentials, no NAT.                                                                                         | Accepted risk for an app any Google account can open. The resolver enforces ownership. Revisit with OD-10. |
@@ -497,15 +497,18 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 
 | ID    | Question                                                                                                                                                                                                                                                                                                                    | Owner and next action                                   | Blocks                         |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------ |
-| OD-01 | FR-46 says each operator’s own **Claude and ChatGPT accounts**. Automation needs **API** keys, billed pay-as-you-go per operator, separate from the ChatGPT and Claude subscriptions in C7. Is a per-operator Anthropic API key and OpenAI API key an acceptable reading of D-17? Raised in the product definition as Q-13. | Trân, Trúc, channel owner. Confirm before build starts. | FR-07, FR-46, AC-13            |
-| OD-02 | Which OpenAI image model and quality level (`gpt-image-2.5-flare` vs `gpt-image-2.5-sunburst`, quality setting)?                                                                                                                                                                                                            | VAL-04                                                  | Image cost and consistency     |
-| OD-03 | Is on-slide Vietnamese text rendered by the image model, as in the SOP habit, or overlaid by code with a font for exact diacritics?                                                                                                                                                                                         | VAL-04. Operators decide on the evidence.               | Render step, NG10              |
-| OD-04 | Slide size and aspect ratio for a TikTok carousel (D-21). Use the model’s portrait size as-is, or pad or resize to a chosen TikTok size?                                                                                                                                                                                    | Operators, with VAL-04 output                           | Render step                    |
-| OD-05 | Anchor slide 1 as a reference for the other slides (better consistency, one extra serial image of latency)?                                                                                                                                                                                                                 | VAL-05                                                  | Render step                    |
 | OD-06 | When an output repo nears 1 GB: rotate repos per quarter (`…-2027q1`), or switch filing to R2 and keep Git for `meta.json` only?                                                                                                                                                                                            | Operators. Decide before the first repo reaches 800 MB. | FR-12 at volume                |
-| OD-07 | Loading **all** own patterns and lessons can grow the Claude prompt. Is archiving (to stop default loading) enough, or is a token budget with “most recent first” needed?                                                                                                                                                   | Product, after 4 weeks of use                           | Script prompt cost             |
-| OD-08 | Will each operator’s OpenAI organization be at Launch tier (150 images a minute) before AC-06, or accept slower runs on Build tier (20 a minute)?                                                                                                                                                                           | Operators, VAL-06                                       | AC-06 timing, not pass or fail |
+| OD-08 | Will the studio’s shared OpenAI organization (D-29) be at Launch tier (150 images a minute) before AC-06, or accept slower runs on Build tier (20 a minute)?                                                                                                                                                                | Operators, VAL-06                                       | AC-06 timing, not pass or fail |
 | OD-10 | At the proposed target, D-26 already deletes in-app jobs after 30 days. When the database reaches 300 MB, move Atlas to a paid tier, which also enables a private network path?                                                                                                                                                               | Revisit when the database reaches 300 MB                | Next scope                     |
+
+Resolved shared decisions (2026-12-15, detailed in [`mvp-local.md`](mvp-local.md) SD-21–SD-24, SD-26):
+
+- **OD-01** (implements **D-29**, resolves **Q-13**): use one single Anthropic API key and one single OpenAI API key for the studio (official pay-as-you-go APIs, not consumer subscriptions), entered manually by each operator in Settings during setup (never bundled in the SPA, installer, or source).
+- **OD-02**: balanced default models (`claude-sonnet-5-5` for script/rewrite, `gpt-image-2.6-sunburst` at `quality: high` for render), with operator model override per step in Settings.
+- **OD-03**: on-slide Vietnamese text rendered directly by the image model (no code text-overlay step).
+- **OD-04**: 1080 × 1920 px (9:16 vertical) JPEG per verified TikTok photo-carousel specs (rendered at `1152x2048` and downscaled to `1080x1920`).
+- **OD-05**: no slide-1 anchoring for now (independent parallel slide renders; anchor-slide referencing deferred as a future enhancement).
+- **OD-07**: token budget + default max 10 latest unpinned patterns/lessons + up to 3 operator-pinned critical patterns/lessons per table.
 
 ### Validation spikes
 
@@ -516,7 +519,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 | VAL-03 | Claude returns the slide JSON reliably from the Vietnamese SOP template with lock images attached.                                                                                                                                          | 20 fixture briefs, including a non-hair-care product (AC-10), with valid JSON on the first attempt or after one repair call. |
 | VAL-04 | Image quality on 3 real products and 3 real characters: pack and face consistency, Vietnamese text accuracy, latency per slide, JPEG size.                                                                                                  | Contact sheets reviewed by Trân and Trúc. Recorded latency and size. Informs OD-02, OD-03, OD-04.                            |
 | VAL-05 | Anchor-slide reference vs independent slides.                                                                                                                                                                                               | Side-by-side sets judged by the operators.                                                                                   |
-| VAL-06 | AC-06 on the operators’ real API accounts: eight jobs at once for one operator, all reaching a contact sheet, 429s absorbed.                                                                                                                | Run report with per-job duration and retry counts.                                                                           |
+| VAL-06 | AC-06 on the studio’s manually entered OpenAI API key (D-29): eight jobs at once for one operator, all reaching a contact sheet, 429s absorbed.                                                                                                                            | Run report with per-job duration and retry counts.                                                                           |
 | VAL-07 | AppSync admits a Google ID token for an account that was never created ahead of time, rejects a token whose audience is not this app’s client ID, and rejects a subscription whose `ownerId` is not the caller. A pipeline IAM notify reaches only that owner’s client. | Log of three accounts: a new sign-in, a rejected audience, and a subscription that receives only its own job.                 |
 | VAL-08 | SSM `SecureString` with the AWS-managed key costs $0 at this call volume, cached at cold start.                                                                                                                                             | Billing check after one week.                                                                                                |
 | VAL-09 | AWS account readiness: Paid plan, AppSync and Lambda in `ap-southeast-1`, Lambda concurrency quota at least 20, Atlas free cluster available in the same region, and whether this account still has the 12-month AppSync allowance.           | Service Quotas screenshot, API region, and the account’s AppSync free-tier status.                                           |
@@ -526,7 +529,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 | ID   | Risk                                                                                 | Owner and mitigation                                                                                         |
 | ---- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | TR-1 | Image model consistency on pack and face is not good enough without a checker (P3).  | VAL-04 and VAL-05. The FR-26 checker is Next. Lessons and regenerate notes are the initial-release levers.   |
-| TR-2 | OpenAI rate tier slows eight concurrent jobs.                                        | OD-08, VAL-06. Backoff design.                                                                               |
+| TR-2 | Shared OpenAI API key rate tier slows eight concurrent jobs (or more when multiple operators generate concurrently under D-29). | OD-08, VAL-06. Backoff design.                                                                               |
 | TR-3 | The free Atlas cluster fills or is throttled at volume.                              | 30-day deletion of in-app jobs (D-26), monitoring at 300 MB, OD-10.                                         |
 | TR-4 | Output repos exceed GitHub’s recommended size.                                       | OD-06, the `OutputStore` switch, and a nightly size check.                                                   |
 | TR-5 | Four vendors (Cloudflare, AWS, Atlas, GitHub) increase setup and credential surface. | Infrastructure as code for the AWS pieces, a single setup runbook in delivery planning, secrets only in SSM. |
@@ -536,8 +539,8 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 
 Exit is **not met**.
 
-Met: every in-scope requirement (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09) has a design path, including D-25 (any Google account), D-26 (30-day in-app retention shown in the UI), and D-27 (Generating script and Generating slides). Interfaces, data, and the state machine are defined. The API is AppSync (SD-02). Alternatives are evaluated. Each technical risk has a mitigation and a spike.
+Met: every in-scope requirement (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09) has a design path, including D-25 (any Google account), D-26 (30-day in-app retention shown in the UI), D-27 (Generating script and Generating slides), and D-29 (single studio Anthropic and OpenAI API keys entered manually at setup). Interfaces, data, and the state machine are defined. The API is AppSync (SD-02). Alternatives are evaluated. Each technical risk has a mitigation and a spike.
 
-Unmet: OD-01 (API-key billing reading of D-17) needs an operator answer before build. VAL-01, VAL-03, VAL-04, VAL-06, and VAL-07 have not run. OD-02 through OD-05 wait on VAL-04 evidence.
+Unmet: VAL-01, VAL-03, VAL-04, VAL-06, and VAL-07 have not run. (OD-01 through OD-05 and OD-07 are resolved; VAL-04 confirms quality on the chosen defaults.)
 
-Next owner: Trân and Trúc for OD-01 and VAL-04 review. Engineering (unassigned) for VAL-01–VAL-09. Delivery planning has no primary document yet. It can sequence the spikes first, then the slices: Google sign-in and settings → library → brief and pipeline → contact sheet → filing.
+Next owner: Engineering (unassigned) for VAL-01–VAL-09; Trân and Trúc for VAL-04 review. Delivery planning has no primary document yet. It can sequence the spikes first, then the slices: Google sign-in and settings → library → brief and pipeline → contact sheet → filing.
