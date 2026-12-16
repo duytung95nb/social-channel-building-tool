@@ -52,6 +52,10 @@ Total: about 50–82 ideal engineer-days, roughly 10–16 calendar weeks for one
 
 ## 3. Work breakdown mapped to requirements
 
+Implementable stories for this breakdown are one file each under [`user-stories/`](user-stories/README.md). The index has the priority order, status counts, and the dependency graph with status on each node. Coding prompts and coding plans stay in the story files. Stories trace to the work items below and add no scope. Where a story and this plan disagree, this plan and [`mvp-local.md`](../03-solution-design/mvp-local.md) win until both are updated together.
+
+**Assumption (2026-12-16):** that backlog is for one engineer, because DP-05 is unresolved. MS-5 stories stay after MS-4. A second engineer may start the MS-5 stories once MS-3 is done.
+
 ### MS-0 — Decide and spike
 
 | ID    | Work                                                                                                                                                                                                                         | Traces to                               |
@@ -175,6 +179,8 @@ flowchart LR
 ```
 
 The critical path is ED-1 → MS-0 → MS-3 → MS-4 → MS-6 → MS-7. MS-1 and MS-2 fit inside the wait for keys, fixtures and operator review. With one engineer MS-5 runs after MS-4; a second engineer could run MS-5 alongside MS-4 (DP-05).
+
+Story-level edges, including which MS-5 stories can start beside MS-4, are in the [user-story index](user-stories/README.md#dependency-graph). Node color and label follow each story's status.
 
 ## 5. Test and validation activities per milestone
 

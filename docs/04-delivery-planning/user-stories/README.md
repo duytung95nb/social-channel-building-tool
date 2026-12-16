@@ -1,0 +1,249 @@
+# User stories — Phase 1 Electron desktop MVP
+
+Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-7, work items WB-01–WB-73), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md).
+
+Status of this index: **Draft** (2026-12-16). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together.
+
+**Assumption:** order numbers are the backlog for one engineer (DP-05 unresolved). MS-5 stays after MS-4. If ED-1 (studio keys) is blocked, start at US-07 once US-02 exists, and rejoin this order at US-04 when keys and fixtures arrive.
+
+## How to use a story
+
+1. Take the lowest order number whose dependencies are `Done` and whose named gates are closed.
+2. Open that story file. If **Coding prompt** is `None.`, follow **Coding plan**.
+3. If the prompt is a text block, paste it to the implementer with this index. Follow the coding plan. Stop at a named gate instead of inventing an open-decision answer in code.
+4. A story is `Done` when its **Done when** checks pass and the delivery plan's [work-item definition of done](../delivery-plan.md#9-definition-of-done) holds.
+5. When status changes, update the story file, this table, the status counts, and the graph node (label and class) together.
+
+## Standing constraints
+
+Every coding prompt includes these by reference. They are Phase 1 rules.
+
+- Build only the local carousel studio. Leave the hosted enhancement, Google sign-in, shared catalog, shared queue, video, visual checker, TikTok posting, and code signing out.
+- The app opens no TCP port. `contextIsolation` stays on, `nodeIntegration` stays off, and the preload exposes only the operations named for that story.
+- User-facing copy is Vietnamese, from one UTF-8 resource file. Briefs accept Vietnamese text.
+- API keys, lock images, and image bytes never enter git, logs, or the renderer. The renderer sees `last4` only.
+- An open decision (OD-xx) named on the story is a gate. Record the answer as an SD entry in `mvp-local.md` before the code that depends on it merges.
+- Record a deviation from `mvp-local.md` in `docs/05-implementation/implementation-notes.md` when the story merges. Claim only behavior that tests have shown.
+- Automated tests use fake Anthropic and OpenAI responses. Real paid calls happen only in VAL-03, VAL-04, VAL-06, and the acceptance runs.
+- The MS-0 harness is throwaway. The app build must not import or package `spikes/ms0/` (**proposal** path from the delivery plan).
+
+## Status counts
+
+Counted from the story files on 2026-12-16.
+
+| Status | Count | Graph class |
+| --- | --- | --- |
+| Not started | 41 | `notStarted` |
+| Ready | 0 | `ready` |
+| In progress | 0 | `inProgress` |
+| Blocked | 0 | `blocked` |
+| Done | 0 | `done` |
+
+## Ordered backlog
+
+| Order | ID | Story | Milestone | Status | Coding | Depends on |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | [US-01](US-01-studio-keys-and-spend-limits.md) | Studio keys and spend limits | MS-0 | Not started | None | — |
+| 2 | [US-02](US-02-repository-remote-and-harness-folder.md) | Repository remote and harness folder | MS-0 | Not started | Required | DP-01 is already resolved: this repository stores the app and the releases |
+| 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Not started | Required | US-02 |
+| 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Not started | Required for fixture text only | US-02 |
+| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Not started | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
+| 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
+| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Not started | Required | US-02 |
+| 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Not started | Required | US-07 |
+| 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Not started | Required | US-07 |
+| 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Not started | Required | US-08 |
+| 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Not started | Required | US-08, US-11 |
+| 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Not started | Required | US-09, US-10, US-02 |
+| 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Not started | Required | US-12 |
+| 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Not started | Required | US-08, US-11, and the config from US-03 |
+| 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Not started | Required | US-08, US-11 |
+| 16 | [US-16](US-16-library-screens.md) | Library screens | MS-2 | Not started | Required | US-15 |
+| 17 | [US-18](US-18-job-state-machine-and-queue.md) | Job state machine and queue | MS-3 | Not started | Required | US-08 |
+| 18 | [US-20](US-20-usage-event-on-every-provider-call.md) | Usage event on every provider call | MS-3 | Not started | Required | US-08 |
+| 19 | [US-17](US-17-brief-a-carousel.md) | Brief a carousel | MS-3 | Not started | Required | US-13, US-14, US-16, US-18, US-06 |
+| 20 | [US-19](US-19-generate-script-and-slides-on-the-default-path.md) | Generate script and slides on the default path | MS-3 | Not started | Required, new main-process code | US-17, US-18, US-20, US-03, US-06 |
+| 21 | [US-21](US-21-contact-sheet-accept-or-drop.md) | Contact sheet: accept or drop | MS-3 | Not started | Required | US-19 |
+| 22 | [US-22](US-22-file-the-accepted-folder-and-list-output.md) | File the accepted folder and list output | MS-3 | Not started | Required | US-21, US-09 |
+| 23 | [US-23](US-23-optional-script-approval.md) | Optional script approval | MS-4 | Not started | Required | US-19 |
+| 24 | [US-24](US-24-regenerate-marked-slides.md) | Regenerate marked slides | MS-4 | Not started | Required | US-21, US-19 |
+| 25 | [US-25](US-25-retry-failures-per-component.md) | Retry failures per component | MS-4 | Not started | Required | US-19, US-21 |
+| 26 | [US-26](US-26-resume-after-kill-sleep-and-wake.md) | Resume after kill, sleep, and wake | MS-4 | Not started | Required | US-19, US-22 |
+| 27 | [US-27](US-27-eight-jobs-in-flight.md) | Eight jobs in flight | MS-4 | Not started | Required | US-25 |
+| 28 | [US-28](US-28-job-timeline-and-error-log.md) | Job timeline and error log | MS-4 | Not started | Required | US-10, US-18 |
+| 29 | [US-29](US-29-save-and-pin-patterns-and-lessons.md) | Save and pin patterns and lessons | MS-5 | Not started | Required | US-15 |
+| 30 | [US-30](US-30-show-the-context-the-brief-will-use.md) | Show the context the brief will use | MS-5 | Not started | Required | US-29, US-17 |
+| 31 | [US-32](US-32-carry-the-pattern-note-onto-the-accepted-piece.md) | Carry the pattern note onto the accepted piece | MS-5 | Not started | Required | US-30, US-22 |
+| 32 | [US-31](US-31-compose-a-lesson-from-regeneration-commands.md) | Compose a lesson from regeneration commands | MS-5 | Not started | Required | US-29, US-23, US-24 |
+| 33 | [US-33](US-33-check-for-an-update-and-keep-the-current-version-on-failure.md) | Check for an update and keep the current version on failure | MS-6 | Not started | Required | US-12 |
+| 34 | [US-36](US-36-vietnamese-launch-and-update-guides.md) | Vietnamese launch and update guides | MS-6 | Not started | Required for in-app help; the release-page copy is documentation | US-12; update pages depend on US-33 |
+| 35 | [US-35](US-35-check-release-provenance.md) | Check release provenance | MS-6 | Not started | Required | US-33 |
+| 36 | [US-34](US-34-update-without-losing-a-checkpoint-or-a-pending-job.md) | Update without losing a checkpoint or a pending job | MS-6 | Not started | Required | US-33, US-26 |
+| 37 | [US-37](US-37-delete-a-finished-local-job.md) | Delete a finished local job | MS-6 | Not started | Required | US-22 |
+| 38 | [US-39](US-39-read-local-metrics-from-tables-and-meta-json.md) | Read local metrics from tables and `meta.json` | MS-7 | Not started | Required | US-20, US-22 |
+| 39 | [US-40](US-40-security-pass-on-the-release-build.md) | Security pass on the release build | MS-7 | Not started | None unless the pass finds a defect | US-12, US-13, US-10 |
+| 40 | [US-38](US-38-operator-acceptance-on-both-computers.md) | Operator acceptance on both computers | MS-7 | Not started | None | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37 |
+| 41 | [US-41](US-41-sign-off-documents-and-v1-0-0.md) | Sign-off documents and `v1.0.0` | MS-7 | Not started | None | US-38, US-39, US-40 |
+
+US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24.
+
+## Dependency graph
+
+Hard edges only. A node may start when every incoming story is `Done` and any gate named on the story is closed. The label ends with the status word, and the node color uses that status's class: Not started `notStarted`, Ready `ready`, In progress `inProgress`, Blocked `blocked`, Done `done`.
+
+```mermaid
+flowchart TD
+  subgraph ms0 [MS-0]
+    US01["US-01 Keys · Not started"]
+    US02["US-02 Repo · Not started"]
+    US03["US-03 Template · Not started"]
+    US05["US-05 Fixtures · Not started"]
+    US04["US-04 Spike calls · Not started"]
+    US06["US-06 Record defaults · Not started"]
+  end
+  subgraph ms1 [MS-1]
+    US07["US-07 Shell · Not started"]
+    US08["US-08 SQLite · Not started"]
+    US11["US-11 Strings and protocol · Not started"]
+    US10["US-10 Logs · Not started"]
+    US09["US-09 First launch · Not started"]
+    US12["US-12 Installers · Not started"]
+  end
+  subgraph ms2 [MS-2]
+    US13["US-13 API keys · Not started"]
+    US14["US-14 Model settings · Not started"]
+    US15["US-15 Catalog records · Not started"]
+    US16["US-16 Library · Not started"]
+  end
+  subgraph ms3 [MS-3]
+    US18["US-18 State machine · Not started"]
+    US20["US-20 Usage events · Not started"]
+    US17["US-17 Brief · Not started"]
+    US19["US-19 Generate · Not started"]
+    US21["US-21 Contact sheet · Not started"]
+    US22["US-22 File output · Not started"]
+  end
+  subgraph ms4 [MS-4]
+    US23["US-23 Script approval · Not started"]
+    US24["US-24 Regenerate · Not started"]
+    US25["US-25 Retry · Not started"]
+    US26["US-26 Resume · Not started"]
+    US27["US-27 Eight jobs · Not started"]
+    US28["US-28 Timeline · Not started"]
+  end
+  subgraph ms5 [MS-5]
+    US29["US-29 Patterns and lessons · Not started"]
+    US30["US-30 Context preview · Not started"]
+    US32["US-32 Pattern note on file · Not started"]
+    US31["US-31 Compose lesson · Not started"]
+  end
+  subgraph ms6 [MS-6]
+    US33["US-33 Update check · Not started"]
+    US36["US-36 Guides · Not started"]
+    US35["US-35 Provenance · Not started"]
+    US34["US-34 Safe upgrade · Not started"]
+    US37["US-37 Delete job · Not started"]
+  end
+  subgraph ms7 [MS-7]
+    US39["US-39 Metrics · Not started"]
+    US40["US-40 Security pass · Not started"]
+    US38["US-38 Acceptance · Not started"]
+    US41["US-41 v1.0.0 · Not started"]
+  end
+
+  US02 --> US03
+  US02 --> US05
+  US01 --> US04
+  US03 --> US04
+  US05 --> US04
+  US04 --> US06
+  US05 --> US06
+
+  US02 --> US07
+  US07 --> US08
+  US07 --> US11
+  US08 --> US10
+  US08 --> US09
+  US11 --> US09
+  US09 --> US12
+  US10 --> US12
+
+  US12 --> US13
+  US08 --> US14
+  US11 --> US14
+  US08 --> US15
+  US11 --> US15
+  US15 --> US16
+
+  US08 --> US18
+  US08 --> US20
+  US13 --> US17
+  US14 --> US17
+  US16 --> US17
+  US18 --> US17
+  US06 --> US17
+  US17 --> US19
+  US18 --> US19
+  US20 --> US19
+  US03 --> US19
+  US06 --> US19
+  US19 --> US21
+  US21 --> US22
+  US09 --> US22
+
+  US19 --> US23
+  US21 --> US24
+  US19 --> US24
+  US19 --> US25
+  US21 --> US25
+  US19 --> US26
+  US22 --> US26
+  US25 --> US27
+  US10 --> US28
+  US18 --> US28
+
+  US15 --> US29
+  US29 --> US30
+  US17 --> US30
+  US30 --> US32
+  US22 --> US32
+  US29 --> US31
+  US23 --> US31
+  US24 --> US31
+
+  US12 --> US33
+  US12 --> US36
+  US33 --> US36
+  US33 --> US35
+  US33 --> US34
+  US26 --> US34
+  US22 --> US37
+
+  US20 --> US39
+  US22 --> US39
+  US12 --> US40
+  US13 --> US40
+  US10 --> US40
+  US37 --> US38
+  US34 --> US38
+  US31 --> US38
+  US32 --> US38
+  US27 --> US38
+  US39 --> US41
+  US40 --> US41
+  US38 --> US41
+
+  class US01,US02,US03,US05,US04,US06,US07,US08,US11,US10,US09,US12,US13,US14,US15,US16,US18,US20,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+
+  classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
+  classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+  classDef inProgress fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef blocked fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+  classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
+```
+
+Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 → US-27, then US-34 → US-38 → US-41. US-07 → US-12 → US-13 joins that path at US-17. US-29 → US-30 may run beside US-23 → US-27 when DP-05 assigns a second engineer. US-31 still waits on US-24.
+
+## Notes
+
+With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05, ED-1, DP-02, and OD-28 remain the blockers named there. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
