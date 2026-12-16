@@ -2,7 +2,7 @@
 
 Source: [`product-definition.md`](../02-product-definition/product-definition.md) (initial carousel release approved 2026-12-15), with evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
 
-Status: **Product scope approved · Technical design in progress** (2026-12-15). The Electron app for Windows and macOS is the first build (D-28). Engineering still needs to resolve [OD-14–OD-23](#open-decisions-that-still-affect-phase-1) and run the [Phase 1 validation spikes](#validation-spikes-phase-1).
+Status: **Product scope approved · Technical design in progress** (2026-12-15). The Electron app for Windows and macOS is the first build (D-28). Engineering still needs to resolve [OD-14–OD-23 and OD-28](#open-decisions-that-still-affect-phase-1) and run the [Phase 1 validation spikes](#validation-spikes-phase-1).
 
 The operator downloads one installer for their system and opens the app. Node runs inside that app. API keys and the rest of the studio data stay in Electron’s user-data folder on that computer. A new release replaces the app and leaves that folder in place. Nothing is deployed to a service the studio has to keep up. Each release also publishes the source that built that installer, and **Cài đặt** shows the version.
 
@@ -476,6 +476,7 @@ Product answers [D-30–D-34](../02-product-definition/product-definition.md#des
 
 - **OD-22 — Release provenance (SD-17, SD-25, VAL-13).** With unsigned installers, how do the updater and first-time operators verify that a download is the intended build from the published source? Identify the trusted release information and the behavior on a mismatch for both platforms.
 - **OD-23 — In-flight upgrades (DG-7, DG-9, VAL-12).** With several calls in flight, what must finish before replacement? How will the next version resume an old job if the SQLite schema, pinned prompt template or available model has changed? Exercise an interrupted update and an older pending job, not only a finished slide.
+- **OD-28 — Public update feed (SD-17, SD-26, NG13).** Raised during [delivery planning](../04-delivery-planning/delivery-plan.md) (2026-12-15). Downloading release assets from a private GitHub repository needs an access token, and a token bundled in the installer would break the no-secrets-in-release rule. The product owner decided on 2026-12-15 that this documentation repository also stores the app code and publishes the releases (DP-01). The remaining question: is this repository made public before the first CI release, or does it stay private, with the updater only linking operators to a release page they open while signed in to GitHub? Product owner decides before MS-1 publishes an installer.
 
 ### Previously resolved Phase 1 decisions
 
@@ -532,4 +533,4 @@ Unmet: VAL-03, VAL-04, VAL-06, VAL-10, VAL-11, VAL-12, VAL-13, VAL-14, and VAL-1
 
 The enhancement’s own exit stays unmet as well. It does not block phase 1.
 
-Next owner: Engineering (unassigned) for OD-14–OD-17 before paid runs, then the remaining design decisions, local spikes and MVP delivery planning; Trân and Trúc for VAL-04 contact-sheet review. Delivery planning has no primary document yet. It should sequence this MVP only: Electron shell and user-data folder → profile, manual studio API key setup, and model settings → library (with 3-item critical pinning) → brief and pipeline → contact sheet (with per-component retry UI and regeneration command history) → local filing → unsigned release updates with Vietnamese OS launch guides on Windows and macOS. The hosted stack is not an MVP milestone.
+Next owner: Engineering (unassigned) for OD-14–OD-17 before paid runs, then the remaining design decisions and local spikes; Trân and Trúc for VAL-04 contact-sheet review. [`delivery-plan.md`](../04-delivery-planning/delivery-plan.md) sequences this MVP (MS-0–MS-7) and lists which open decision blocks each milestone. It deviates from the order once suggested here: installers are built from the first milestone, while the updater UX stays near the end. The hosted stack is not an MVP milestone.
