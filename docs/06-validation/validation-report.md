@@ -12,10 +12,10 @@ Result words used below: **Pass**, **Fail**, **Not run**, **Inconclusive**. A pa
 | --- | --- |
 | Milestone | MS-1 — packaged walking skeleton |
 | Stories | US-07, US-08, US-11, US-10, US-09, US-12 |
-| Candidate | Working tree at `33a9516`. `package.json` version is `0.0.0`. No GitHub Release and no installer are in this candidate. |
+| Candidate | Merge `6310389`, with the same application source and tests as `origin/main` at `47a7f33`. `package.json` version is `0.0.0`. No GitHub Release or installer. |
 | Host for this run | Darwin arm64, Node v22.20.0. The session host is darwin 25.2.0. |
-| Command | `npm test` (`electron-vite build` then Vitest). Exit 0. 8 files, 32 tests, 2026-12-17 21:56 local. |
-| Tree note | `src/` and `tests/` were clean at that commit. Uncommitted edits were documentation only, including the story index, US-09, US-10, and the implementation notes. |
+| Merge verification | `npm run typecheck` and `npm test` (`electron-vite build` then Vitest) both exited 0; 8 files, 32 tests passed, 2026-12-17 22:11 local. |
+| Prior evidence | `npm test` also passed 32 tests at `33a9516` on the same host on 2026-12-17 at 21:56 local; only documentation was uncommitted. |
 
 Out of this report: VAL-03, VAL-04, VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, VAL-15, the key half of VAL-11, and MS-2 through MS-7 behavior.
 
@@ -95,7 +95,7 @@ Story status in the backlog: Done. Work: WB-14.
 
 ### US-10 — Logging and secret sanitizer
 
-Story status in the backlog: Ready. The logger is in the tree. Work: WB-13. This report does not mark the story Done. The work-item definition of done still asks for a merge and CI green on macOS and Windows, and this repository has no application CI.
+Story status in the backlog: Done. Work: WB-13. US-10 was merged into `origin/main` and QE round 1 passed 21 criteria with no blocking defects. The work-item definition of done also calls for green CI on macOS and Windows; this remains unverified because there is no application CI. The MS-1 gate stays open.
 
 | Check | Expected | Result |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ The implementation notes say the tests did not crash the renderer process or thr
 
 ### US-09 — First launch: name and output folder
 
-The story file says Not started. The index row says Ready. US-08 and US-11 are Done and the story names no gate, which is the index rule for Ready. This report does not change either file. Work: WB-12. No probe code and no probe test were found. `vi.json` has no D-32 string. The launch test expects `output/` to be absent and `outputFolder.status` to be `unchecked`.
+Story status: Ready in both the story file and the index. Work: WB-12. Its dependencies US-08 and US-11 are marked Done. No probe code or probe test exists. `vi.json` has no D-32 string. The launch test expects `output/` to be absent and `outputFolder.status` to be `unchecked`.
 
 | Check | Expected | Result |
 | --- | --- | --- |
@@ -145,10 +145,8 @@ Story status: Not started. Work: WB-15. Depends on US-09 and US-10. The delivery
 
 | ID | Severity | Story | Finding | Reproduction |
 | --- | --- | --- | --- | --- |
-| DEF-MS1-01 | Low | US-08 | The migration runner does not refuse a skipped version. On a fresh database `migrate` creates `profile` and `errorLogs`, then inserts `schema_version` 2. There is no error when version 1 is never stored as its own row. A file that already claims a version greater than or equal to 2 is left untouched, including a version the runner does not know. | Read `src/main/db.ts`. `tests/db.test.ts` expects a fresh database to be version 2 and expects a seeded version-1 file to become version 2. No test expects a throw. Both current schemas are still applied on an empty file and on a version-1 file, so this does not drop today's tables. It leaves the US-08 Done-when clause unmet. The story file remains Done. |
-| DEF-MS1-02 | Low | US-08 | The working copy of the implementation notes lists `better-sqlite3` 11.8.1. `package.json` depends on `^13.2.0` and `package-lock.json` resolves 13.2.0. | Compare section 5 of `implementation-notes.md` with the lockfile entry `node_modules/better-sqlite3`. |
-
-Traceability gap, not a product defect: the US-09 story file says Not started and the index says Ready. See section 5.
+| DEF-MS1-01 | Low, open | US-08 | The runner does not reject a stored schema version it does not support. A fresh database does receive both current schemas even though it records only the final version (2). The US-08 backlog is still marked Done; V-US08-4 remains open. | In `src/main/db.ts`, the migration only runs for `currentVersion < 2`, so a database already marked with a version above 2 is left untouched. `tests/db.test.ts` covers fresh creation and the version-1 upgrade, not rejection of an unsupported version. |
+| DEF-MS1-02 | Low, resolved | US-08 | The implementation notes formerly listed `better-sqlite3` 11.8.1. Section 5 now records the locked version, 13.2.0. | Verified against the `node_modules/better-sqlite3` entry in `package-lock.json`. |
 
 ## 8. Metric baseline and instrumentation check
 
@@ -165,13 +163,13 @@ The SD-19 sink is present and the tests above wrote sanitized rows to `errorLogs
 | Dev-server port | `npm run dev` is outside the launch test. The implementation notes record that the dev path listens on the Vite port. The passing check used a `file:` URL with `ELECTRON_RENDERER_URL` unset. |
 | Traversal log | The `studio://` handler writes a blocked path with `console.error` before returning 403. That line does not go through the sanitizer. This run did not put a key in a path. |
 | Work-item definition of done | Section 9 of the delivery plan asks for CI green on macOS and Windows. There is no application CI. Local tests on one Mac do not meet that clause. |
-| DEF-MS1-01 | A later migration (US-34) can inherit a runner that stores the latest version without a refusal. |
+| DEF-MS1-01 | An older build can accept a newer database without checking whether the schema is compatible. US-34 can inherit this gap. |
 
 ## 10. Release recommendation and conditions
 
 **No-go** for the MS-1 milestone gate.
 
-The local shell, database, strings, protocol resolver, and logger match the checks marked Pass above, on one Mac, from `npm test` at `33a9516`. The gate also requires CI-built installers on both systems, a port check there, and the D-32 failure message. Those checks are Not run. VAL-11 is not passed.
+The local shell, database, strings, protocol resolver, and logger match the checks marked Pass above, on one Mac, with the automated suite rerun after the merge. The gate also requires CI-built installers on both systems, a port check there, and the D-32 failure message. Those checks are Not run. VAL-11 is not passed.
 
 This is not a conditional go. The missing installer evidence is the gate itself.
 
@@ -184,4 +182,4 @@ Conditions that have to be true before this report can move the milestone to go:
 
 R1 stays no-go. VAL-03, VAL-04, VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, and VAL-15 have no evidence here, and the key half of VAL-11 has not run.
 
-Next owner: engineering for US-09, DEF-MS1-01, and the US-10 story close; product owner for ED-3 and ED-4 before US-12.
+Next owner: engineering for US-09 and DEF-MS1-01; product owner for ED-3 and ED-4 before US-12.
