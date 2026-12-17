@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*.pem
+
+# US-05 lock images. Bytes stay on disk and never enter a commit or a package.
+spikes/ms0/locks/

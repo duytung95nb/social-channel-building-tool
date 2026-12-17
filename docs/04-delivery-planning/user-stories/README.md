@@ -29,27 +29,27 @@ Every coding prompt includes these by reference. They are Phase 1 rules.
 
 ## Status counts
 
-Counted from the story files on 2026-12-16.
+Counted from the story files on 2026-12-17.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 41 | `notStarted` |
-| Ready | 0 | `ready` |
+| Not started | 37 | `notStarted` |
+| Ready | 3 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 0 | `blocked` |
-| Done | 0 | `done` |
+| Done | 1 | `done` |
 
 ## Ordered backlog
 
 | Order | ID | Story | Milestone | Status | Coding | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [US-01](US-01-studio-keys-and-spend-limits.md) | Studio keys and spend limits | MS-0 | Not started | None | — |
-| 2 | [US-02](US-02-repository-remote-and-harness-folder.md) | Repository remote and harness folder | MS-0 | Not started | Required | DP-01 is already resolved: this repository stores the app and the releases |
-| 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Not started | Required | US-02 |
-| 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Not started | Required for fixture text only | US-02 |
+| 2 | [US-02](US-02-repository-remote-and-harness-folder.md) | Repository remote and harness folder | MS-0 | Done | Required | DP-01 is already resolved: this repository stores the app and the releases |
+| 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Ready | Required | US-02 |
+| 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Ready | Required for fixture text only | US-02 |
 | 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Not started | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
 | 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
-| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Not started | Required | US-02 |
+| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Ready | Required | US-02 |
 | 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Not started | Required | US-07 |
 | 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Not started | Required | US-07 |
 | 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Not started | Required | US-08 |
@@ -95,14 +95,14 @@ Hard edges only. A node may start when every incoming story is `Done` and any ga
 flowchart TD
   subgraph ms0 [MS-0]
     US01["US-01 Keys · Not started"]
-    US02["US-02 Repo · Not started"]
-    US03["US-03 Template · Not started"]
-    US05["US-05 Fixtures · Not started"]
+    US02["US-02 Repo · Done"]
+    US03["US-03 Template · Ready"]
+    US05["US-05 Fixtures · Ready"]
     US04["US-04 Spike calls · Not started"]
     US06["US-06 Record defaults · Not started"]
   end
   subgraph ms1 [MS-1]
-    US07["US-07 Shell · Not started"]
+    US07["US-07 Shell · Ready"]
     US08["US-08 SQLite · Not started"]
     US11["US-11 Strings and protocol · Not started"]
     US10["US-10 Logs · Not started"]
@@ -233,7 +233,9 @@ flowchart TD
   US40 --> US41
   US38 --> US41
 
-  class US01,US02,US03,US05,US04,US06,US07,US08,US11,US10,US09,US12,US13,US14,US15,US16,US18,US20,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US01,US04,US06,US08,US11,US10,US09,US12,US13,US14,US15,US16,US18,US20,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US03,US05,US07 ready
+  class US02 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -247,3 +249,5 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 ## Notes
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05, ED-1, DP-02, and OD-28 remain the blockers named there. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
+
+MS-1 starts at US-07 once US-02 is Done, including while ED-1 is still open. The implementer prompt and plan for that shell are in the US-07 file. After US-07, the milestone order is US-08 and US-11, then US-10, then US-09, then US-12. US-12 still waits on DP-02 and OD-28.

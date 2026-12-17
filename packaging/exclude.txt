@@ -1,0 +1,6 @@
+# Paths the US-12 packager must exclude. There is no app package yet.
+spikes/
+.env
+.env.*
+*.pem
+spikes/ms0/locks/

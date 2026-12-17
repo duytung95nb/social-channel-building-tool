@@ -145,7 +145,7 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | ---- | ------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------ |
 | ED-1 | Studio Anthropic and OpenAI project keys with spend limits; provider confirmation of the shared-key setup.  | Studio account owner (unnamed) | Every paid call, starting MS-0 |
 | ED-2 | Lock images for 3 products and 3 characters, 20 fixture briefs, and operator time to review VAL-04.         | Trân and Trúc               | MS-0 gate                      |
-| ED-3 | GitHub remote for this repository (DP-01), its visibility for the update feed (OD-28), and CI runners for macOS and Windows. | Product owner               | MS-1 installers                |
+| ED-3 | GitHub remote for this repository (DP-01), its visibility for the update feed (OD-28), and CI runners for macOS and Windows. Remote `git@github.com:duytung95nb/social-channel-building-tool.git` is `origin` (2026-12-17, US-02). No release published. Visibility and CI runners remain open. | Product owner               | MS-1 installers                |
 | ED-4 | One macOS and one Windows test machine matching the operators' systems and CPU architectures (DP-02).      | Product owner               | MS-1 demo onward               |
 | ED-5 | An OpenAI rate-limit tier that can absorb eight concurrent jobs (OD-17).                                    | Studio account owner        | VAL-06, AC-06                  |
 | ED-6 | Operator time on their own computers for the acceptance run.                                                 | Trân and Trúc               | MS-7                           |

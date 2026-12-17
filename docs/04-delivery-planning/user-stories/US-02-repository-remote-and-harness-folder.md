@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-02 |
 | Order | 2 |
-| Status | Not started |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-02 |
