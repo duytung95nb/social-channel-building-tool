@@ -1,0 +1,187 @@
+# Validation report
+
+Status: **Draft** (2026-12-17). Scope is milestone MS-1, the packaged walking skeleton. This report does not recommend `v1.0.0`. Stage 06 exit stays open until the later milestones record their journeys.
+
+Sources: [user stories](../04-delivery-planning/user-stories/README.md) US-07–US-12, [delivery plan](../04-delivery-planning/delivery-plan.md) MS-1 gate and section 5, [mvp-local.md](../03-solution-design/mvp-local.md) VAL-11 and SD-13, [product-definition.md](../02-product-definition/product-definition.md) D-32 and AC-04, [implementation notes](../05-implementation/implementation-notes.md).
+
+Result words used below: **Pass**, **Fail**, **Not run**, **Inconclusive**. A passing automated test is evidence for the assertion it contains. It does not close a check that the test never exercised.
+
+## 1. Scope and release candidate
+
+| | |
+| --- | --- |
+| Milestone | MS-1 — packaged walking skeleton |
+| Stories | US-07, US-08, US-11, US-10, US-09, US-12 |
+| Candidate | Working tree at `33a9516`. `package.json` version is `0.0.0`. No GitHub Release and no installer are in this candidate. |
+| Host for this run | Darwin arm64, Node v22.20.0. The session host is darwin 25.2.0. |
+| Command | `npm test` (`electron-vite build` then Vitest). Exit 0. 8 files, 32 tests, 2026-12-17 21:56 local. |
+| Tree note | `src/` and `tests/` were clean at that commit. Uncommitted edits were documentation only, including the story index, US-09, US-10, and the implementation notes. |
+
+Out of this report: VAL-03, VAL-04, VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, VAL-15, the key half of VAL-11, and MS-2 through MS-7 behavior.
+
+The MS-1 gate in the delivery plan is: both CI-built installers open on test machines, a port check shows no listener, and output-folder failure shows the D-32 message.
+
+## 2. Validation questions and methods
+
+| Question | Method | Where the result is recorded |
+| --- | --- | --- |
+| Does the shell stay isolated, and does this Mac listen on no TCP port? | Vitest allow-list plus one launch of the built Electron process with `ELECTRON_RENDERER_URL` unset and user data in a temp directory. | US-07 |
+| Does a fresh database migrate, and does a second open leave it in place? Does the runner refuse a skipped version? | `tests/db.test.ts`, then a read of `src/main/db.ts` for the refusal path. | US-08 |
+| Do visible shell strings come from one UTF-8 file, does the slug helper keep ASCII paths, and does a path outside user data get a refusal? | `tests/shared/slug.test.ts`, `tests/main/protocol.test.ts`, and a read of `src/shared/locales/vi.json`, `src/shared/i18n.ts`, and the `studio://` handler. | US-11 |
+| Do failures land in `errorLogs` and `logs/studio-YYYY-MM-DD.jsonl` with keys, authorization values, and image bytes redacted, including a renderer failure? | `tests/shared/sanitizer.test.ts`, `tests/main/logger.test.ts`, `tests/renderer-error-log.test.ts`. | US-10 |
+| On first launch, can the operator set a display name and see a writable or unwritable output folder, with the D-32 Vietnamese failure? | No probe implementation and no probe test exist. Manual install is not possible yet. | US-09 |
+| Do CI-built unsigned installers for macOS arm64, Windows x64, and Windows ARM64 open on matching machines, show version and source in **Cài đặt**, listen on no port, and show the D-32 message? | No workflow, packager, or draft release exists. | US-12 |
+
+No operator sat with the app for this report. Trân and Trúc have no MS-1 session recorded.
+
+## 3. Requirements and acceptance-criteria results
+
+| ID | What MS-1 owes | Result | Evidence |
+| --- | --- | --- | --- |
+| SD-28, DG-9 | Frozen `appId` and product name before a user-data path | Pass | V-US07-4 |
+| SD-13 | No TCP listener; renderer reaches main only through the preload | Pass on this Mac | V-US07-2, V-US07-3, V-US07-5. Windows and the packaged app are Not run. |
+| SD-10 | SQLite in user data, versioned migrations, native module for DP-02 | Partial | V-US08-1 through V-US08-3 Pass. V-US08-4 Fail. Packaged binaries Not run. |
+| NFR-01 | Vietnamese UI from a UTF-8 resource; ASCII slugs for output paths | Pass for the shell slice | V-US11-1, V-US11-2. Screens that do not exist yet are outside this slice. |
+| SD-19 | Sanitized errors in `errorLogs` and rotated JSONL, including renderer errors | Pass on this Mac | V-US10-1 through V-US10-4. **Nhật ký lỗi** is US-28. |
+| D-32, AC-04 | First launch probes `output/` and shows failure before Accept. A successful probe is not a filed carousel. | Not run | US-09. The cross-operator half of AC-04 stays in the enhancement. |
+| SD-17, SD-25, SD-27 | Unsigned installers on a draft public GitHub Release, version and source in **Cài đặt** | Not run | US-12. ED-3 still records that GitHub visibility has not been switched and CI runners are unset. This run did not re-check GitHub. |
+| VAL-11 | Packaged app, no listener, no bundled key, no plaintext key, bridge returns `last4` only | Inconclusive | The port assertion passed on this Mac in dev-built Electron (V-US07-5). The launch test found no `credentials.enc`. The rest of the VAL-11 exit is the packaged app and US-13. |
+
+## 4. User and usability findings
+
+No usability session was run. The launch test read the window title and body as `Carousel Studio`, the string `t('app.title')` returns from `src/shared/locales/vi.json`. That is an automated assertion, not an operator finding.
+
+The D-32 copy “Không thể ghi vào thư mục đầu ra” is specified in Flow A of `mvp-local.md` and is absent from `vi.json`. There is no finding yet on whether that sentence is readable, because the probe screen does not exist.
+
+## 5. Functional, integration, and regression results
+
+### US-07 — Electron shell with a frozen identity
+
+Story status in the backlog: Done. Work: WB-10.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US07-1 | Main, preload, and the Vite + React + TypeScript renderer build, and the built window opens from a `file:` URL. | Pass. `electron-vite build` produced `out/main`, `out/preload`, and `out/renderer`. The launch test required `payload.url` to start with `file:`. |
+| V-US07-2 | `contextIsolation` on, `nodeIntegration` off, `sandbox` on, no remote content on that launch. | Pass. The launch test expected those three preferences, and expected the page to have no `ipcRenderer`, `require`, or `process`. The content-security-policy test expects `script-src 'self'` and no `http:` or `https:` URL in the policy. |
+| V-US07-3 | The preload exposes the shared operation list once and does not re-export `ipcRenderer`. | Pass. The allow-list test and the launch test expect `me`, `outputFolder`, and `logRendererError`. `logRendererError` is the US-10 deviation recorded in the implementation notes. The preload source is expected to call `exposeInMainWorld` once. |
+| V-US07-4 | `appId` `app.carouselstudio.desktop` and product name `Carousel Studio` are the SD-28 strings, set before `app.whenReady`, and the test does not create `~/Library/Application Support/Carousel Studio` when that directory was absent. | Pass. The allow-list test checks the module and the source order. The launch test checks `me` and, when the real user-data directory was absent at start, that it is still absent at the end. |
+| V-US07-5 | The built process and its children listen on no TCP port. | Pass on this Darwin arm64 host. The same check on Windows x64 and Windows ARM64 is US-12 and is Not run. |
+| V-US07-6 | The app build does not import `spikes/ms0`. | Pass. The allow-list test finds no `spikes/ms0` reference under `src/`. |
+
+`outputFolder` still returns `{ status: 'unchecked' }` and `me.profile` is null. That matches the US-07 stubs. The probe belongs to US-09.
+
+### US-08 — SQLite in the user-data folder
+
+Story status in the backlog: Done. Work: WB-11.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US08-1 | Opening the app creates `studio.sqlite` under the Electron user-data path. The renderer has no database handle. | Pass for the redirected path. The launch test finds `studio.sqlite` in the temp user-data directory. `getDb` lives in the main process. The production path was not opened: the launch test sets `CAROUSEL_STUDIO_USER_DATA`. |
+| V-US08-2 | A fresh database applies the versioned migrations. Version 1 is `schema_version` and `profile` (`id`, `displayName`, `outputFolder`, `defaultStyleId`, `modelConfig`, `createdAt`). | Pass for the resulting schema. `tests/db.test.ts` opens an empty directory, finds `studio.sqlite`, and expects `profile` to have those columns. The stored version after a fresh open is 2, because the US-10 migration is in the same runner. |
+| V-US08-3 | A second open does not reapply version 1. A version-1 file upgrades without losing its profile row. | Pass. The second-open test inserts one profile row and expects the count to stay 1. The upgrade test seeds version 1, expects version 2, and expects `profile-1` to remain. |
+| V-US08-4 | The runner refuses to skip a version. | Fail. See DEF-MS1-01. |
+| V-US08-5 | The native module is identified for macOS arm64, Windows x64, and Windows ARM64. | Pass for the choice. `package-lock.json` resolves `better-sqlite3` 13.2.0, and the implementation notes name that module for the three DP-02 targets. This run did not rebuild it for Windows. Those binaries belong to US-12. |
+
+### US-11 — Vietnamese strings, slugs, and the app protocol
+
+Story status in the backlog: Done. Work: WB-14.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US11-1 | Renderer copy comes from one UTF-8 resource file. | Pass for the strings this shell shows. `src/shared/locales/vi.json` holds `app.title` (`Carousel Studio`) and two Vietnamese protocol errors. Main sets `me.title` with `t('app.title')`. The renderer writes that title into the document title and the heading. The launch test expected both the title and the body to be `Carousel Studio`. |
+| V-US11-2 | The ASCII slug helper strips Vietnamese diacritics and characters that are unsafe in paths. Empty input yields an empty slug. | Pass. `tests/shared/slug.test.ts` expects `Tiếng Việt có dấu` → `tieng-viet-co-dau`, `Đường đi quá xa` → `duong-di-qua-xa`, empty input → `''`, and strips `/`, `?`, `#`, and other unsafe characters. |
+| V-US11-3 | The display string stays unchanged while the path uses the slug. | Inconclusive for a product path. The helper returns a new string and the tests do not write an output folder. No screen shows a display name beside a slug yet. That pairing arrives with output paths in later stories. |
+| V-US11-4 | A request whose resolved path is outside the user-data directory is refused. | Pass for the resolver the handler calls. `resolveStudioPath` returns null for `../outside.txt`, `../../outside.txt`, `dir/../../outside.txt`, and `/../../outside.txt`. The `studio://` handler returns HTTP 403 and `t('errors.traversal_denied')` when the resolver returns null. No test issues a `studio://` request to a running app. An absolute-looking path such as `/etc/passwd` is pinned under the user-data root rather than read from the real filesystem. |
+
+### US-10 — Logging and secret sanitizer
+
+Story status in the backlog: Ready. The logger is in the tree. Work: WB-13. This report does not mark the story Done. The work-item definition of done still asks for a merge and CI green on macOS and Windows, and this repository has no application CI.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US10-1 | A failure appends one `errorLogs` row and one line in `logs/studio-YYYY-MM-DD.jsonl` under user data. | Pass. `tests/main/logger.test.ts` expects one JSONL file matching `studio-YYYY-MM-DD.jsonl`, one line, and the same message in the row and the line. |
+| V-US10-2 | The sanitizer removes API keys, authorization values, and image bytes from message and detail before either sink. | Pass. The logger test puts a dummy key shape, an `Authorization:` value, a `data:image/png;base64` payload, a long `b64_json`, `imageBytes`, a non-base64 `jpeg`, and an 8-byte buffer through `logError`, and expects those raw values to be absent from the row and the JSONL line. `tests/shared/sanitizer.test.ts` covers the same shapes on the pure function, and expects ordinary `metadata`, `content`, and `caption` fields to stay unchanged. The fixture secret is a dummy shape, not a live key. |
+| V-US10-3 | The JSONL file name date is the date on the entry timestamp. | Pass. The logger test expects `parsed.timestamp` to start with the date encoded in the file name. |
+| V-US10-4 | A renderer error is forwarded through a dedicated preload operation into the same log, with `phase` `renderer`. | Pass. `tests/renderer-error-log.test.ts` removes `<div id="root"></div>` from the built renderer, launches the app, and expects one JSONL line and one `errorLogs` row with `phase` `renderer`, `component` `renderer`, and message `Missing #root`. |
+
+The implementation notes say the tests did not crash the renderer process or throw from `uncaughtException` in the main process. Those listeners exist. This run did not add coverage for them. That leaves V-US10-4 covering the preload forward path the story names.
+
+### US-09 — First launch: name and output folder
+
+The story file says Not started. The index row says Ready. US-08 and US-11 are Done and the story names no gate, which is the index rule for Ready. This report does not change either file. Work: WB-12. No probe code and no probe test were found. `vi.json` has no D-32 string. The launch test expects `output/` to be absent and `outputFolder.status` to be `unchecked`.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US09-1 | First launch asks for a display name and writes one `profile` row whose `outputFolder` is `output/` inside user data. | Not run |
+| V-US09-2 | The main process creates `output/`, writes a probe file, and deletes it. **Kiểm tra lại** runs the probe again. | Not run |
+| V-US09-3 | Failure shows the readable Vietnamese error and the folder location, and blocks the path that would treat the folder as usable. | Not run |
+| V-US09-4 | A successful check is not treated as proof that a later accept can write (D-32). | Not run |
+| V-US09-5 | Automated tests cover probe success and probe failure. | Not run |
+
+### US-12 — Unsigned installers from CI
+
+Story status: Not started. Work: WB-15. Depends on US-09 and US-10. The delivery plan records ED-3 (repository visibility not switched, CI runners unset) and ED-4 (test machines not named as available). This run did not re-check GitHub or the machines.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US12-1 | CI attaches a macOS arm64 `.dmg`, a Windows x64 `.exe`, a Windows ARM64 `.exe`, and the source to a draft GitHub Release of the public repository. | Not run |
+| V-US12-2 | Each installer opens on a matching DP-02 machine, and the unsigned-launch steps are observed. | Not run |
+| V-US12-3 | **Cài đặt** shows the running version and the source link for that version. | Not run |
+| V-US12-4 | A port check on each installed app shows no listener. | Not run |
+| V-US12-5 | The output-folder failure path on the installed app shows the D-32 message. | Not run |
+| V-US12-6 | The installer contains no API key and no access token. | Not run |
+
+## 6. Non-functional results
+
+| Area | Result |
+| --- | --- |
+| Security | Pass for the local preload surface and the no-listener launch on this Mac (V-US07-2, V-US07-3, V-US07-5). The packaged VAL-11 review remains Not run. |
+| Privacy | Pass for the logger fixtures (V-US10-2). The launch test found no `credentials.enc`. No installer was scanned. Live keys are not part of this run. |
+| Accessibility | Inconclusive. MS-1 has no contact sheet. WCAG AA contrast is WB-34. The only visible string checked here is the product name. |
+| Performance | Not run. MS-1 sets no latency target. |
+| Reliability | Partial. Idempotent reopen passed (V-US08-3). The skipped-version refusal failed (V-US08-4). Sleep, wake, and kill recovery are MS-4. |
+
+## 7. Defects and severity
+
+| ID | Severity | Story | Finding | Reproduction |
+| --- | --- | --- | --- | --- |
+| DEF-MS1-01 | Low | US-08 | The migration runner does not refuse a skipped version. On a fresh database `migrate` creates `profile` and `errorLogs`, then inserts `schema_version` 2. There is no error when version 1 is never stored as its own row. A file that already claims a version greater than or equal to 2 is left untouched, including a version the runner does not know. | Read `src/main/db.ts`. `tests/db.test.ts` expects a fresh database to be version 2 and expects a seeded version-1 file to become version 2. No test expects a throw. Both current schemas are still applied on an empty file and on a version-1 file, so this does not drop today's tables. It leaves the US-08 Done-when clause unmet. The story file remains Done. |
+| DEF-MS1-02 | Low | US-08 | The working copy of the implementation notes lists `better-sqlite3` 11.8.1. `package.json` depends on `^13.2.0` and `package-lock.json` resolves 13.2.0. | Compare section 5 of `implementation-notes.md` with the lockfile entry `node_modules/better-sqlite3`. |
+
+Traceability gap, not a product defect: the US-09 story file says Not started and the index says Ready. See section 5.
+
+## 8. Metric baseline and instrumentation check
+
+MS-1 does not collect M7, M8, M10, M11, M14, M15, or M16. Those queries are WB-71. No baseline number is claimed.
+
+The SD-19 sink is present and the tests above wrote sanitized rows to `errorLogs` and to a dated JSONL file. `usageEvents` is US-20 and is absent. Instrumentation for the milestone's own logging check is in place on this tree. Production metrics are not.
+
+## 9. Residual risks
+
+| Risk | Why it remains |
+| --- | --- |
+| DR-5, ED-4 | SQLite and unsigned install behavior are only evidenced on one Mac. Windows x64 and Windows ARM64 have no build in this run. |
+| ED-3 | The delivery plan still says the GitHub repository has not been switched to public and CI runners are unset. US-12 stops while the repository is private. |
+| Dev-server port | `npm run dev` is outside the launch test. The implementation notes record that the dev path listens on the Vite port. The passing check used a `file:` URL with `ELECTRON_RENDERER_URL` unset. |
+| Traversal log | The `studio://` handler writes a blocked path with `console.error` before returning 403. That line does not go through the sanitizer. This run did not put a key in a path. |
+| Work-item definition of done | Section 9 of the delivery plan asks for CI green on macOS and Windows. There is no application CI. Local tests on one Mac do not meet that clause. |
+| DEF-MS1-01 | A later migration (US-34) can inherit a runner that stores the latest version without a refusal. |
+
+## 10. Release recommendation and conditions
+
+**No-go** for the MS-1 milestone gate.
+
+The local shell, database, strings, protocol resolver, and logger match the checks marked Pass above, on one Mac, from `npm test` at `33a9516`. The gate also requires CI-built installers on both systems, a port check there, and the D-32 failure message. Those checks are Not run. VAL-11 is not passed.
+
+This is not a conditional go. The missing installer evidence is the gate itself.
+
+Conditions that have to be true before this report can move the milestone to go:
+
+1. DEF-MS1-01 is fixed, or the accountable owner accepts the current runner in writing and the US-08 Done-when text is updated to match.
+2. US-09 V-US09-1 through V-US09-5 pass, including the D-32 sentence from `vi.json`.
+3. US-12 V-US12-1 through V-US12-6 pass on a draft public release: macOS arm64, Windows x64, and Windows ARM64.
+4. The delivery plan's milestone definition of done is updated with that evidence, including CI on both systems.
+
+R1 stays no-go. VAL-03, VAL-04, VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, and VAL-15 have no evidence here, and the key half of VAL-11 has not run.
+
+Next owner: engineering for US-09, DEF-MS1-01, and the US-10 story close; product owner for ED-3 and ED-4 before US-12.

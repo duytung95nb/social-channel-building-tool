@@ -197,7 +197,7 @@ Story-level edges, including which MS-5 stories can start beside MS-4, are in th
 | MS-6      | Migrations from each prior schema fixture; pending-job resume with an older template version.                                          | VAL-12 and VAL-13: `rc.1` → `rc.2` on both systems with a saved key and a finished slide; blocked-update path keeps the old version.  | DG-9, SD-17, SD-25                        |
 | MS-7      | Full suite on the release commit.                                                                                                       | Acceptance run by operators; VAL-04 rerun; security pass.                                                                              | AC-01–AC-14 local portions, D-30          |
 
-Results, defects and operator findings go to `docs/06-validation/validation-report.md`, kept separate from metadata comparisons as the desktop acceptance note in `mvp-local.md` requires.
+Results, defects and operator findings go to `docs/06-validation/validation-report.md`, kept separate from metadata comparisons as the desktop acceptance note in `mvp-local.md` requires. The 2026-12-17 MS-1 record in that report leaves the milestone gate open: local tests passed on one Mac, and the installers, the output-folder failure, and the port check on both systems have not run.
 
 ## 6. Data, migration, rollout, and operational work
 
