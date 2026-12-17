@@ -1,0 +1,12 @@
+import strings from './locales/vi.json'
+
+export type StringKey = keyof typeof strings
+export type ShellKey = keyof (typeof strings)['shell']
+export type AppKey = keyof (typeof strings)['app']
+export type ErrorKey = keyof (typeof strings)['errors']
+
+export function t(key: `shell.${ShellKey}` | `app.${AppKey}` | `errors.${ErrorKey}`): string {
+  const [section, subKey] = key.split('.') as [keyof typeof strings, string]
+  // @ts-expect-error - key splitting
+  return strings[section][subKey] || key
+}

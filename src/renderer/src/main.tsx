@@ -1,14 +1,22 @@
+import './report-renderer-error'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
+import { reportRendererFailure } from './report-renderer-error'
 
-const root = document.getElementById('root')
-if (!root) {
-  throw new Error('Missing #root')
+async function mount(): Promise<void> {
+  const root = document.getElementById('root')
+  if (!root) {
+    const error = new Error('Missing #root')
+    await reportRendererFailure(error)
+    throw error
+  }
+
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
 }
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+void mount()

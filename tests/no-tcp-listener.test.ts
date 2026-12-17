@@ -15,7 +15,7 @@ type ReadyPayload = {
   title?: string
   body?: string
   windowTitle?: string
-  me?: { appId: string; productName: string; profile: null }
+  me?: { appId: string; productName: string; title: string; profile: null }
   outputFolder?: { status: string }
   bridgeKeys?: string[]
   hasIpcRenderer?: boolean
@@ -176,10 +176,11 @@ it('launches the built shell with no dev server and no TCP listener', async () =
   expect(payload.me).toEqual({
     appId: 'app.carouselstudio.desktop',
     productName: 'Carousel Studio',
+    title: 'Carousel Studio',
     profile: null,
   })
   expect(payload.outputFolder).toEqual({ status: 'unchecked' })
-  expect(payload.bridgeKeys).toEqual(['me', 'outputFolder'])
+  expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError'])
   expect(payload.hasIpcRenderer).toBe(false)
   expect(payload.hasRequire).toBe(false)
   expect(payload.hasProcess).toBe(false)
@@ -193,7 +194,7 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     nodeIntegration: false,
     sandbox: true,
   })
-  expect(existsSync(join(userData, 'studio.sqlite'))).toBe(false)
+  expect(existsSync(join(userData, 'studio.sqlite'))).toBe(true)
   expect(existsSync(join(userData, 'credentials.enc'))).toBe(false)
   expect(existsSync(join(userData, 'output'))).toBe(false)
   if (realUserData && !realUserDataExisted) {

@@ -3,14 +3,14 @@ import type { MeResult } from '../../shared/operations'
 import './App.css'
 
 export function App() {
-  const [productName, setProductName] = useState<MeResult['productName']>('')
+  const [title, setTitle] = useState<MeResult['title']>('')
 
   useEffect(() => {
     let cancelled = false
     void window.studio.me().then((me) => {
       if (cancelled) return
-      document.title = me.productName
-      setProductName(me.productName)
+      document.title = me.title
+      setTitle(me.title)
     })
     return () => {
       cancelled = true
@@ -19,7 +19,7 @@ export function App() {
 
   return (
     <main>
-      <h1>{productName}</h1>
+      <h1>{title}</h1>
     </main>
   )
 }

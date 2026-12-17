@@ -1,0 +1,63 @@
+{
+  "storiesDir": "docs/04-delivery-planning/user-stories",
+  "storyIdPattern": "US-\\d+",
+  "context": [
+    "docs/04-delivery-planning/user-stories/README.md (standing constraints, how a story becomes Done)",
+    "docs/04-delivery-planning/AGENTS.md (story file, index, graph and status rules)",
+    "docs/04-delivery-planning/delivery-plan.md (section 9, definition of done)",
+    "docs/03-solution-design/mvp-local.md (SD entries, security controls, flows)",
+    "docs/05-implementation/AGENTS.md (implementation notes rules)"
+  ],
+  "preflight": {
+    "statusField": "Status",
+    "allowedStatuses": ["Ready", "In progress"],
+    "gateField": "Gate",
+    "codingField": "Coding",
+    "dependsOnField": "Depends on",
+    "indexFile": "docs/04-delivery-planning/user-stories/README.md",
+    "doneStatuses": ["Done"]
+  },
+  "verifyCommands": [],
+  "qeChecks": [
+    "Find the test, typecheck, and build scripts in package.json and run the ones relevant to this story. Report each exit code.",
+    "Check every standing constraint in user-stories/README.md against the change: no TCP port, contextIsolation on, nodeIntegration off, preload exposes only the operations named for the story, Vietnamese copy from the one resource file, no keys or image bytes in git, logs, or the renderer.",
+    "Check the work-item definition of done in delivery-plan.md section 9. Mark items that need CI or another operating system as unverifiable with the reason.",
+    "Check that every gate (OD-xx, DP-xx) the story names is already an SD entry before dependent code exists. If code guesses an answer, return BLOCKED_ON_GATE.",
+    "Check that docs/05-implementation/implementation-notes.md records any deviation from mvp-local.md and claims only behavior that a test showed.",
+    "Check that the app build does not import or package spikes/ms0/."
+  ],
+  "sweConstraints": [
+    "Apply the standing constraints in docs/04-delivery-planning/user-stories/README.md.",
+    "Record a deviation from mvp-local.md in docs/05-implementation/implementation-notes.md. Claim only behavior that tests have shown.",
+    "Automated tests use fake Anthropic and OpenAI responses. Never call a paid provider."
+  ],
+  "finalizeInstructions": "Follow docs/04-delivery-planning/AGENTS.md. Set {{storyId}} to Done in {{storyFile}}. In the same change update the backlog row, the status counts, the Mermaid node label and its class assignment in docs/04-delivery-planning/user-stories/README.md. Set any story whose dependencies are now all Done to Ready where its gates are closed, and update its row and node too. Update docs/05-implementation/implementation-notes.md (status, mapping, verification performed, remaining work) using only evidence from the QE report and test runs.",
+  "forbiddenContent": [
+    {
+      "id": "no-harness-import",
+      "pattern": "spikes/ms0",
+      "pathPattern": "^(src|electron|app|packaging)/",
+      "message": "The app build must not import or package spikes/ms0/."
+    },
+    {
+      "id": "node-integration-on",
+      "pattern": "nodeIntegration\\s*:\\s*true",
+      "pathPattern": "^src/",
+      "message": "nodeIntegration stays off."
+    },
+    {
+      "id": "context-isolation-off",
+      "pattern": "contextIsolation\\s*:\\s*false",
+      "pathPattern": "^src/",
+      "message": "contextIsolation stays on."
+    },
+    {
+      "id": "opens-tcp-port",
+      "pattern": "\\b(createServer|\\.listen)\\s*\\(",
+      "pathPattern": "^src/",
+      "excludePathPattern": "\\.(test|spec)\\.",
+      "message": "The app opens no TCP port."
+    }
+  ],
+  "maxRounds": 3
+}
