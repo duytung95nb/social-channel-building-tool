@@ -45,7 +45,7 @@ Effort is in ideal engineer-days for one full-time engineer experienced with Ele
 | MS-3 | First carousel end to end             | Brief with an inline new style → **Generating script** → **Generating slides** → contact sheet → **Chấp nhận** → folder with slides, `caption.md` and `meta.json`, listed in **Đầu ra**.                     | Local AC-01, AC-04, AC-10 and AC-13 pass on one machine. M7, M8 and M10 hold for every accepted test job.                             | 11–17               |
 | MS-4 | Review loop, failure and resilience   | Script approval and send-back, slide regenerate, drop with reasons, failed components with `Thử lại x/3`, resume after kill, sleep and wake, and eight jobs in flight.                                       | Local AC-03, AC-06, AC-07 pass. VAL-06, VAL-10, VAL-14 pass; VAL-15 retry and logging parts pass.                                    | 10–15               |
 | MS-5 | Patterns and lessons                  | Save and pin patterns and lessons, see the "sẽ được dùng" set on the brief, compose a lesson from stored regeneration commands, and read the loaded context in `meta.json`.                                  | Local AC-09, AC-11 and AC-12 pass. VAL-15 compose part passes. Preview, snapshot and prompt agree under OD-18's overflow cases.       | 5–8                 |
-| MS-6 | Updates and release hardening         | `1.0.0-rc.1` with a saved key and a finished slide updates to `rc.2` on both systems, following the Vietnamese guides, with the key decryptable and no slide bought twice.                                  | VAL-12 and VAL-13 pass. OD-21, OD-22, OD-23 and OD-28 resolved and implemented.                                                      | 6–10                |
+| MS-6 | Updates and release hardening         | `1.0.0-rc.1` with a saved key and a finished slide updates to `rc.2` on both systems, following the Vietnamese guides, with the key decryptable and no slide bought twice.                                  | VAL-12 and VAL-13 pass. OD-21, OD-22 and OD-23 resolved and implemented. The public feed (SD-27) is the one the app checks.           | 6–10                |
 | MS-7 | Release candidate and desktop sign-off | Operators run the acceptance checklist on their own computers with the release candidate.                                                                                                                    | R1 criteria in section 1 are met and DP-07 says ship.                                                                                 | 5–10 (includes fix time) |
 
 Total: about 50–82 ideal engineer-days, roughly 10–16 calendar weeks for one engineer before contingency, operator availability and provider-quota waits (assumption).
@@ -64,7 +64,7 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | WB-02 | Create a GitHub remote for this repository, which stores the app code and publishes releases (DP-01, resolved). Put the throwaway harness in its own folder (proposal: `spikes/ms0/`) that the app build never imports or packages. | SD-10, SD-17                            |
 | WB-03 | Write prompt template v1 `prompts/carousel/script.vi.md` as a structured version of the SOP carousel instruction; operators confirm it carries the same duties. Store model IDs as a versioned config file.                  | NFR-04, NG10, D-21, DG-7                |
 | WB-04 | Build the script call (structured JSON, 2–20 slide guard, repair call) and the render call (`/v1/images/edits`, ≤16 references, `1152x2048` request, downscale to `1080x1920` JPEG).                                         | FR-07, SD-21, SD-22, SD-23              |
-| WB-05 | Operators supply lock images for 3 products and 3 characters, and 20 fixture briefs including at least one non-hair-care product and the SOP hair-topic wording. Lock images stay in an ignored folder and are never committed, because this repository may become public (OD-28). API keys are passed as environment variables, never in a committed file. | AC-10, VAL-03, VAL-04, NG13             |
+| WB-05 | Operators supply lock images for 3 products and 3 characters, and 20 fixture briefs including at least one non-hair-care product and the SOP hair-topic wording. Lock images stay in an ignored folder and are never committed, because this repository is public (SD-27, resolving OD-28). API keys are passed as environment variables, never in a committed file. | AC-10, VAL-03, VAL-04, NG13             |
 | WB-06 | Run VAL-03 and VAL-04; record results in `validation-report.md`. Record OD-14, OD-15, OD-16 and OD-17 answers as SD entries in `mvp-local.md`.                                                                              | VAL-03, VAL-04, OD-14–OD-17             |
 
 ### MS-1 — Packaged walking skeleton
@@ -76,7 +76,7 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | WB-12 | First launch: display name (`profile`, `me`), create `output/`, write-and-remove probe, **Kiểm tra lại**.                                                                                                                  | SD-16, D-32, AC-04            |
 | WB-13 | Logging baseline: `errorLogs` table, rotated JSONL under `logs/`, key and image-byte sanitizer, forwarding of renderer errors.                                                                                              | SD-19                         |
 | WB-14 | Vietnamese string resource file, UTF-8 throughout, ASCII slug helper for output paths. App protocol that serves only files inside the user-data folder.                                                                    | NFR-01, §5 local API          |
-| WB-15 | CI builds the unsigned `.dmg` and `.exe` on macOS and Windows runners and attaches them, with the source, to a draft GitHub Release. **Cài đặt** shows the version and source link.                                        | SD-17, SD-25, DG-9            |
+| WB-15 | CI builds unsigned installers for macOS Apple silicon (arm64), Windows x64, and Windows ARM64, and attaches them, with the source, to a draft GitHub Release of the public repository (SD-27). **Cài đặt** shows the version and source link. | SD-17, SD-25, SD-27, DG-9     |
 
 ### MS-2 — Keys, model settings, catalog
 
@@ -145,8 +145,8 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | ---- | ------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------ |
 | ED-1 | Studio Anthropic and OpenAI project keys with spend limits; provider confirmation of the shared-key setup.  | Studio account owner (unnamed) | Every paid call, starting MS-0 |
 | ED-2 | Lock images for 3 products and 3 characters, 20 fixture briefs, and operator time to review VAL-04.         | Trân and Trúc               | MS-0 gate                      |
-| ED-3 | GitHub remote for this repository (DP-01), its visibility for the update feed (OD-28), and CI runners for macOS and Windows. Remote `git@github.com:duytung95nb/social-channel-building-tool.git` is `origin` (2026-12-17, US-02). No release published. Visibility and CI runners remain open. | Product owner               | MS-1 installers                |
-| ED-4 | One macOS and one Windows test machine matching the operators' systems and CPU architectures (DP-02).      | Product owner               | MS-1 demo onward               |
+| ED-3 | GitHub remote for this repository (DP-01), a public repository for the public update feed (SD-27), and CI runners for macOS arm64, Windows x64, and Windows ARM64 (DP-02). Remote `git@github.com:duytung95nb/social-channel-building-tool.git` is `origin` (2026-12-17, US-02). No release published. The visibility decision is public; the GitHub setting has not been switched. CI runners remain open. | Product owner               | MS-1 installers                |
+| ED-4 | Test machines for the DP-02 targets: one Apple silicon Mac (M1) and Windows machines that can install the x64 and ARM64 builds.      | Product owner               | MS-1 demo onward               |
 | ED-5 | An OpenAI rate-limit tier that can absorb eight concurrent jobs (OD-17).                                    | Studio account owner        | VAL-06, AC-06                  |
 | ED-6 | Operator time on their own computers for the acceptance run.                                                 | Trân and Trúc               | MS-7                           |
 
@@ -159,7 +159,7 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | MS-3 paid runs          | OD-14 (uncertain provider outcome); OD-17 starting values             |
 | MS-4                    | OD-19 (partial failure and cancellation), OD-20 (interrupted filing)  |
 | MS-5                    | OD-18 (context overflow)                                              |
-| MS-6                    | OD-21 (local deletion), OD-22 (release provenance), OD-23 (in-flight upgrades), OD-28 (public update feed) |
+| MS-6                    | OD-21 (local deletion), OD-22 (release provenance), OD-23 (in-flight upgrades). OD-28 is resolved as SD-27. |
 
 ### Critical path
 
@@ -216,8 +216,8 @@ Results, defects and operator findings go to `docs/06-validation/validation-repo
 | DR-2 | VAL-04 shows pack or face drift, or broken Vietnamese diacritics, at the default model and quality (TR-1).                      | Runs first, in MS-0. DP-03 chooses between tuning defaults, raising quality, or revisiting SD-22 before UI work.                                       |
 | DR-3 | The configured model IDs, sizes or reference limits differ for the studio accounts from what the design verified (OD-16).       | Request fixtures against the studio accounts in MS-0 before any batch spend.                                                                           |
 | DR-4 | Shared provider quota throttles eight jobs past three retries (TR-2).                                                           | ED-5 and OD-17 before VAL-06; the dispatcher limit is configuration, not code.                                                                          |
-| DR-5 | Native SQLite module or `safeStorage` behaves differently per system, architecture or after an unsigned update (TR-10).         | Installers from MS-1; VAL-12 and VAL-13 in MS-6 on both systems; DP-02 fixes the architecture list early.                                              |
-| DR-6 | A private repository would force the updater to carry a token, which conflicts with shipping no secrets in the installer.      | OD-28 before MS-1 publishes anything.                                                                                                                   |
+| DR-5 | Native SQLite module or `safeStorage` behaves differently per system, architecture or after an unsigned update (TR-10).         | Installers from MS-1; VAL-12 and VAL-13 in MS-6 on macOS arm64, Windows x64, and Windows ARM64. DP-02 is resolved (2026-12-17).                         |
+| DR-6 | A private repository would force the updater to carry a token, which conflicts with shipping no secrets in the installer.      | **Resolved 2026-12-17 as SD-27:** the repository and the update feed are public, so the installer carries no token. The GitHub visibility setting is not switched yet. |
 | DR-7 | Operator time for fixtures, VAL-04 review and acceptance is not scheduled.                                                      | ED-2 and ED-6 named in this plan; book the sessions when MS-0 starts.                                                                                   |
 | DR-8 | Spike and acceptance runs spend real API budget with no agreed ceiling.                                                         | WB-01 spend limits; `usageEvents` and provider consoles show spend per spike in the validation report.                                                 |
 | DR-9 | An open design decision is answered inside code and the design document drifts.                                                 | Section 4 gates; the definition of done requires an SD entry before the code that depends on it merges.                                                 |
@@ -226,15 +226,15 @@ Results, defects and operator findings go to `docs/06-validation/validation-repo
 
 | Role                         | Person                     | Owns                                                                                     |
 | ---------------------------- | -------------------------- | ---------------------------------------------------------------------------------------- |
-| Product owner                | Repository owner (assumption) | OD-28, DP-04, DP-05, DP-07; ED-3, ED-4; scope changes in `product-definition.md`        |
-| Engineering lead             | Unassigned                 | OD-14–OD-23, OD-28; all WB items; estimates; implementation and validation documents     |
+| Product owner                | Repository owner (assumption) | DP-04, DP-05, DP-07; ED-3, ED-4; scope changes in `product-definition.md`. OD-28 is resolved. |
+| Engineering lead             | Unassigned                 | OD-14–OD-23; all WB items; estimates; implementation and validation documents     |
 | Studio account owner         | Unnamed                    | ED-1, ED-5; spend limits; key rotation                                                   |
 | Operators                    | Trân, Trúc                 | ED-2, ED-6; prompt template review; VAL-04 judgement; DP-03 input; acceptance run        |
 
 | ID    | Decision                                                                                                                                         | Owner                         | Needed by       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | --------------- |
-| DP-01 | **Resolved 2026-12-15:** this repository stores the app code and publishes the installers and source. Its visibility remains open in OD-28.     | Product owner                 | Done            |
-| DP-02 | Target systems: macOS on Apple silicon, Intel or both; Windows version and architecture of the operators' computers.                           | Product owner with operators  | Start of MS-1   |
+| DP-01 | **Resolved 2026-12-15:** this repository stores the app code and publishes the installers and source. **Visibility resolved 2026-12-17 as SD-27:** the repository is public. | Product owner                 | Done            |
+| DP-02 | **Resolved 2026-12-17:** macOS Apple silicon (M1, arm64). Windows x64 and Windows ARM64. Intel macOS is not a target. The Windows version was not named. | Product owner with operators  | Done            |
 | DP-03 | Go or change after VAL-04: keep defaults, change model or quality, or revisit image-rendered text (SD-22).                                      | Operators and engineering lead | MS-0 gate       |
 | DP-04 | Whether operators get a pre-release pilot build after MS-4 or MS-5, accepting that they may reinstall by hand before the updater exists.        | Product owner                 | End of MS-4     |
 | DP-05 | Staffing: one engineer (serial plan) or two (MS-5 in parallel with MS-4).                                                                       | Product owner                 | Start of MS-0   |
@@ -266,6 +266,6 @@ Not planned here; each item stays in the document named.
 
 Met: the first releasable increment (R1) is defined; work is ordered by dependency and risk, with the image-quality and packaging risks first; every milestone has a verification gate; external dependencies and design decisions are listed against the milestone they block.
 
-Unmet: no engineering owner (DP-05); ED-1 has no answer, so MS-0 cannot start; DP-02 and OD-28 have no answer, so MS-1 cannot publish installers; estimates have not been reviewed by the engineer who will do the work.
+Unmet: no engineering owner (DP-05); ED-1 has no answer, so MS-0 cannot start; the GitHub repository is not public yet and CI runners are not set (ED-3), so MS-1 cannot publish installers; estimates have not been reviewed by the engineer who will do the work. OD-28 and DP-02 are answered.
 
-Next owner: Product owner for OD-28, DP-02 and DP-05; studio account owner for ED-1; then the engineering lead to re-estimate and start MS-0 and MS-1.
+Next owner: Product owner for DP-05, for switching the repository to public, and for ED-3 runners and ED-4 machines; studio account owner for ED-1; then the engineering lead to re-estimate and start MS-0 and MS-1.

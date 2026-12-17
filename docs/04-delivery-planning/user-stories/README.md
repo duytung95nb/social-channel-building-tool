@@ -248,6 +248,6 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 ## Notes
 
-With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05, ED-1, DP-02, and OD-28 remain the blockers named there. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
+With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-MS-1 starts at US-07 once US-02 is Done, including while ED-1 is still open. The implementer prompt and plan for that shell are in the US-07 file. After US-07, the milestone order is US-08 and US-11, then US-10, then US-09, then US-12. US-12 still waits on DP-02 and OD-28.
+MS-1 starts at US-07 once US-02 is Done, including while ED-1 is still open. The implementer prompt and plan for that shell are in the US-07 file. US-07 does not build or publish installers. After US-07, the milestone order is US-08 and US-11, then US-10, then US-09, then US-12. US-12 publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.
