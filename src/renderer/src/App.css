@@ -9,13 +9,58 @@ body {
 }
 
 main {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 h1 {
-  margin: 0;
+  margin: 0 0 0.5rem;
   font-size: 2rem;
   font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #18181b;
+  background: #18181b;
+  color: #fafafa;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.alert {
+  color: #7f1d1d;
 }

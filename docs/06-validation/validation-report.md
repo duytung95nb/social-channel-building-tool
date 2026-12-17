@@ -160,7 +160,7 @@ The SD-19 sink is present and the tests above wrote sanitized rows to `errorLogs
 | --- | --- |
 | DR-5, ED-4 | SQLite and unsigned install behavior are only evidenced on one Mac. Windows x64 and Windows ARM64 have no build in this run. |
 | ED-3 | The delivery plan still says the GitHub repository has not been switched to public and CI runners are unset. US-12 stops while the repository is private. |
-| Dev-server port | `npm run dev` is outside the launch test. The implementation notes record that the dev path listens on the Vite port. The passing check used a `file:` URL with `ELECTRON_RENDERER_URL` unset. |
+| Dev-server port | The launch test used a `file:` URL with `ELECTRON_RENDERER_URL` unset. At the time of that run, `npm run dev` was `electron-vite dev` and listened on the Vite port. On 2026-12-17 the script was changed to `electron-vite preview`, which does not start that server. |
 | Traversal log | The `studio://` handler writes a blocked path with `console.error` before returning 403. That line does not go through the sanitizer. This run did not put a key in a path. |
 | Work-item definition of done | Section 9 of the delivery plan asks for CI green on macOS and Windows. There is no application CI. Local tests on one Mac do not meet that clause. |
 | DEF-MS1-01 | An older build can accept a newer database without checking whether the schema is compatible. US-34 can inherit this gap. |

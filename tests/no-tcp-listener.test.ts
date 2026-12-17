@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { arch, homedir, platform, release, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
+import strings from '../src/shared/locales/vi.json'
 
 const require = createRequire(import.meta.url)
 const root = join(import.meta.dirname, '..')
@@ -15,8 +16,15 @@ type ReadyPayload = {
   title?: string
   body?: string
   windowTitle?: string
-  me?: { appId: string; productName: string; title: string; profile: null }
-  outputFolder?: { status: string }
+  me?: {
+    appId: string
+    productName: string
+    title: string
+    profile: null
+    outputFolderSet: boolean
+    retention: string
+  }
+  outputFolder?: { status: string; outputFolder?: string; provesLaterWrite?: boolean }
   bridgeKeys?: string[]
   hasIpcRenderer?: boolean
   hasRequire?: boolean
@@ -178,15 +186,27 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     productName: 'Carousel Studio',
     title: 'Carousel Studio',
     profile: null,
+    outputFolderSet: false,
+    retention: strings.app.retention,
   })
-  expect(payload.outputFolder).toEqual({ status: 'unchecked' })
+  expect(payload.outputFolder).toEqual({
+    status: 'unchecked',
+    outputFolder: 'output/',
+    provesLaterWrite: false,
+  })
   expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError'])
   expect(payload.hasIpcRenderer).toBe(false)
   expect(payload.hasRequire).toBe(false)
   expect(payload.hasProcess).toBe(false)
   expect(payload.preloadGlobalLeaked).toBe(false)
   expect(payload.title).toBe('Carousel Studio')
-  expect(payload.body).toBe('Carousel Studio')
+  expect(payload.body).toContain('Carousel Studio')
+  expect(payload.body).toContain(strings.firstLaunch.nameHint)
+  expect(payload.body).toContain(strings.firstLaunch.nameLabel)
+  expect(payload.body).toContain(strings.firstLaunch.continue)
+  expect(payload.body).toContain(strings.app.retention)
+  expect(payload.body).not.toContain('Brief mới')
+  expect(payload.body).not.toContain(strings.errors.output_folder_unwritable)
   expect(payload.windowTitle).toBe('Carousel Studio')
   expect(payload.url?.startsWith('file:')).toBe(true)
   expect(payload.preferences).toEqual({
