@@ -3,7 +3,7 @@ import { sanitize } from '../../src/shared/sanitizer'
 
 describe('sanitizer', () => {
   it('redacts API keys', () => {
-    const key = 'sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789'
+    const key = 'sk-dummy-key-for-testing-purposes'
     const input = `Error: invalid key ${key}`
     expect(sanitize(input)).toBe('Error: invalid key [REDACTED KEY]')
   })
