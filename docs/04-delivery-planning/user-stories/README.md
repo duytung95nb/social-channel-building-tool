@@ -33,11 +33,11 @@ Counted from the story files on 2026-12-17.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 37 | `notStarted` |
-| Ready | 3 | `ready` |
+| Not started | 30 | `notStarted` |
+| Ready | 6 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 0 | `blocked` |
-| Done | 1 | `done` |
+| Done | 5 | `done` |
 
 ## Ordered backlog
 
@@ -49,18 +49,18 @@ Counted from the story files on 2026-12-17.
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Ready | Required for fixture text only | US-02 |
 | 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Not started | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
 | 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
-| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Ready | Required | US-02 |
-| 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Not started | Required | US-07 |
-| 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Not started | Required | US-07 |
-| 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Not started | Required | US-08 |
-| 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Not started | Required | US-08, US-11 |
+| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
+| 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
+| 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
+| 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Done | Required | US-08 |
+| 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Ready | Required | US-08, US-11 |
 | 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Not started | Required | US-09, US-10, US-02 |
 | 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Not started | Required | US-12 |
 | 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Not started | Required | US-08, US-11, and the config from US-03 |
-| 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Not started | Required | US-08, US-11 |
+| 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Ready | Required | US-08, US-11 |
 | 16 | [US-16](US-16-library-screens.md) | Library screens | MS-2 | Not started | Required | US-15 |
-| 17 | [US-18](US-18-job-state-machine-and-queue.md) | Job state machine and queue | MS-3 | Not started | Required | US-08 |
-| 18 | [US-20](US-20-usage-event-on-every-provider-call.md) | Usage event on every provider call | MS-3 | Not started | Required | US-08 |
+| 17 | [US-18](US-18-job-state-machine-and-queue.md) | Job state machine and queue | MS-3 | Ready | Required | US-08 |
+| 18 | [US-20](US-20-usage-event-on-every-provider-call.md) | Usage event on every provider call | MS-3 | Ready | Required | US-08 |
 | 19 | [US-17](US-17-brief-a-carousel.md) | Brief a carousel | MS-3 | Not started | Required | US-13, US-14, US-16, US-18, US-06 |
 | 20 | [US-19](US-19-generate-script-and-slides-on-the-default-path.md) | Generate script and slides on the default path | MS-3 | Not started | Required, new main-process code | US-17, US-18, US-20, US-03, US-06 |
 | 21 | [US-21](US-21-contact-sheet-accept-or-drop.md) | Contact sheet: accept or drop | MS-3 | Not started | Required | US-19 |
@@ -102,22 +102,22 @@ flowchart TD
     US06["US-06 Record defaults · Not started"]
   end
   subgraph ms1 [MS-1]
-    US07["US-07 Shell · Ready"]
-    US08["US-08 SQLite · Not started"]
-    US11["US-11 Strings and protocol · Not started"]
-    US10["US-10 Logs · Not started"]
-    US09["US-09 First launch · Not started"]
+    US07["US-07 Shell · Done"]
+    US08["US-08 SQLite · Done"]
+    US11["US-11 Strings and protocol · Done"]
+    US10["US-10 Logs · Done"]
+    US09["US-09 First launch · Ready"]
     US12["US-12 Installers · Not started"]
   end
   subgraph ms2 [MS-2]
     US13["US-13 API keys · Not started"]
     US14["US-14 Model settings · Not started"]
-    US15["US-15 Catalog records · Not started"]
+    US15["US-15 Catalog records · Ready"]
     US16["US-16 Library · Not started"]
   end
   subgraph ms3 [MS-3]
-    US18["US-18 State machine · Not started"]
-    US20["US-20 Usage events · Not started"]
+    US18["US-18 State machine · Ready"]
+    US20["US-20 Usage events · Ready"]
     US17["US-17 Brief · Not started"]
     US19["US-19 Generate · Not started"]
     US21["US-21 Contact sheet · Not started"]
@@ -233,9 +233,9 @@ flowchart TD
   US40 --> US41
   US38 --> US41
 
-  class US01,US04,US06,US08,US11,US10,US09,US12,US13,US14,US15,US16,US18,US20,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US03,US05,US07 ready
-  class US02 done
+  class US01,US04,US06,US12,US13,US14,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US03,US05,US09,US15,US18,US20 ready
+  class US02,US07,US08,US10,US11 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -248,6 +248,6 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 ## Notes
 
-With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05, ED-1, DP-02, and OD-28 remain the blockers named there. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
+With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-MS-1 starts at US-07 once US-02 is Done, including while ED-1 is still open. The implementer prompt and plan for that shell are in the US-07 file. After US-07, the milestone order is US-08 and US-11, then US-10, then US-09, then US-12. US-12 still waits on DP-02 and OD-28.
+US-07, US-08, US-11, and US-10 are Done. US-07 does not build or publish installers. MS-1 continues with US-09, then US-12, including while ED-1 is still open. US-12 publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.

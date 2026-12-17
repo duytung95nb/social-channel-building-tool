@@ -11,8 +11,8 @@
 | Coding | Required |
 | Depends on | US-12 |
 | Blocks | US-34, US-35, US-36 |
-| Gate | OD-28 if it is still open. A private feed must not embed a token in the app. |
-| Traces | SD-17, SD-25, Flow A |
+| Gate | — |
+| Traces | SD-17, SD-25, SD-27, Flow A |
 
 ## Story
 
@@ -26,14 +26,14 @@ The app checks GitHub Releases for this repository. Windows downloads and runs t
 
 ```text
 Apply the standing constraints in docs/04-delivery-planning/user-stories/README.md (US-33).
-Read Flow A update steps, SD-17, SD-25, and OD-28.
+Read Flow A update steps, SD-17, SD-25, and SD-27.
 
-Implement an update check against GitHub Releases for this app. Follow the OD-28 SD entry for public versus signed-in download. Windows: download and run the exe. macOS: download the dmg and show Vietnamese replacement steps. On failure, keep the running version and do not touch user data. Do not bundle a token. Do not notarize. Checkpoint waiting belongs to US-34; this story may refuse to start a download while a paid step is marked active if that is the smallest safe behavior, and US-34 replaces it with the real wait.
+Implement an update check against the public GitHub Releases of this public repository. Download without a token. Windows: download and run the exe for that PC's architecture (x64 or ARM64). macOS: download the arm64 dmg and show Vietnamese replacement steps. On failure, keep the running version and do not touch user data. Do not bundle a token. Do not notarize. Checkpoint waiting belongs to US-34; this story may refuse to start a download while a paid step is marked active if that is the smallest safe behavior, and US-34 replaces it with the real wait.
 ```
 
 ## Coding plan
 
-1. Close OD-28 if US-12 did not.
+1. Use SD-27. The feed is public. Do not add a signed-in download or a token.
 2. Implement check, download, and the two platform paths.
 3. Test a failed download against a fake feed and confirm the version is unchanged.
 4. Leave migrations and provenance to US-34 and US-35.
