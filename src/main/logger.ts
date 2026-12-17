@@ -20,14 +20,19 @@ export interface LogEntry {
   retryable?: boolean
 }
 
+function retryableFlag(value: boolean | undefined): number | null {
+  if (value === undefined) return null
+  return value ? 1 : 0
+}
+
 export function logError(entry: Omit<LogEntry, 'timestamp'>): void {
   const timestamp = new Date().toISOString()
-  const sanitizedEntry: LogEntry = {
+  const message = typeof entry.message === 'string' ? entry.message : String(entry.message ?? '')
+  const sanitizedEntry = sanitize({
     ...entry,
     timestamp,
-    message: sanitize(entry.message) as string,
-    detail: entry.detail ? sanitize(entry.detail) : undefined,
-  }
+    message,
+  }) as LogEntry
 
   // 1. Write to SQLite
   try {
@@ -53,7 +58,7 @@ export function logError(entry: Omit<LogEntry, 'timestamp'>): void {
       sanitizedEntry.providerRequestId ?? null,
       sanitizedEntry.message,
       sanitizedEntry.detail ? JSON.stringify(sanitizedEntry.detail) : null,
-      sanitizedEntry.retryable ? 1 : 0,
+      retryableFlag(sanitizedEntry.retryable),
     )
   } catch (err) {
     console.error('Failed to write to errorLogs table', err)

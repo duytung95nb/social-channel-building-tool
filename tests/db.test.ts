@@ -2,6 +2,7 @@ import { it, expect, vi, describe, beforeEach, afterEach } from 'vitest'
 import { join } from 'node:path'
 import { mkdtempSync, rmSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import Database from 'better-sqlite3'
 
 // Mock electron before importing db
 vi.mock('electron', () => ({
@@ -55,6 +56,57 @@ describe('Database', () => {
     expect(logColumnNames).toContain('phase')
     expect(logColumnNames).toContain('component')
     expect(logColumnNames).toContain('message')
+  })
+
+  it('upgrades a version-1 database and keeps the profile row', () => {
+    const dbPath = join(tempDir, 'studio.sqlite')
+    const seed = new Database(dbPath)
+    seed.exec(`
+      CREATE TABLE schema_version (version INTEGER PRIMARY KEY);
+      INSERT INTO schema_version (version) VALUES (1);
+      CREATE TABLE profile (
+        id TEXT PRIMARY KEY,
+        displayName TEXT NOT NULL,
+        outputFolder TEXT NOT NULL,
+        defaultStyleId TEXT NOT NULL,
+        modelConfig TEXT NOT NULL,
+        createdAt TEXT NOT NULL
+      );
+      INSERT INTO profile (id, displayName, outputFolder, defaultStyleId, modelConfig, createdAt)
+      VALUES ('profile-1', 'Test User', '/tmp/output', 'style-1', '{}', '2026-12-17T00:00:00.000Z');
+    `)
+    seed.close()
+
+    const db = getDb()
+    const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
+    expect(version.version).toBe(2)
+
+    const profile = db.prepare('SELECT id FROM profile').get() as { id: string }
+    expect(profile.id).toBe('profile-1')
+
+    const columns = db.prepare('PRAGMA table_info(errorLogs)').all() as { name: string; notnull: number }[]
+    expect(columns.map((column) => column.name)).toEqual([
+      'id',
+      'at',
+      'phase',
+      'component',
+      'jobId',
+      'runId',
+      'attempt',
+      'provider',
+      'errorCode',
+      'httpStatus',
+      'providerRequestId',
+      'message',
+      'detail',
+      'retryable',
+    ])
+    expect(columns.find((column) => column.name === 'retryable')?.notnull).toBe(0)
+
+    closeDb()
+    const reopened = getDb()
+    const again = reopened.prepare('SELECT version FROM schema_version').get() as { version: number }
+    expect(again.version).toBe(2)
   })
 
   it('does not reapply v2 migration on second open', () => {

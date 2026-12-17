@@ -30,8 +30,8 @@ describe('frozen identity and preload allow-list', () => {
     expect(productName).toBe('Carousel Studio')
   })
 
-  it('lists only me and outputFolder', () => {
-    expect([...operationNames]).toEqual(['me', 'outputFolder'])
+  it('lists me, outputFolder, and logRendererError', () => {
+    expect([...operationNames]).toEqual(['me', 'outputFolder', 'logRendererError'])
   })
 
   it('exposes that list once in the preload and does not re-export ipcRenderer', () => {

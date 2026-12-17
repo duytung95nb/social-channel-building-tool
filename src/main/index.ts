@@ -26,6 +26,62 @@ if (userDataOverride) {
   app.setPath('userData', userDataOverride)
 }
 
+let reportingProcessFailure = false
+
+function reportProcessFailure(error: unknown): void {
+  if (reportingProcessFailure) return
+  reportingProcessFailure = true
+  try {
+    const message =
+      error instanceof Error
+        ? error.message
+        : typeof error === 'string'
+          ? error
+          : 'Unhandled main process error'
+    const detail =
+      error instanceof Error ? { name: error.name, stack: error.stack } : { reason: error }
+    logError({
+      phase: 'startup',
+      component: 'main',
+      message,
+      detail,
+    })
+  } finally {
+    reportingProcessFailure = false
+  }
+}
+
+function installProcessFailureLogging(): void {
+  process.on('uncaughtException', (error) => {
+    reportProcessFailure(error)
+  })
+  process.on('unhandledRejection', (reason) => {
+    reportProcessFailure(reason)
+  })
+}
+
+function watchRendererProcess(contents: WebContents): void {
+  contents.on('render-process-gone', (_event, details) => {
+    if (details.reason === 'clean-exit') return
+    logError({
+      phase: 'renderer',
+      component: 'renderer',
+      message: `Renderer process gone: ${details.reason}`,
+      detail: { reason: details.reason, exitCode: details.exitCode },
+    })
+  })
+  contents.on('preload-error', (_event, preloadPath, error) => {
+    logError({
+      phase: 'renderer',
+      component: 'preload',
+      message: error.message,
+      detail: { preloadPath, stack: error.stack },
+    })
+  })
+}
+
+installProcessFailureLogging()
+
 function handleOperation(
   name: OperationName,
   args: any[],
@@ -39,7 +95,7 @@ function handleOperation(
       const params = args[0] as LogRendererErrorParams
       logError({
         phase: 'renderer',
-        component: params.component ?? 'unknown',
+        component: params.component || 'renderer',
         message: params.message,
         detail: params.detail,
       })
@@ -237,6 +293,7 @@ app.whenReady().then(() => {
   installContentSecurityPolicy()
   app.on('web-contents-created', (_event, contents) => {
     hardenContents(contents, devServer)
+    watchRendererProcess(contents)
   })
   createWindow(devServer)
 })

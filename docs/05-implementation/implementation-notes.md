@@ -1,13 +1,13 @@
 # Implementation notes
 
-Status: US-02 and US-07 complete locally (2026-12-17). The Electron shell exists. No provider client, installer, or GitHub Release exists.
+Status: US-02 and US-07 complete locally (2026-12-17). US-08, US-11, and the US-10 logger are in the tree. The US-10 story file remains Ready. The Electron shell exists. No provider client, installer, or GitHub Release exists.
 
 ## 1. Current implementation status by milestone
 
 | Milestone | Status |
 | --- | --- |
 | MS-0 | US-02 done. Harness root is `spikes/ms0/` with a README only. US-03 and US-05 are the next MS-0 stories that can start. |
-| MS-1 | US-07 and US-11 done locally. US-08 is the next MS-1 story. No installer and no CI. |
+| MS-1 | US-07, US-08, and US-11 done locally. US-10 logging is implemented and covered by the tests in section 8; the story file remains Ready. No installer and no CI. |
 | MS-2–MS-7 | Not started. |
 
 ## 2. Requirement-to-code and test mapping
@@ -21,6 +21,7 @@ Status: US-02 and US-07 complete locally (2026-12-17). The Electron shell exists
 | WB-14 / US-11 / NFR-01 | `src/shared/locales/vi.json` and `src/shared/i18n.ts`. User-facing labels use the resource file. |
 | US-11 / slugify | `src/shared/slug.ts` and `tests/shared/slug.test.ts`. Strips Vietnamese diacritics and unsafe characters to produce pure ASCII slugs. |
 | US-11 / studio:// | `src/main/index.ts` and `src/main/protocol-helper.ts`. Register `studio://` as a privileged scheme. Resolves paths against `userData` and rejects traversal (tested in `tests/main/protocol.test.ts`). |
+| WB-13 / US-10 / SD-19 | `src/main/logger.ts` writes one sanitized row to `errorLogs` and one line to `logs/studio-YYYY-MM-DD.jsonl`. `src/shared/sanitizer.ts` redacts API keys, authorization values, data-image URLs, base64 runs of at least 256 characters, and named image-byte fields at any length (encoded fields such as `b64_json` and `imageBytes`, and format names such as `jpeg` and `png`, including short and non-base64 values). `logError` sanitizes the whole entry before either sink. `src/renderer/src/report-renderer-error.ts` forwards renderer failures through `logRendererError`. Evidence is in section 8. |
 
 Claims below are limited to what those tests showed on this machine.
 
@@ -28,7 +29,8 @@ Claims below are limited to what those tests showed on this machine.
 
 - **SD-28 (2026-12-17, before any shell code or `app.getPath('userData')` call).** No earlier SD entry named the app identifier or product name. The frozen strings are `appId` `app.carouselstudio.desktop` and product name `Carousel Studio`. Electron derives the user-data directory from the product name. Expected paths: macOS `~/Library/Application Support/Carousel Studio`, Windows `%APPDATA%\Carousel Studio`. `appId` is the bundle id US-12 must reuse. SD-27 stays the public update feed. A later story must not rename either string. The production user-data path stays Electron's default for this product name. Tests may point `userData` at a temporary directory.
 - **Shell toolchain (US-07).** electron-vite builds the main process, preload, and Vite + React + TypeScript renderer. Vitest is the test runner. `src/shared/identity.ts` owns the two frozen strings. `src/shared/operations.ts` owns the operation names and result types. Main calls `app.setName(productName)` and `app.setAppUserModelId(appId)` before `app.whenReady()`. The app user-model id is the same frozen `appId` US-12 must use as the bundle id.
-- **Window (US-07, US-11).** `contextIsolation`, `nodeIntegration: false`, and `sandbox: true` are set on the window. The preload calls `contextBridge.exposeInMainWorld` once, with `me` and `outputFolder` only. A preload-world global (`__carouselPreloadIsolated`) is not part of that map; the launch test uses it to see that the page does not receive preload globals. The content security policy allows `script-src 'self'`, `img-src 'self' data: studio:`, and `connect-src 'self' studio:`. A navigation or new window is allowed only for the local file, or for the Vite origin when `ELECTRON_RENDERER_URL` is a loopback URL. Closing the window quits the app on every platform.
+- **Window (US-07, US-11, US-10).** `contextIsolation`, `nodeIntegration: false`, and `sandbox: true` are set on the window. The preload calls `contextBridge.exposeInMainWorld` once, with `me`, `outputFolder`, and `logRendererError`. A preload-world global (`__carouselPreloadIsolated`) is not part of that map; the launch test uses it to see that the page does not receive preload globals. The content security policy allows `script-src 'self'`, `img-src 'self' data: studio:`, and `connect-src 'self' studio:`. A navigation or new window is allowed only for the local file, or for the Vite origin when `ELECTRON_RENDERER_URL` is a loopback URL. Closing the window quits the app on every platform.
+- **Logger (US-10, SD-19).** `logError` passes the whole entry through `sanitize` before appending to `errorLogs` and to `logs/studio-YYYY-MM-DD.jsonl` under the Electron user-data directory. That covers `message`, `detail`, and the other string columns, including a renderer-supplied `component`, `jobId`, `errorCode`, and `providerRequestId`. The date in the file name is the UTC date of the entry timestamp. An omitted `retryable` is stored as NULL; `false` is 0 and `true` is 1. Renderer failures call `window.studio.logRendererError`, and main records them with `phase` `renderer`.
 - **Vietnamese strings and slugs (US-11).** User-facing copy comes from `src/shared/locales/vi.json`. `src/shared/i18n.ts` provides a `t()` helper. `src/shared/slug.ts` converts Vietnamese input with diacritics into pure ASCII slugs for output paths, stripping unsafe characters.
 - **App protocol (US-11).** `studio://` serves files from the `userData` directory only. `src/main/protocol-helper.ts` rejects traversal (e.g., `../`) and paths outside the root. The renderer uses `studio://` to show slide and catalog images without receiving raw filesystem paths.
 - The product owner named the remote `git@github.com:duytung95nb/social-channel-building-tool.git`. It was already `origin` (fetch and push). No new repository was created and no release was published.
@@ -38,17 +40,19 @@ Claims below are limited to what those tests showed on this machine.
 
 ## 4. Deviations from the approved design
 
-None. `me` returns `{ appId, productName, profile: null }` and `outputFolder` returns `{ status: 'unchecked' }` because US-07 forbids a directory, a database, and a key read. The profile and the folder check arrive in US-09. The Vietnamese string file arrives in US-11. The SD-19 logger arrives in US-10.
+`me` returns `{ appId, productName, title: 'Carousel Studio', profile: null }` and `outputFolder` returns `{ status: 'unchecked' }`. The profile and the output-folder check arrive in US-09.
+
+- **`logRendererError` (US-10).** `mvp-local.md` section 5 lists `errorLogs` and `openLogsFolder` for querying traces and opening `<userData>/logs/`. That operation table has no row that appends a renderer failure. US-10 requires those failures to cross the preload as a dedicated operation, so the bridge exposes `logRendererError`. It accepts `message`, optional `detail`, and optional `component`. Main calls `logError` with `phase` `renderer`. The allow-list test and the launch test expect the bridge keys `me`, `outputFolder`, and `logRendererError`.
 
 ## 5. Configuration, environments, and migrations
 
 Ignored: `.env`, `.env.*` (`.env.example` may be committed later), `*.pem`, `spikes/ms0/locks/`, `node_modules/`, and `out/`.
 
-No migrations. API keys are not stored in the repository.
+Live API keys are not stored in the repository. Sanitizer tests use a short dummy key shape that is not an OpenAI-style credential (the static credential pattern does not match it).
 
 - **DP-02 (2026-12-17).** The supported architectures are macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. `better-sqlite3` is a native module that US-12 must rebuild for these targets.
 
-- **SQLite (US-08).** The main process opens `studio.sqlite` in the Electron `userData` directory. The renderer does not have access. `better-sqlite3` is the engine. The migration runner is versioned. V1 creates `schema_version` and `profile` tables.
+- **SQLite (US-08, US-10).** The main process opens `studio.sqlite` in the Electron `userData` directory. The renderer does not have access. `better-sqlite3` is the engine. The migration runner is versioned. V1 creates `schema_version` and `profile`. V2 adds `errorLogs` and its indexes. `tests/db.test.ts` opened a version-1 file, upgraded it to version 2, and the existing profile row was still there. A second open stayed on version 2.
 
 Installed on 2026-12-17 (lockfile: `package-lock.json`), Node v22.20.0:
 
@@ -63,7 +67,7 @@ Installed on 2026-12-17 (lockfile: `package-lock.json`), Node v22.20.0:
 | typescript | 7.0.2 |
 | vitest | 5.1.2 |
 
-`npm test` runs `electron-vite build` and then Vitest. `npm run dev` is the developer path and starts Vite. `npm run open` launches Electron against the built `file:` renderer. The launch test sets `CAROUSEL_STUDIO_USER_DATA` to a temp directory and `CAROUSEL_STUDIO_READY_FILE` to a temp file. Production sets neither. Those variables are a test signal, not the SD-19 logger.
+`npm test` runs `electron-vite build` and then Vitest. `npm run dev` is the developer path and starts Vite. `npm run open` launches Electron against the built `file:` renderer. The launch test sets `CAROUSEL_STUDIO_USER_DATA` to a temp directory and `CAROUSEL_STUDIO_READY_FILE` to a temp file. Production sets neither. Those variables point the test at a temporary directory. The SD-19 logger is `logError`.
 
 ## 6. Operational and security considerations
 
@@ -71,12 +75,15 @@ The remote URL contains no secret. Credentials and lock images are ignored. The 
 
 The tested process is the built main process with `ELECTRON_RENDERER_URL` unset. That run loaded a `file:` URL. `npm run dev` is outside that evidence and does listen on the Vite port.
 
+`tests/main/logger.test.ts` threw an error whose text contained a short dummy `sk-` key shape, an `Authorization:` value, and a `data:image/png;base64` payload. The same call put that key shape on `component`, `jobId`, and the message, the authorization value on `errorCode`, the data URL on `providerRequestId`, and image fields on `detail`: a 1024-character `b64_json`, a 500-character `imageBytes`, a 5000-character non-base64 `jpeg`, and an 8-byte buffer. The `errorLogs` row and the `logs/studio-YYYY-MM-DD.jsonl` line both omitted the key shape, the authorization value, the data URL, those image fields, and the buffer bytes.
+
 ## 7. Known limitations and technical debt
 
-- The work-item definition of done asks for a merge and CI green on macOS and Windows. This repository has no application CI. This change is not committed until the owner asks. The port check ran on one host: darwin 25.2.0 arm64. US-12 repeats it on the DP-02 machines.
+- The work-item definition of done asks for a merge and CI green on macOS and Windows. This repository has no application CI. `git log --oneline efae9fe..HEAD` shows `e15c13c` (US-10 logger) and `c9f0aa1` (fixture static-check fix). The working tree still has uncommitted US-10 edits, and the story file remains Ready. The port check ran on one host: darwin 25.2.0 arm64. US-12 repeats it on the DP-02 machines.
 - `packaging/exclude.txt` is not enforced by a packager yet. A source walk shows `src/` does not mention `spikes/ms0`. US-12 must read the exclude list.
-- `me` and `outputFolder` are stubs. They create no directory, open no database, and read no key. The launch test found no `studio.sqlite`, `credentials.enc`, or `output/` under the temp user-data directory, and it did not create `~/Library/Application Support/Carousel Studio`. Electron still creates its own user-data directory when a process becomes ready; the test redirected that directory.
-- No Vietnamese resource file and no SD-19 logger. The only window text the test read was the product name `Carousel Studio`.
+- `me` and `outputFolder` still return stubs (`profile: null`, `status: 'unchecked'`). The launch test found `studio.sqlite` under the temp user-data directory, and it found neither `credentials.enc` nor `output/`. It did not create `~/Library/Application Support/Carousel Studio` when that directory was absent. Electron still creates its own user-data directory when a process becomes ready; the test redirected that directory.
+- The Nhật ký lỗi screen is US-28. This change records errors and does not show them in the window. The window text the launch test read was the product name `Carousel Studio`.
+- Main registers listeners for `uncaughtException`, `unhandledRejection`, `preload-error`, and `render-process-gone` (except `clean-exit`). This run's tests covered the preload forward path and `logError`. They did not crash the renderer process or throw in the main process.
 - `npm run dev` was not part of the passing run.
 
 ## 8. Verification performed
@@ -85,11 +92,15 @@ The tested process is the built main process with `ELECTRON_RENDERER_URL` unset.
 - `spikes/ms0/README.md`, `.gitignore`, and `packaging/exclude.txt` are in the working tree.
 - No release was created.
 - `npm run typecheck` passed.
-- `npm test` passed on darwin 25.2.0 arm64 (14 tests). The allow-list tests show the operation names are `me` and `outputFolder`, the preload source calls `exposeInMainWorld` once, and that source does not re-export `ipcRenderer`. The launch test shows the built process and its children listen on no TCP port; `me` and `outputFolder` return the stubs; the bridge keys are those two names; the page has no `ipcRenderer`, `require`, or `process`; the preload global does not appear on the page; the renderer process is sandboxed; the window title and body are `Carousel Studio`; the URL starts with `file:`.
+- `npm test` passed on darwin 25.2.0 arm64 (32 tests, 2026-12-17). The allow-list tests show the operation names are `me`, `outputFolder`, and `logRendererError`, the preload source calls `exposeInMainWorld` once, and that source does not re-export `ipcRenderer`. The launch test shows the built process and its children listen on no TCP port; `me` and `outputFolder` return the stubs; the bridge keys are those three names; the page has no `ipcRenderer`, `require`, or `process`; the preload global does not appear on the page; the renderer process is sandboxed; the window title and body are `Carousel Studio`; the URL starts with `file:`.
+- `tests/main/logger.test.ts` appended a thrown error to `errorLogs` and `logs/studio-YYYY-MM-DD.jsonl`. The dummy key shape was absent from `component`, `jobId`, `message`, and `detail`. The authorization value, data URL, 1024-character `b64_json`, 500-character `imageBytes`, 5000-character `jpeg`, and buffer bytes were absent from both sinks. Omitted `retryable` was NULL; `false` was 0 and `true` was 1. The file name date matched the entry timestamp.
+- `tests/renderer-error-log.test.ts` removed `<div id="root"></div>` from the built renderer, launched the app with `CAROUSEL_STUDIO_USER_DATA` set to a temp directory, and found one `logs/studio-YYYY-MM-DD.jsonl` line and one `errorLogs` row. Both recorded `phase` `renderer`, `component` `renderer`, and message `Missing #root`. `retryable` was NULL.
+- `tests/db.test.ts` upgraded a version-1 database to version 2, kept the profile row, and left `errorLogs.retryable` nullable.
+- `tests/shared/sanitizer.test.ts` checked the same redaction cases on the pure function, plus a 1024-character `b64_json`, a 500-character `imageBytes`, a 5000-character non-base64 `jpeg`, a 4-character `png`, a 500-character base64 run inside a message, and ordinary `metadata`, `content`, and `caption` fields left unchanged.
 - `tests/shared/slug.test.ts` verified Vietnamese diacritic stripping, empty input, and unsafe character handling.
 - `tests/main/protocol.test.ts` verified `studio://` resolution and traversal rejection.
 - `tests/no-tcp-listener.test.ts` verified the localized app title in the renderer and window title.
 
 ## 9. Remaining work and blockers
 
-US-03 and US-05 depend only on US-02 and have no open gate. US-08 is the next MS-1 story. US-04 still waits on US-01, US-03, and US-05. US-10 waits on US-08. US-09 waits on US-08 and US-11. US-12 waits on US-09 and US-10, and it stops if the repository is still private. ED-1 and DP-05 are unchanged. OD-28 and DP-02 are recorded. The MS-1 gate (installers on both systems, no TCP listener there) is not closed.
+US-03 and US-05 depend only on US-02 and have no open gate. US-08, US-11, and the US-10 logger are implemented locally. The US-10 story file remains Ready. US-09 is the next first-launch story. US-04 still waits on US-01, US-03, and US-05. US-12 waits on US-09 and US-10, and it stops if the repository is still private. ED-1 and DP-05 are unchanged. OD-28 and DP-02 are recorded. The MS-1 gate (installers on both systems, no TCP listener there) is not closed.
