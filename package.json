@@ -8,7 +8,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "electron-vite dev",
+    "dev": "electron-vite preview",
     "build": "electron-vite build",
     "open": "electron .",
     "test": "electron-vite build && vitest run",

@@ -73,13 +73,13 @@ Installed on 2026-12-17 (lockfile: `package-lock.json`), Node v22.20.0:
 | typescript           | 7.0.2   |
 | vitest               | 5.1.2   |
 
-`npm test` runs `electron-vite build` and then Vitest. `npm run dev` is the developer path and starts Vite. `npm run open` launches Electron against the built `file:` renderer. The launch test sets `CAROUSEL_STUDIO_USER_DATA` to a temp directory and `CAROUSEL_STUDIO_READY_FILE` to a temp file. Production sets neither. Those variables point the test at a temporary directory. The SD-19 logger is `logError`.
+`npm test` runs `electron-vite build` and then Vitest. `npm run dev` runs `electron-vite preview`: a production build, then Electron with `ELECTRON_RENDERER_URL` unset, so the window loads `out/renderer/index.html`. `npm run open` launches that same build and skips the rebuild. Until 2026-12-17, `npm run dev` was `electron-vite dev` and started the Vite server on port 5173. That page includes an inline React preamble, and `script-src 'self'` blocks the inline script, so the window stayed blank. Preview does not serve that page. The launch test sets `CAROUSEL_STUDIO_USER_DATA` to a temp directory and `CAROUSEL_STUDIO_READY_FILE` to a temp file. Production sets neither. Those variables point the test at a temporary directory. The SD-19 logger is `logError`.
 
 ## 6. Operational and security considerations
 
 The remote URL contains no secret. Credentials and lock images are ignored. The decision is that the repository is public (SD-27). Its GitHub visibility setting was not changed.
 
-The tested process is the built main process with `ELECTRON_RENDERER_URL` unset. That run loaded a `file:` URL. `npm run dev` is outside that evidence and does listen on the Vite port.
+The tested process is the built main process with `ELECTRON_RENDERER_URL` unset. That run loaded a `file:` URL. The current `npm run dev` uses that same load path. The previous `electron-vite dev` script listened on the Vite port and was outside that evidence.
 
 `tests/main/logger.test.ts` threw an error whose text contained a short dummy `sk-` key shape, an `Authorization:` value, and a `data:image/png;base64` payload. The same call put that key shape on `component`, `jobId`, and the message, the authorization value on `errorCode`, the data URL on `providerRequestId`, and image fields on `detail`: a 1024-character `b64_json`, a 500-character `imageBytes`, a 5000-character non-base64 `jpeg`, and an 8-byte buffer. The `errorLogs` row and the `logs/studio-YYYY-MM-DD.jsonl` line both omitted the key shape, the authorization value, the data URL, those image fields, and the buffer bytes.
 
@@ -92,7 +92,7 @@ The tested process is the built main process with `ELECTRON_RENDERER_URL` unset.
 - The first-launch window now shows the display-name form, the retention sentence, and the product title. It does not show **Brief mới** or the output-folder failure sentence before a name is saved. API key entry is US-13. Filing an accepted carousel is US-22. The Nhật ký lỗi screen is US-28. Probe failures are logged and shown as the Vietnamese folder error; this story does not add the log screen.
 - `outputFolder({ action: 'open' })` was tested with a mocked `shell.openPath`. The test did not open Finder. The first-launch screen has no open button.
 - Main registers listeners for `uncaughtException`, `unhandledRejection`, `preload-error`, and `render-process-gone` (except `clean-exit`). This run's tests covered the preload forward path and `logError`. They did not crash the renderer process or throw in the main process.
-- `npm run dev` was not part of the passing run.
+- The passing run did not include the old `electron-vite dev` command. `npm run dev` is now `electron-vite preview`.
 
 ## 8. Verification performed
 
