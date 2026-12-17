@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-11 |
 | Order | 9 |
-| Status | Not started |
+| Status | Ready |
 | Blocked by | — |
 | Milestone | MS-1 |
 | Work | WB-14 |

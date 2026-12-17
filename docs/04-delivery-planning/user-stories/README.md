@@ -33,11 +33,11 @@ Counted from the story files on 2026-12-17.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 37 | `notStarted` |
-| Ready | 3 | `ready` |
+| Not started | 35 | `notStarted` |
+| Ready | 4 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 0 | `blocked` |
-| Done | 1 | `done` |
+| Done | 2 | `done` |
 
 ## Ordered backlog
 
@@ -49,9 +49,9 @@ Counted from the story files on 2026-12-17.
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Ready | Required for fixture text only | US-02 |
 | 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Not started | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
 | 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
-| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Ready | Required | US-02 |
-| 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Not started | Required | US-07 |
-| 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Not started | Required | US-07 |
+| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
+| 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Ready | Required | US-07 |
+| 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Ready | Required | US-07 |
 | 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Not started | Required | US-08 |
 | 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Not started | Required | US-08, US-11 |
 | 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Not started | Required | US-09, US-10, US-02 |
@@ -102,9 +102,9 @@ flowchart TD
     US06["US-06 Record defaults · Not started"]
   end
   subgraph ms1 [MS-1]
-    US07["US-07 Shell · Ready"]
-    US08["US-08 SQLite · Not started"]
-    US11["US-11 Strings and protocol · Not started"]
+    US07["US-07 Shell · Done"]
+    US08["US-08 SQLite · Ready"]
+    US11["US-11 Strings and protocol · Ready"]
     US10["US-10 Logs · Not started"]
     US09["US-09 First launch · Not started"]
     US12["US-12 Installers · Not started"]
@@ -233,9 +233,9 @@ flowchart TD
   US40 --> US41
   US38 --> US41
 
-  class US01,US04,US06,US08,US11,US10,US09,US12,US13,US14,US15,US16,US18,US20,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US03,US05,US07 ready
-  class US02 done
+  class US01,US04,US06,US10,US09,US12,US13,US14,US15,US16,US18,US20,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US03,US05,US08,US11 ready
+  class US02,US07 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -250,4 +250,4 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-MS-1 starts at US-07 once US-02 is Done, including while ED-1 is still open. The implementer prompt and plan for that shell are in the US-07 file. US-07 does not build or publish installers. After US-07, the milestone order is US-08 and US-11, then US-10, then US-09, then US-12. US-12 publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.
+US-07 is Done. It does not build or publish installers. MS-1 continues with US-08 and US-11, then US-10, then US-09, then US-12, including while ED-1 is still open. US-12 publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.

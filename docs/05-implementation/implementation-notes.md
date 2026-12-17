@@ -1,26 +1,31 @@
 # Implementation notes
 
-Status: US-02 complete locally (2026-12-17). No application source, Electron shell, or provider client exists. Nothing has been published as a GitHub Release.
+Status: US-02 and US-07 complete locally (2026-12-17). The Electron shell exists. No provider client, installer, or GitHub Release exists.
 
 ## 1. Current implementation status by milestone
 
-| Milestone | Status                                                                                                                  |
-| --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| MS-0      | US-02 done. Harness root is `spikes/ms0/` with a README only. US-03 and US-05 are the next MS-0 stories that can start. |
-| MS-1–MS-7 | Not started. US-07 may start; it must not import `spikes/ms0/`.                                                         |
+| Milestone | Status |
+| --- | --- |
+| MS-0 | US-02 done. Harness root is `spikes/ms0/` with a README only. US-03 and US-05 are the next MS-0 stories that can start. |
+| MS-1 | US-07 done locally. US-08 and US-11 are the next MS-1 stories. No installer and no CI. |
+| MS-2–MS-7 | Not started. |
 
 ## 2. Requirement-to-code and test mapping
 
-| ID            | Evidence                                                                                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID | Evidence |
+| --- | --- |
 | WB-02 / US-02 | `origin` is `git@github.com:duytung95nb/social-channel-building-tool.git`. `spikes/ms0/README.md` exists. `packaging/exclude.txt` lists `spikes/` for the US-12 packager. |
-| SD-10, SD-17  | No installer. The exclude list is the rule a later package must honor.                                                                                                    |
-| ED-3          | Remote URL is set. SD-27 says the repository is public. The GitHub visibility setting has not been switched. CI runners are still open.                                   |
+| SD-10, SD-17 | No installer. The exclude list is the rule a later package must honor. |
+| ED-3 | Remote URL is set. SD-27 says the repository is public. The GitHub visibility setting has not been switched. CI runners are still open. |
+| WB-10 / US-07 / SD-13 / SD-28 / DG-9 | `src/main`, `src/preload`, `src/renderer`, and `src/shared`. `npm test` builds with electron-vite and runs Vitest. The launch test opens the built window from a `file:` URL with no dev-server URL, checks the preload surface, and finds no TCP listener. |
 
-No automated test runs. This story has no application logic to test.
+Claims below are limited to what those tests showed on this machine.
 
 ## 3. Significant decisions and rationale
 
+- **SD-28 (2026-12-17, before any shell code or `app.getPath('userData')` call).** No earlier SD entry named the app identifier or product name. The frozen strings are `appId` `app.carouselstudio.desktop` and product name `Carousel Studio`. Electron derives the user-data directory from the product name. Expected paths: macOS `~/Library/Application Support/Carousel Studio`, Windows `%APPDATA%\Carousel Studio`. `appId` is the bundle id US-12 must reuse. SD-27 stays the public update feed. A later story must not rename either string. The production user-data path stays Electron's default for this product name. Tests may point `userData` at a temporary directory.
+- **Shell toolchain (US-07).** electron-vite builds the main process, preload, and Vite + React + TypeScript renderer. Vitest is the test runner. `src/shared/identity.ts` owns the two frozen strings. `src/shared/operations.ts` owns the operation names and result types. Main calls `app.setName(productName)` and `app.setAppUserModelId(appId)` before `app.whenReady()`. The app user-model id is the same frozen `appId` US-12 must use as the bundle id.
+- **Window (US-07).** `contextIsolation`, `nodeIntegration: false`, and `sandbox: true` are set on the window. The preload calls `contextBridge.exposeInMainWorld` once, with `me` and `outputFolder` only. A preload-world global (`__carouselPreloadIsolated`) is not part of that map; the launch test uses it to see that the page does not receive preload globals. The content security policy allows `script-src 'self'` and names no remote host. A navigation or new window is allowed only for the local file, or for the Vite origin when `ELECTRON_RENDERER_URL` is a loopback URL. Closing the window quits the app on every platform.
 - The product owner named the remote `git@github.com:duytung95nb/social-channel-building-tool.git`. It was already `origin` (fetch and push). No new repository was created and no release was published.
 - On 2026-12-17 the product owner resolved OD-28 as SD-27: this repository is public, and the update feed is its public GitHub Release. DP-02 is macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The GitHub visibility setting was not changed in that documentation update. US-12 still publishes the installers.
 - `spikes/ms0/` is the harness root from the delivery-plan proposal. The app must not import it. It is discarded after VAL-03 and VAL-04.
@@ -28,28 +33,50 @@ No automated test runs. This story has no application logic to test.
 
 ## 4. Deviations from the approved design
 
-None. `spikes/ms0/` was already the proposed path in the delivery plan.
+None. `me` returns `{ appId, productName, profile: null }` and `outputFolder` returns `{ status: 'unchecked' }` because US-07 forbids a directory, a database, and a key read. The profile and the folder check arrive in US-09. The Vietnamese string file arrives in US-11. The SD-19 logger arrives in US-10.
 
 ## 5. Configuration, environments, and migrations
 
-Ignored: `.env`, `.env.*` (`.env.example` may be committed later), `*.pem`, and `spikes/ms0/locks/`.
+Ignored: `.env`, `.env.*` (`.env.example` may be committed later), `*.pem`, `spikes/ms0/locks/`, `node_modules/`, and `out/`.
 
 No migrations. API keys are not stored in the repository.
+
+Installed on 2026-12-17 (lockfile: `package-lock.json`), Node v22.20.0:
+
+| Package | Version |
+| --- | --- |
+| electron | 45.8.1 |
+| electron-vite | 6.0.0 |
+| vite | 8.4.4 |
+| @vitejs/plugin-react | 6.3.1 |
+| react / react-dom | 19.3.1 |
+| typescript | 7.0.2 |
+| vitest | 5.1.2 |
+
+`npm test` runs `electron-vite build` and then Vitest. `npm run dev` is the developer path and starts Vite. `npm run open` launches Electron against the built `file:` renderer. The launch test sets `CAROUSEL_STUDIO_USER_DATA` to a temp directory and `CAROUSEL_STUDIO_READY_FILE` to a temp file. Production sets neither. Those variables are a test signal, not the SD-19 logger.
 
 ## 6. Operational and security considerations
 
 The remote URL contains no secret. Credentials and lock images are ignored. The decision is that the repository is public (SD-27). Its GitHub visibility setting was not changed.
 
+The tested process is the built main process with `ELECTRON_RENDERER_URL` unset. That run loaded a `file:` URL. `npm run dev` is outside that evidence and does listen on the Vite port.
+
 ## 7. Known limitations and technical debt
 
-There is no app build, so the exclude list is not yet enforced by a packager. US-12 must read `packaging/exclude.txt`. The work-item definition of done asks for a merge and green CI; this repository has no application CI, and this change is not committed until the owner asks.
+- The work-item definition of done asks for a merge and CI green on macOS and Windows. This repository has no application CI. This change is not committed until the owner asks. The port check ran on one host: darwin 25.2.0 arm64. US-12 repeats it on the DP-02 machines.
+- `packaging/exclude.txt` is not enforced by a packager yet. A source walk shows `src/` does not mention `spikes/ms0`. US-12 must read the exclude list.
+- `me` and `outputFolder` are stubs. They create no directory, open no database, and read no key. The launch test found no `studio.sqlite`, `credentials.enc`, or `output/` under the temp user-data directory, and it did not create `~/Library/Application Support/Carousel Studio`. Electron still creates its own user-data directory when a process becomes ready; the test redirected that directory.
+- No Vietnamese resource file and no SD-19 logger. The only window text the test read was the product name `Carousel Studio`.
+- `npm run dev` was not part of the passing run.
 
 ## 8. Verification performed
 
 - `git remote -v` shows `origin` fetch and push as `git@github.com:duytung95nb/social-channel-building-tool.git`.
 - `spikes/ms0/README.md`, `.gitignore`, and `packaging/exclude.txt` are in the working tree.
 - No release was created.
+- `npm run typecheck` passed.
+- `npm test` passed on darwin 25.2.0 arm64 (9 tests). The allow-list tests show the operation names are `me` and `outputFolder`, the preload source calls `exposeInMainWorld` once, and that source does not re-export `ipcRenderer`. The launch test shows the built process and its children listen on no TCP port; `me` and `outputFolder` return the stubs; the bridge keys are those two names; the page has no `ipcRenderer`, `require`, or `process`; the preload global does not appear on the page; the renderer process is sandboxed; the window title and body are `Carousel Studio`; the URL starts with `file:`.
 
 ## 9. Remaining work and blockers
 
-US-03, US-05, and US-07 depend only on US-02 and have no open gate. US-04 still waits on US-01, US-03, and US-05. ED-1 and DP-05 are unchanged. OD-28 and DP-02 are recorded and are not implementation yet. US-12 still waits on US-09 and US-10, and it stops if the repository is still private.
+US-03 and US-05 depend only on US-02 and have no open gate. US-08 and US-11 depend on US-07 and can start. US-04 still waits on US-01, US-03, and US-05. US-10 waits on US-08. US-09 waits on US-08 and US-11. US-12 waits on US-09 and US-10, and it stops if the repository is still private. ED-1 and DP-05 are unchanged. OD-28 and DP-02 are recorded. The MS-1 gate (installers on both systems, no TCP listener there) is not closed.
