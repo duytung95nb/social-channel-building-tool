@@ -52,14 +52,16 @@ describe('frozen identity and preload allow-list', () => {
     expect(read('src/renderer/src/env.d.ts')).toContain("from '../../shared/operations'")
   })
 
-  it('sets the product name before the app is ready and does not read userData', () => {
+  it('sets the product name before the app is ready and does not read userData before ready', () => {
     const main = read('src/main/index.ts')
     const setNameAt = main.indexOf('app.setName(productName)')
     const readyAt = main.indexOf('app.whenReady')
+    const userDataAt = main.indexOf("getPath('userData')")
     expect(setNameAt).toBeGreaterThan(-1)
     expect(readyAt).toBeGreaterThan(setNameAt)
-    expect(main).not.toContain("getPath('userData')")
-    expect(main).not.toContain('getPath("userData")')
+    if (userDataAt !== -1) {
+      expect(userDataAt).toBeGreaterThan(readyAt)
+    }
     expect(main).toContain('contextIsolation: true')
     expect(main).toContain('nodeIntegration: false')
     expect(main).toContain('sandbox: true')

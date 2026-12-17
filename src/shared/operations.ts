@@ -5,6 +5,7 @@ export type OperationName = (typeof operationNames)[number]
 export type MeResult = {
   appId: string
   productName: string
+  title: string
   profile: null
 }
 

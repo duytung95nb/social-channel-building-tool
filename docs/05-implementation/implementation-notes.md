@@ -7,7 +7,7 @@ Status: US-02 and US-07 complete locally (2026-12-17). The Electron shell exists
 | Milestone | Status |
 | --- | --- |
 | MS-0 | US-02 done. Harness root is `spikes/ms0/` with a README only. US-03 and US-05 are the next MS-0 stories that can start. |
-| MS-1 | US-07 done locally. US-08 and US-11 are the next MS-1 stories. No installer and no CI. |
+| MS-1 | US-07 and US-11 done locally. US-08 is the next MS-1 story. No installer and no CI. |
 | MS-2–MS-7 | Not started. |
 
 ## 2. Requirement-to-code and test mapping
@@ -18,6 +18,9 @@ Status: US-02 and US-07 complete locally (2026-12-17). The Electron shell exists
 | SD-10, SD-17 | No installer. The exclude list is the rule a later package must honor. |
 | ED-3 | Remote URL is set. SD-27 says the repository is public. The GitHub visibility setting has not been switched. CI runners are still open. |
 | WB-10 / US-07 / SD-13 / SD-28 / DG-9 | `src/main`, `src/preload`, `src/renderer`, and `src/shared`. `npm test` builds with electron-vite and runs Vitest. The launch test opens the built window from a `file:` URL with no dev-server URL, checks the preload surface, and finds no TCP listener. |
+| WB-14 / US-11 / NFR-01 | `src/shared/locales/vi.json` and `src/shared/i18n.ts`. User-facing labels use the resource file. |
+| US-11 / slugify | `src/shared/slug.ts` and `tests/shared/slug.test.ts`. Strips Vietnamese diacritics and unsafe characters to produce pure ASCII slugs. |
+| US-11 / studio:// | `src/main/index.ts` and `src/main/protocol-helper.ts`. Register `studio://` as a privileged scheme. Resolves paths against `userData` and rejects traversal (tested in `tests/main/protocol.test.ts`). |
 
 Claims below are limited to what those tests showed on this machine.
 
@@ -25,7 +28,9 @@ Claims below are limited to what those tests showed on this machine.
 
 - **SD-28 (2026-12-17, before any shell code or `app.getPath('userData')` call).** No earlier SD entry named the app identifier or product name. The frozen strings are `appId` `app.carouselstudio.desktop` and product name `Carousel Studio`. Electron derives the user-data directory from the product name. Expected paths: macOS `~/Library/Application Support/Carousel Studio`, Windows `%APPDATA%\Carousel Studio`. `appId` is the bundle id US-12 must reuse. SD-27 stays the public update feed. A later story must not rename either string. The production user-data path stays Electron's default for this product name. Tests may point `userData` at a temporary directory.
 - **Shell toolchain (US-07).** electron-vite builds the main process, preload, and Vite + React + TypeScript renderer. Vitest is the test runner. `src/shared/identity.ts` owns the two frozen strings. `src/shared/operations.ts` owns the operation names and result types. Main calls `app.setName(productName)` and `app.setAppUserModelId(appId)` before `app.whenReady()`. The app user-model id is the same frozen `appId` US-12 must use as the bundle id.
-- **Window (US-07).** `contextIsolation`, `nodeIntegration: false`, and `sandbox: true` are set on the window. The preload calls `contextBridge.exposeInMainWorld` once, with `me` and `outputFolder` only. A preload-world global (`__carouselPreloadIsolated`) is not part of that map; the launch test uses it to see that the page does not receive preload globals. The content security policy allows `script-src 'self'` and names no remote host. A navigation or new window is allowed only for the local file, or for the Vite origin when `ELECTRON_RENDERER_URL` is a loopback URL. Closing the window quits the app on every platform.
+- **Window (US-07, US-11).** `contextIsolation`, `nodeIntegration: false`, and `sandbox: true` are set on the window. The preload calls `contextBridge.exposeInMainWorld` once, with `me` and `outputFolder` only. A preload-world global (`__carouselPreloadIsolated`) is not part of that map; the launch test uses it to see that the page does not receive preload globals. The content security policy allows `script-src 'self'`, `img-src 'self' data: studio:`, and `connect-src 'self' studio:`. A navigation or new window is allowed only for the local file, or for the Vite origin when `ELECTRON_RENDERER_URL` is a loopback URL. Closing the window quits the app on every platform.
+- **Vietnamese strings and slugs (US-11).** User-facing copy comes from `src/shared/locales/vi.json`. `src/shared/i18n.ts` provides a `t()` helper. `src/shared/slug.ts` converts Vietnamese input with diacritics into pure ASCII slugs for output paths, stripping unsafe characters.
+- **App protocol (US-11).** `studio://` serves files from the `userData` directory only. `src/main/protocol-helper.ts` rejects traversal (e.g., `../`) and paths outside the root. The renderer uses `studio://` to show slide and catalog images without receiving raw filesystem paths.
 - The product owner named the remote `git@github.com:duytung95nb/social-channel-building-tool.git`. It was already `origin` (fetch and push). No new repository was created and no release was published.
 - On 2026-12-17 the product owner resolved OD-28 as SD-27: this repository is public, and the update feed is its public GitHub Release. DP-02 is macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The GitHub visibility setting was not changed in that documentation update. US-12 still publishes the installers.
 - `spikes/ms0/` is the harness root from the delivery-plan proposal. The app must not import it. It is discarded after VAL-03 and VAL-04.
@@ -41,12 +46,17 @@ Ignored: `.env`, `.env.*` (`.env.example` may be committed later), `*.pem`, `spi
 
 No migrations. API keys are not stored in the repository.
 
+- **DP-02 (2026-12-17).** The supported architectures are macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. `better-sqlite3` is a native module that US-12 must rebuild for these targets.
+
+- **SQLite (US-08).** The main process opens `studio.sqlite` in the Electron `userData` directory. The renderer does not have access. `better-sqlite3` is the engine. The migration runner is versioned. V1 creates `schema_version` and `profile` tables.
+
 Installed on 2026-12-17 (lockfile: `package-lock.json`), Node v22.20.0:
 
 | Package | Version |
 | --- | --- |
 | electron | 45.8.1 |
 | electron-vite | 6.0.0 |
+| better-sqlite3 | 11.8.1 |
 | vite | 8.4.4 |
 | @vitejs/plugin-react | 6.3.1 |
 | react / react-dom | 19.3.1 |
@@ -75,8 +85,11 @@ The tested process is the built main process with `ELECTRON_RENDERER_URL` unset.
 - `spikes/ms0/README.md`, `.gitignore`, and `packaging/exclude.txt` are in the working tree.
 - No release was created.
 - `npm run typecheck` passed.
-- `npm test` passed on darwin 25.2.0 arm64 (9 tests). The allow-list tests show the operation names are `me` and `outputFolder`, the preload source calls `exposeInMainWorld` once, and that source does not re-export `ipcRenderer`. The launch test shows the built process and its children listen on no TCP port; `me` and `outputFolder` return the stubs; the bridge keys are those two names; the page has no `ipcRenderer`, `require`, or `process`; the preload global does not appear on the page; the renderer process is sandboxed; the window title and body are `Carousel Studio`; the URL starts with `file:`.
+- `npm test` passed on darwin 25.2.0 arm64 (14 tests). The allow-list tests show the operation names are `me` and `outputFolder`, the preload source calls `exposeInMainWorld` once, and that source does not re-export `ipcRenderer`. The launch test shows the built process and its children listen on no TCP port; `me` and `outputFolder` return the stubs; the bridge keys are those two names; the page has no `ipcRenderer`, `require`, or `process`; the preload global does not appear on the page; the renderer process is sandboxed; the window title and body are `Carousel Studio`; the URL starts with `file:`.
+- `tests/shared/slug.test.ts` verified Vietnamese diacritic stripping, empty input, and unsafe character handling.
+- `tests/main/protocol.test.ts` verified `studio://` resolution and traversal rejection.
+- `tests/no-tcp-listener.test.ts` verified the localized app title in the renderer and window title.
 
 ## 9. Remaining work and blockers
 
-US-03 and US-05 depend only on US-02 and have no open gate. US-08 and US-11 depend on US-07 and can start. US-04 still waits on US-01, US-03, and US-05. US-10 waits on US-08. US-09 waits on US-08 and US-11. US-12 waits on US-09 and US-10, and it stops if the repository is still private. ED-1 and DP-05 are unchanged. OD-28 and DP-02 are recorded. The MS-1 gate (installers on both systems, no TCP listener there) is not closed.
+US-03 and US-05 depend only on US-02 and have no open gate. US-08 is the next MS-1 story. US-04 still waits on US-01, US-03, and US-05. US-10 waits on US-08. US-09 waits on US-08 and US-11. US-12 waits on US-09 and US-10, and it stops if the repository is still private. ED-1 and DP-05 are unchanged. OD-28 and DP-02 are recorded. The MS-1 gate (installers on both systems, no TCP listener there) is not closed.

@@ -1,13 +1,20 @@
 import { join } from 'node:path'
 import { renameSync, writeFileSync } from 'node:fs'
-import { app, BrowserWindow, ipcMain, session, type WebContents } from 'electron'
+import { app, BrowserWindow, ipcMain, session, protocol, net, type WebContents } from 'electron'
 import { contentSecurityPolicy } from '../shared/csp'
 import { appId, productName } from '../shared/identity'
+import { t } from '../shared/i18n'
+import { resolveStudioPath } from './protocol-helper'
+import { getDb, closeDb } from './db'
 import {
   operationNames,
   type OperationName,
   type OperationResults,
 } from '../shared/operations'
+
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'studio', privileges: { secure: true, standard: true, supportFetchAPI: true } },
+])
 
 app.setName(productName)
 app.setAppUserModelId(appId)
@@ -20,7 +27,7 @@ if (userDataOverride) {
 function resultFor(name: OperationName): OperationResults[OperationName] {
   switch (name) {
     case 'me':
-      return { appId, productName, profile: null }
+      return { appId, productName, title: t('app.title'), profile: null }
     case 'outputFolder':
       return { status: 'unchecked' }
     default: {
@@ -194,6 +201,23 @@ function writeReadyFile(readyFile: string, payload: unknown): void {
 
 app.whenReady().then(() => {
   const devServer = devServerUrl()
+
+  protocol.handle('studio', (request) => {
+    const url = new URL(request.url)
+    const relativePath = decodeURIComponent(url.pathname)
+    const userDataPath = app.getPath('userData')
+
+    const absolutePath = resolveStudioPath(userDataPath, relativePath)
+
+    if (!absolutePath) {
+      console.error(`[studio://] Traversal attempt blocked: ${relativePath}`)
+      return new Response(t('errors.traversal_denied'), { status: 403 })
+    }
+
+    return net.fetch('file://' + absolutePath)
+  })
+
+  getDb() // Initialize and migrate database
   registerOperations()
   installContentSecurityPolicy()
   app.on('web-contents-created', (_event, contents) => {
@@ -203,11 +227,13 @@ app.whenReady().then(() => {
 })
 
 app.on('window-all-closed', () => {
+  closeDb()
   app.quit()
 })
 
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.on(signal, () => {
+    closeDb()
     app.quit()
   })
 }
