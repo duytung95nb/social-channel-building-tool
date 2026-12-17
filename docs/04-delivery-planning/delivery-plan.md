@@ -2,7 +2,7 @@
 
 Sources: [`mvp-local.md`](../03-solution-design/mvp-local.md) (design), [`product-definition.md`](../02-product-definition/product-definition.md) (requirements, AC-01–AC-14, D-28–D-34).
 
-Status: **Draft** (2026-12-17). US-02, US-07, US-08, US-10, and US-11 are Done in the [story backlog](user-stories/README.md); US-09 is Ready. The [MS-1 validation report](../06-validation/validation-report.md) records the local checks and open findings. No application CI, installer, or GitHub Release exists. No engineer is assigned. The [stage exit](#stage-exit) is not met.
+Status: **Draft** (2026-12-17). US-02, US-07, US-08, US-09, US-10, and US-11 are Done in the [story backlog](user-stories/README.md); US-12 is Ready. QE round 1 passed US-09 (verdict PASS, 0 defects). The [MS-1 validation report](../06-validation/validation-report.md) records earlier local checks and still predates that pass. No application CI, installer, or GitHub Release exists. No engineer is assigned. The [stage exit](#stage-exit) is not met.
 
 Scope: Phase 1 only — the local carousel studio in `mvp-local.md`. The hosted enhancement in [`solution-design.md`](../03-solution-design/solution-design.md) is not a milestone in this plan.
 
@@ -266,6 +266,6 @@ Not planned here; each item stays in the document named.
 
 Met: the first releasable increment (R1) is defined; work is ordered by dependency and risk, with the image-quality and packaging risks first; every milestone has a verification gate; external dependencies and design decisions are listed against the milestone they block.
 
-Unmet: no engineering owner (DP-05); ED-1 has no answer, so the MS-0 spike cannot start; ED-3 still records the repository visibility change and CI runners as outstanding, so MS-1 cannot publish installers; estimates have not been reviewed by the engineer who will do the work. OD-28 and DP-02 are answered. Local validation of the shell, SQLite, protocol, and logging does not close the MS-1 gate, which still requires CI-built installers on both systems, no TCP listener there, and the D-32 output-folder failure message.
+Unmet: no engineering owner (DP-05); ED-1 has no answer, so the MS-0 spike cannot start; ED-3 still records the repository visibility change and CI runners as outstanding, so MS-1 cannot publish installers; estimates have not been reviewed by the engineer who will do the work. OD-28 and DP-02 are answered. Local checks of the shell, SQLite, protocol, logging, and the US-09 output-folder probe do not close the MS-1 gate, which still requires CI-built installers on both systems, no TCP listener there, and the D-32 failure message on those installers.
 
 Next owner: Product owner for DP-05, for switching the repository to public, and for ED-3 runners and ED-4 machines; studio account owner for ED-1; then the engineering lead to re-estimate and start MS-0 and MS-1.

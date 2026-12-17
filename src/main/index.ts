@@ -6,6 +6,7 @@ import { appId, productName } from '../shared/identity'
 import { t } from '../shared/i18n'
 import { resolveStudioPath } from './protocol-helper'
 import { getDb, closeDb } from './db'
+import { probeExistingProfile, readMeFromArgs, readOutputFolderFromArgs } from './first-launch'
 import { logError } from './logger'
 import {
   operationNames,
@@ -88,9 +89,9 @@ function handleOperation(
 ): Promise<OperationResults[OperationName]> | OperationResults[OperationName] {
   switch (name) {
     case 'me':
-      return { appId, productName, title: t('app.title'), profile: null }
+      return readMeFromArgs(args)
     case 'outputFolder':
-      return { status: 'unchecked' }
+      return readOutputFolderFromArgs(args)
     case 'logRendererError': {
       const params = args[0] as LogRendererErrorParams
       logError({
@@ -289,6 +290,7 @@ app.whenReady().then(() => {
   })
 
   getDb() // Initialize and migrate database
+  probeExistingProfile()
   registerOperations()
   installContentSecurityPolicy()
   app.on('web-contents-created', (_event, contents) => {

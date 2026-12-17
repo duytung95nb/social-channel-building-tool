@@ -33,11 +33,11 @@ Counted from the story files on 2026-12-17.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 30 | `notStarted` |
+| Not started | 29 | `notStarted` |
 | Ready | 6 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 0 | `blocked` |
-| Done | 5 | `done` |
+| Done | 6 | `done` |
 
 ## Ordered backlog
 
@@ -53,8 +53,8 @@ Counted from the story files on 2026-12-17.
 | 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
 | 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
 | 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Done | Required | US-08 |
-| 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Ready | Required | US-08, US-11 |
-| 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Not started | Required | US-09, US-10, US-02 |
+| 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Done | Required | US-08, US-11 |
+| 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Ready | Required | US-09, US-10, US-02 |
 | 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Not started | Required | US-12 |
 | 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Not started | Required | US-08, US-11, and the config from US-03 |
 | 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Ready | Required | US-08, US-11 |
@@ -106,8 +106,8 @@ flowchart TD
     US08["US-08 SQLite · Done"]
     US11["US-11 Strings and protocol · Done"]
     US10["US-10 Logs · Done"]
-    US09["US-09 First launch · Ready"]
-    US12["US-12 Installers · Not started"]
+    US09["US-09 First launch · Done"]
+    US12["US-12 Installers · Ready"]
   end
   subgraph ms2 [MS-2]
     US13["US-13 API keys · Not started"]
@@ -233,9 +233,9 @@ flowchart TD
   US40 --> US41
   US38 --> US41
 
-  class US01,US04,US06,US12,US13,US14,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US03,US05,US09,US15,US18,US20 ready
-  class US02,US07,US08,US10,US11 done
+  class US01,US04,US06,US13,US14,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US03,US05,US12,US15,US18,US20 ready
+  class US02,US07,US08,US09,US10,US11 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -250,4 +250,4 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-US-07, US-08, US-11, and US-10 are Done. US-07 does not build or publish installers. MS-1 continues with US-09, then US-12, including while ED-1 is still open. US-12 publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.
+US-07, US-08, US-11, US-10, and US-09 are Done. US-07 does not build or publish installers. MS-1 continues with US-12, including while ED-1 is still open. US-12 is Ready: US-09, US-10, and US-02 are Done and its gate is closed. It publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.
