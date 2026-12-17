@@ -6,10 +6,12 @@ import { appId, productName } from '../shared/identity'
 import { t } from '../shared/i18n'
 import { resolveStudioPath } from './protocol-helper'
 import { getDb, closeDb } from './db'
+import { logError } from './logger'
 import {
   operationNames,
   type OperationName,
   type OperationResults,
+  type LogRendererErrorParams,
 } from '../shared/operations'
 
 protocol.registerSchemesAsPrivileged([
@@ -24,12 +26,25 @@ if (userDataOverride) {
   app.setPath('userData', userDataOverride)
 }
 
-function resultFor(name: OperationName): OperationResults[OperationName] {
+function handleOperation(
+  name: OperationName,
+  args: any[],
+): Promise<OperationResults[OperationName]> | OperationResults[OperationName] {
   switch (name) {
     case 'me':
       return { appId, productName, title: t('app.title'), profile: null }
     case 'outputFolder':
       return { status: 'unchecked' }
+    case 'logRendererError': {
+      const params = args[0] as LogRendererErrorParams
+      logError({
+        phase: 'renderer',
+        component: params.component ?? 'unknown',
+        message: params.message,
+        detail: params.detail,
+      })
+      return { success: true }
+    }
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)
@@ -39,7 +54,7 @@ function resultFor(name: OperationName): OperationResults[OperationName] {
 
 function registerOperations(): void {
   for (const name of operationNames) {
-    ipcMain.handle(name, () => resultFor(name))
+    ipcMain.handle(name, (_event, ...args) => handleOperation(name, args))
   }
 }
 

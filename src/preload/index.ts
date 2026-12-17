@@ -7,8 +7,8 @@ Object.assign(globalThis, { __carouselPreloadIsolated: true })
 const bridge = Object.fromEntries(
   operationNames.map((name) => [
     name,
-    () => ipcRenderer.invoke(name) as Promise<OperationResults[typeof name]>,
+    (...args: any[]) => ipcRenderer.invoke(name, ...args) as Promise<OperationResults[typeof name]>,
   ]),
-) as StudioBridge
+) as unknown as StudioBridge
 
 contextBridge.exposeInMainWorld('studio', bridge)

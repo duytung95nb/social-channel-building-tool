@@ -35,9 +35,12 @@ function migrate(database: Database.Database): void {
     const row = database.prepare('SELECT version FROM schema_version').get() as { version: number } | undefined
     const currentVersion = row?.version ?? 0
 
-    if (currentVersion < 1) {
-      // US-34 will backup before a later migration only after DP-06 and OD-23 are SD entries.
-      database.prepare(`
+    if (currentVersion < 2) {
+      if (currentVersion < 1) {
+        // US-34 will backup before a later migration only after DP-06 and OD-23 are SD entries.
+        database
+          .prepare(
+            `
         CREATE TABLE profile (
           id TEXT PRIMARY KEY,
           displayName TEXT NOT NULL,
@@ -46,12 +49,42 @@ function migrate(database: Database.Database): void {
           modelConfig TEXT NOT NULL,
           createdAt TEXT NOT NULL
         )
-      `).run()
+      `,
+          )
+          .run()
+      }
+
+      database
+        .prepare(
+          `
+        CREATE TABLE errorLogs (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          at TEXT NOT NULL,
+          phase TEXT NOT NULL,
+          component TEXT NOT NULL,
+          jobId TEXT,
+          runId TEXT,
+          attempt INTEGER,
+          provider TEXT,
+          errorCode TEXT,
+          httpStatus INTEGER,
+          providerRequestId TEXT,
+          message TEXT NOT NULL,
+          detail TEXT,
+          retryable INTEGER -- boolean
+        )
+      `,
+        )
+        .run()
+
+      database.prepare('CREATE INDEX idx_errorLogs_at ON errorLogs(at)').run()
+      database.prepare('CREATE INDEX idx_errorLogs_jobId_at ON errorLogs(jobId, at)').run()
+      database.prepare('CREATE INDEX idx_errorLogs_phase_at ON errorLogs(phase, at)').run()
 
       if (currentVersion === 0) {
-        database.prepare('INSERT INTO schema_version (version) VALUES (1)').run()
+        database.prepare('INSERT INTO schema_version (version) VALUES (2)').run()
       } else {
-        database.prepare('UPDATE schema_version SET version = 1').run()
+        database.prepare('UPDATE schema_version SET version = 2').run()
       }
     }
   })()
