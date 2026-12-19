@@ -29,15 +29,15 @@ Every coding prompt includes these by reference. They are Phase 1 rules.
 
 ## Status counts
 
-Counted from the story files on 2026-12-17.
+Counted from the story files on 2026-12-19.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 29 | `notStarted` |
+| Not started | 27 | `notStarted` |
 | Ready | 6 | `ready` |
 | In progress | 0 | `inProgress` |
-| Blocked | 0 | `blocked` |
-| Done | 6 | `done` |
+| Blocked | 1 | `blocked` |
+| Done | 7 | `done` |
 
 ## Ordered backlog
 
@@ -54,8 +54,8 @@ Counted from the story files on 2026-12-17.
 | 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
 | 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Done | Required | US-08 |
 | 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Done | Required | US-08, US-11 |
-| 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Ready | Required | US-09, US-10, US-02 |
-| 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Not started | Required | US-12 |
+| 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Done | Required | US-09, US-10, US-02 |
+| 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Blocked | Required | US-12 |
 | 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Not started | Required | US-08, US-11, and the config from US-03 |
 | 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Ready | Required | US-08, US-11 |
 | 16 | [US-16](US-16-library-screens.md) | Library screens | MS-2 | Not started | Required | US-15 |
@@ -75,7 +75,7 @@ Counted from the story files on 2026-12-17.
 | 30 | [US-30](US-30-show-the-context-the-brief-will-use.md) | Show the context the brief will use | MS-5 | Not started | Required | US-29, US-17 |
 | 31 | [US-32](US-32-carry-the-pattern-note-onto-the-accepted-piece.md) | Carry the pattern note onto the accepted piece | MS-5 | Not started | Required | US-30, US-22 |
 | 32 | [US-31](US-31-compose-a-lesson-from-regeneration-commands.md) | Compose a lesson from regeneration commands | MS-5 | Not started | Required | US-29, US-23, US-24 |
-| 33 | [US-33](US-33-check-for-an-update-and-keep-the-current-version-on-failure.md) | Check for an update and keep the current version on failure | MS-6 | Not started | Required | US-12 |
+| 33 | [US-33](US-33-check-for-an-update-and-keep-the-current-version-on-failure.md) | Check for an update and keep the current version on failure | MS-6 | Ready | Required | US-12 |
 | 34 | [US-36](US-36-vietnamese-launch-and-update-guides.md) | Vietnamese launch and update guides | MS-6 | Not started | Required for in-app help; the release-page copy is documentation | US-12; update pages depend on US-33 |
 | 35 | [US-35](US-35-check-release-provenance.md) | Check release provenance | MS-6 | Not started | Required | US-33 |
 | 36 | [US-34](US-34-update-without-losing-a-checkpoint-or-a-pending-job.md) | Update without losing a checkpoint or a pending job | MS-6 | Not started | Required | US-33, US-26 |
@@ -107,10 +107,10 @@ flowchart TD
     US11["US-11 Strings and protocol · Done"]
     US10["US-10 Logs · Done"]
     US09["US-09 First launch · Done"]
-    US12["US-12 Installers · Ready"]
+    US12["US-12 Installers · Done"]
   end
   subgraph ms2 [MS-2]
-    US13["US-13 API keys · Not started"]
+    US13["US-13 API keys · Blocked"]
     US14["US-14 Model settings · Not started"]
     US15["US-15 Catalog records · Ready"]
     US16["US-16 Library · Not started"]
@@ -138,7 +138,7 @@ flowchart TD
     US31["US-31 Compose lesson · Not started"]
   end
   subgraph ms6 [MS-6]
-    US33["US-33 Update check · Not started"]
+    US33["US-33 Update check · Ready"]
     US36["US-36 Guides · Not started"]
     US35["US-35 Provenance · Not started"]
     US34["US-34 Safe upgrade · Not started"]
@@ -233,9 +233,10 @@ flowchart TD
   US40 --> US41
   US38 --> US41
 
-  class US01,US04,US06,US13,US14,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US33,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US03,US05,US12,US15,US18,US20 ready
-  class US02,US07,US08,US09,US10,US11 done
+  class US01,US04,US06,US14,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US03,US05,US15,US18,US20,US33 ready
+  class US13 blocked
+  class US02,US07,US08,US09,US10,US11,US12 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -250,4 +251,4 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-US-07, US-08, US-11, US-10, and US-09 are Done. US-07 does not build or publish installers. MS-1 continues with US-12, including while ED-1 is still open. US-12 is Ready: US-09, US-10, and US-02 are Done and its gate is closed. It publishes the unsigned macOS arm64, Windows x64, and Windows ARM64 installers to a draft GitHub Release, and it stops if the repository is still private.
+US-07, US-08, US-11, US-10, US-09, and US-12 are Done. US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done.
