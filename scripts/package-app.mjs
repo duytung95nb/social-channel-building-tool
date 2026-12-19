@@ -46,10 +46,16 @@ delete env.APPLE_ID
 delete env.APPLE_APP_SPECIFIC_PASSWORD
 delete env.APPLE_TEAM_ID
 
+const builderCli = join(root, 'node_modules', 'electron-builder', 'cli.js')
 const result = spawnSync(
-  process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['electron-builder', '--config', 'electron-builder.yml', '--publish', 'never', ...args],
+  process.execPath,
+  [builderCli, '--config', 'electron-builder.yml', '--publish', 'never', ...args],
   { cwd: root, env, stdio: 'inherit' },
 )
+
+if (result.error) {
+  console.error(result.error.message)
+  process.exit(1)
+}
 
 process.exit(result.status ?? 1)
