@@ -27,7 +27,8 @@ files:
   - '!docs/**'
 publish: null
 mac:
-  identity: null
+  # Ad-hoc seal only. No Developer ID and no notarization (SD-25).
+  identity: "-"
   notarize: false
   hardenedRuntime: false
   gatekeeperAssess: false

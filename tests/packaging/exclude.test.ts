@@ -32,7 +32,8 @@ describe('packager exclude list', () => {
       expect(config).toContain(glob)
     }
     expect(config).toContain('appId: app.carouselstudio.desktop')
-    expect(config).toContain('identity: null')
+    expect(config).toContain('identity: "-"')
+    expect(config).not.toContain('identity: null')
     expect(config).toContain('notarize: false')
     expect(config).toContain('sign: false')
     const macSection = config.slice(config.indexOf('\nmac:'), config.indexOf('\ndmg:'))

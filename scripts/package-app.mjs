@@ -20,8 +20,8 @@ for (const pattern of patterns) {
   }
 }
 
-if (/identity:\s*(?!null)/.test(builderConfig) && !builderConfig.includes('identity: null')) {
-  console.error('electron-builder.yml must leave mac identity null (unsigned).')
+if (!/^\s*identity:\s*["']-["']\s*$/m.test(builderConfig)) {
+  console.error('electron-builder.yml must set mac identity to "-" (ad-hoc seal, no Developer ID).')
   process.exit(1)
 }
 
