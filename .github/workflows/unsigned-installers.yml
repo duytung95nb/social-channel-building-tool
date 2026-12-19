@@ -2,7 +2,7 @@ name: unsigned-installers
 
 on:
   push:
-    branches: [main]
+    branches: [main, story/US-12]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -126,5 +126,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --draft --title "Carousel Studio ${VERSION}" --notes "Unsigned draft installers for macOS arm64, Windows x64, and Windows ARM64, plus the source for this version."
+            gh release create "$TAG" "${FILES[@]}" --draft --title "Carousel Studio ${VERSION}" --notes "Bản nháp chưa ký cho macOS arm64, Windows x64 và Windows ARM64, kèm mã nguồn của phiên bản này."
           fi

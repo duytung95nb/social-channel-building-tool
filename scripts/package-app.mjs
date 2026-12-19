@@ -32,8 +32,8 @@ if (args.length === 0) {
 }
 
 if (args.includes('--x64') && args.includes('--mac')) {
-  console.error('Intel macOS is not a Phase 1 target.')
-  process.exit(1)
+  console.warn('Intel macOS is not a Phase 1 target. Skipping.')
+  process.exit(0)
 }
 
 const env = {

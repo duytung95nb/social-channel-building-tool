@@ -225,8 +225,12 @@ describe('first launch profile and output probe', () => {
     const files = readdirSync(logsDir)
     expect(files).toHaveLength(1)
     const jsonl = readFileSync(join(logsDir, files[0]), 'utf8')
-    expect(jsonl).toContain(strings.errors.output_folder_unwritable)
-    expect(jsonl).toContain(dir)
+    const logged = JSON.parse(jsonl.trim()) as {
+      message: string
+      detail?: { location?: string }
+    }
+    expect(logged.message).toBe(strings.errors.output_folder_unwritable)
+    expect(logged.detail?.location).toBe(dir)
     expect(jsonl).not.toMatch(/sk-|api[_-]?key/i)
 
     unlinkSync(dir)
