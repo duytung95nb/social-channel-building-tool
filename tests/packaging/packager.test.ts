@@ -21,4 +21,9 @@ describe('package-app.mjs', () => {
     expect(packager).toContain('process.execPath')
     expect(packager).not.toContain('npx.cmd')
   })
+
+  it('requires an ad-hoc mac identity so Apple silicon bundles are sealed', () => {
+    expect(packager).toContain('identity to "-"')
+    expect(packager).not.toContain('identity null')
+  })
 })

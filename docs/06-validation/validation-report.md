@@ -125,7 +125,7 @@ Story status: Not started. Work: WB-15. Depends on US-09 and US-10. The delivery
 | Check | Expected | Result |
 | --- | --- | --- |
 | V-US12-1 | CI attaches a macOS arm64 `.dmg`, a Windows x64 `.exe`, a Windows ARM64 `.exe`, and the source to a draft GitHub Release of the public repository. | Not run |
-| V-US12-2 | Each installer opens on a matching DP-02 machine, and the unsigned-launch steps are observed. | Not run |
+| V-US12-2 | Each installer opens on a matching DP-02 machine, and the unsigned-launch steps are observed. | Fail on this Mac for the draft `v0.0.0` DMG (DEF-MS1-03). Windows installers Not run. |
 | V-US12-3 | **Cài đặt** shows the running version and the source link for that version. | Not run |
 | V-US12-4 | A port check on each installed app shows no listener. | Not run |
 | V-US12-5 | The output-folder failure path on the installed app shows the D-32 message. | Not run |
@@ -147,6 +147,7 @@ Story status: Not started. Work: WB-15. Depends on US-09 and US-10. The delivery
 | --- | --- | --- | --- | --- |
 | DEF-MS1-01 | Low, open | US-08 | The runner does not reject a stored schema version it does not support. A fresh database does receive both current schemas even though it records only the final version (2). The US-08 backlog is still marked Done; V-US08-4 remains open. | In `src/main/db.ts`, the migration only runs for `currentVersion < 2`, so a database already marked with a version above 2 is left untouched. `tests/db.test.ts` covers fresh creation and the version-1 upgrade, not rejection of an unsupported version. |
 | DEF-MS1-02 | Low, resolved | US-08 | The implementation notes formerly listed `better-sqlite3` 11.8.1. Section 5 now records the locked version, 13.2.0. | Verified against the `node_modules/better-sqlite3` entry in `package-lock.json`. |
+| DEF-MS1-03 | High, open on the draft release | US-12 | The Chrome-downloaded `Carousel.Studio-0.0.0-mac-arm64.dmg` installs an Apple silicon app that Gatekeeper reports as damaged. `identity: null` skipped the bundle seal. The local packager now uses `identity: "-"` and a rebuilt `dist/mac-arm64/Carousel Studio.app` verifies. The draft `v0.0.0` asset is still the unsealed DMG. | On 2026-12-19, macOS 26.2: copy the downloaded app to `/Applications/Carousel Studio.app`. `xattr -l` shows `com.apple.quarantine` from Chrome. `codesign -dv` shows `Identifier=Electron` and `Sealed Resources=none`. `codesign --verify --deep --strict` prints `code has no resources but signature indicates they must be present`. Double-click shows “damaged and can’t be opened”. |
 
 ## 8. Metric baseline and instrumentation check
 
