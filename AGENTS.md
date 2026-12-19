@@ -37,6 +37,7 @@ A prompt may affect more than one stage. Update each materially affected documen
 - Use stable requirement or decision IDs when cross-stage references need them.
 - Make requirements and exit criteria observable and testable.
 - Record meaningful contradictions and changed decisions instead of silently rewriting history.
+- When implementation changes are versioned, update the package version in the exact owning `package.json` file in step with the code change so release metadata stays aligned with behavior, and note that file explicitly in the handoff.
 - Keep documents concise, current, and useful to the next agent.
 
 ## Source documents

@@ -2,8 +2,7 @@ name: unsigned-installers
 
 on:
   push:
-    branches: [main, story/US-12]
-    tags: ['v*']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -88,7 +87,7 @@ jobs:
           if-no-files-found: error
 
   draft-release:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [package-mac-arm64, package-win-x64, package-win-arm64]
     runs-on: ubuntu-latest
     permissions:

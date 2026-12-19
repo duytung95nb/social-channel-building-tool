@@ -20,7 +20,7 @@ As an operator, I want Vietnamese steps for Gatekeeper, the Keychain prompt afte
 
 ## Done when
 
-The release page and in-app help include the macOS path (right-click **Mở**, or **Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Vẫn mở**, plus the Keychain note) and the Windows SmartScreen path. The strings live in the resource file or the release notes, not only in chat.
+The release page and in-app help include the macOS path (drag to `/Applications`, then **Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Vẫn mở**, optional Terminal `xattr` fallback, and the Keychain note — see `docs/07-launch/macos-install-guide.md`; on macOS 15+ Right-click → **Mở** no longer bypasses Gatekeeper) and the Windows SmartScreen path. The strings live in the resource file or the release notes, not only in chat.
 
 ## Coding prompt
 
