@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-33 |
 | Order | 33 |
-| Status | Not started |
+| Status | Ready |
 | Blocked by | — |
 | Milestone | MS-6 |
 | Work | WB-60 |

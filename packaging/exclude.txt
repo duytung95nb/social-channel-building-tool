@@ -1,6 +1,6 @@
-# Paths the US-12 packager must exclude. There is no app package yet.
+# Paths the US-12 packager must exclude from the installer and the published source.
+# The throwaway harness and its lock images live under spikes/.
 spikes/
 .env
 .env.*
 *.pem
-spikes/ms0/locks/

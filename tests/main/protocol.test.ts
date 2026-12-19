@@ -1,14 +1,14 @@
 import { describe, it, expect } from 'vitest'
+import { join, resolve } from 'node:path'
 import { resolveStudioPath } from '../../src/main/protocol-helper'
-import { sep } from 'node:path'
 
 describe('resolveStudioPath', () => {
-  const userData = '/user/data'
+  const userData = resolve('/user/data')
 
   it('resolves valid paths within root', () => {
-    expect(resolveStudioPath(userData, 'file.txt')).toBe(`${userData}${sep}file.txt`)
-    expect(resolveStudioPath(userData, 'dir/file.txt')).toBe(`${userData}${sep}dir${sep}file.txt`)
-    expect(resolveStudioPath(userData, '/file.txt')).toBe(`${userData}${sep}file.txt`)
+    expect(resolveStudioPath(userData, 'file.txt')).toBe(join(userData, 'file.txt'))
+    expect(resolveStudioPath(userData, 'dir/file.txt')).toBe(join(userData, 'dir', 'file.txt'))
+    expect(resolveStudioPath(userData, '/file.txt')).toBe(join(userData, 'file.txt'))
   })
 
   it('rejects traversal outside root', () => {
@@ -19,7 +19,7 @@ describe('resolveStudioPath', () => {
   })
 
   it('pins all paths to the root', () => {
-    expect(resolveStudioPath(userData, '/etc/passwd')).toBe(`${userData}${sep}etc${sep}passwd`)
+    expect(resolveStudioPath(userData, '/etc/passwd')).toBe(join(userData, 'etc', 'passwd'))
   })
 
   it('allows the root itself', () => {

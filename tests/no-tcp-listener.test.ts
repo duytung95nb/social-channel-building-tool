@@ -1,10 +1,12 @@
-import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
+import { type ChildProcess, spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { arch, homedir, platform, release, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import strings from '../src/shared/locales/vi.json'
+import { sourceUrlForVersion } from '../src/shared/release'
+import { descendantPids, killTree, listeningTcp, waitForExit } from './helpers/electron-process'
 
 const require = createRequire(import.meta.url)
 const root = join(import.meta.dirname, '..')
@@ -25,6 +27,7 @@ type ReadyPayload = {
     retention: string
   }
   outputFolder?: { status: string; outputFolder?: string; provesLaterWrite?: boolean }
+  settings?: { version: string; sourceUrl: string }
   bridgeKeys?: string[]
   hasIpcRenderer?: boolean
   hasRequire?: boolean
@@ -40,79 +43,6 @@ type ReadyPayload = {
 let child: ChildProcess | undefined
 let userData: string | undefined
 let readyFile: string | undefined
-
-function descendantPids(rootPid: number): number[] {
-  const output = execFileSync('ps', ['-axo', 'pid=,ppid='], { encoding: 'utf8' })
-  const children = new Map<number, number[]>()
-  for (const line of output.trim().split('\n')) {
-    const [pidText, parentText] = line.trim().split(/\s+/)
-    const pid = Number(pidText)
-    const parent = Number(parentText)
-    if (!Number.isInteger(pid) || !Number.isInteger(parent)) continue
-    const list = children.get(parent) ?? []
-    list.push(pid)
-    children.set(parent, list)
-  }
-
-  const pids: number[] = []
-  const stack = [rootPid]
-  while (stack.length > 0) {
-    const current = stack.pop()
-    if (current === undefined) break
-    pids.push(current)
-    for (const next of children.get(current) ?? []) stack.push(next)
-  }
-  return pids
-}
-
-function listeningTcp(pids: number[]): string[] {
-  let output = ''
-  try {
-    output = execFileSync('lsof', ['-nP', '-iTCP', '-sTCP:LISTEN'], { encoding: 'utf8' })
-  } catch (error) {
-    const failed = error as { status?: number; stdout?: string }
-    if (failed.status === 1) return []
-    throw error
-  }
-
-  const wanted = new Set(pids)
-  return output.split('\n').filter((line) => {
-    const pid = Number(line.trim().split(/\s+/)[1])
-    return wanted.has(pid)
-  })
-}
-
-function killTree(pid: number): void {
-  for (const current of descendantPids(pid).reverse()) {
-    try {
-      process.kill(current, 'SIGTERM')
-    } catch {
-      // The process already exited.
-    }
-  }
-}
-
-function waitForExit(proc: ChildProcess): Promise<void> {
-  if (proc.exitCode !== null || proc.signalCode !== null) return Promise.resolve()
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => {
-      if (proc.pid) {
-        for (const current of descendantPids(proc.pid).reverse()) {
-          try {
-            process.kill(current, 'SIGKILL')
-          } catch {
-            // The process already exited.
-          }
-        }
-      }
-      resolve()
-    }, 5_000)
-    proc.once('exit', () => {
-      clearTimeout(timer)
-      resolve()
-    })
-  })
-}
 
 async function readReady(file: string, proc: ChildProcess): Promise<ReadyPayload> {
   const stdout: string[] = []
@@ -194,7 +124,11 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     outputFolder: 'output/',
     provesLaterWrite: false,
   })
-  expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError'])
+  expect(payload.settings).toEqual({
+    version: '0.0.0',
+    sourceUrl: sourceUrlForVersion('0.0.0'),
+  })
+  expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError', 'settings'])
   expect(payload.hasIpcRenderer).toBe(false)
   expect(payload.hasRequire).toBe(false)
   expect(payload.hasProcess).toBe(false)
@@ -205,6 +139,7 @@ it('launches the built shell with no dev server and no TCP listener', async () =
   expect(payload.body).toContain(strings.firstLaunch.nameLabel)
   expect(payload.body).toContain(strings.firstLaunch.continue)
   expect(payload.body).toContain(strings.app.retention)
+  expect(payload.body).toContain(strings.settings.title)
   expect(payload.body).not.toContain('Brief mới')
   expect(payload.body).not.toContain(strings.errors.output_folder_unwritable)
   expect(payload.windowTitle).toBe('Carousel Studio')

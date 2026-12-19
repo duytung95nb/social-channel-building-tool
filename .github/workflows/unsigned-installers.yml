@@ -1,0 +1,130 @@
+name: unsigned-installers
+
+on:
+  push:
+    branches: [main, story/US-12]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  package-mac-arm64:
+    needs: test
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/package-app.mjs --mac dmg --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-arm64-dmg
+          path: dist/*-mac-arm64.dmg
+          if-no-files-found: error
+
+  package-win-x64:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/package-app.mjs --win nsis --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-x64-exe
+          path: dist/*-win-x64.exe
+          if-no-files-found: error
+
+  package-win-arm64:
+    needs: test
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/package-app.mjs --win nsis --arm64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-arm64-exe
+          path: dist/*-win-arm64.exe
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name != 'pull_request'
+    needs: [package-mac-arm64, package-win-x64, package-win-arm64]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Package source without spikes, env files, or lock images
+        run: |
+          mkdir -p dist
+          node scripts/package-source.mjs "dist/carousel-studio-$(node -p "require('./package.json').version")-source.tar.gz"
+      - name: Attach installers and source to a draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v${VERSION}"
+          shopt -s globstar nullglob
+          FILES=(
+            artifacts/**/*-mac-arm64.dmg
+            artifacts/**/*-win-x64.exe
+            artifacts/**/*-win-arm64.exe
+            dist/carousel-studio-"${VERSION}"-source.tar.gz
+          )
+          if [ "${#FILES[@]}" -ne 4 ]; then
+            echo "Expected three installers and one source archive, found ${#FILES[@]}"
+            printf '%s\n' "${FILES[@]}"
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" --draft --title "Carousel Studio ${VERSION}" --notes "Bản nháp chưa ký cho macOS arm64, Windows x64 và Windows ARM64, kèm mã nguồn của phiên bản này."
+          fi

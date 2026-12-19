@@ -4,8 +4,8 @@
 | --- | --- |
 | ID | US-13 |
 | Order | 13 |
-| Status | Not started |
-| Blocked by | — |
+| Status | Blocked |
+| Blocked by | OD-15 |
 | Milestone | MS-2 |
 | Work | WB-20 |
 | Coding | Required |

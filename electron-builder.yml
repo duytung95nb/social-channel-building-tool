@@ -1,0 +1,52 @@
+appId: app.carouselstudio.desktop
+productName: Carousel Studio
+copyright: Copyright © Carousel Studio
+forceCodeSigning: false
+asar: true
+asarUnpack:
+  - '**/*.node'
+  - '**/better-sqlite3/**'
+npmRebuild: true
+directories:
+  output: dist
+  buildResources: packaging
+files:
+  - out/**/*
+  - package.json
+  - '!spikes'
+  - '!spikes/**'
+  - '!.env'
+  - '!**/.env'
+  - '!.env.*'
+  - '!**/.env.*'
+  - '!**/*.pem'
+  - '!*.pem'
+  - '!tests'
+  - '!tests/**'
+  - '!docs'
+  - '!docs/**'
+publish: null
+mac:
+  identity: null
+  notarize: false
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  artifactName: '${productName}-${version}-mac-${arch}.${ext}'
+dmg:
+  sign: false
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+  artifactName: '${productName}-${version}-win-${arch}.${ext}'
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
