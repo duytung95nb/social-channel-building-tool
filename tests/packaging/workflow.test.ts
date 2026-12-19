@@ -7,7 +7,7 @@ const workflow = readFileSync(join(root, '.github/workflows/unsigned-installers.
 
 describe('unsigned installer workflow', () => {
   it('builds the three DP-02 unsigned targets and drafts a public release', () => {
-    expect(workflow).toContain('macos-14')
+    expect(workflow).toContain('macos-15')
     expect(workflow).toContain('windows-latest')
     expect(workflow).toContain('windows-11-arm')
     expect(workflow).toContain('node scripts/package-app.mjs --mac dmg --arm64')
