@@ -31,6 +31,12 @@ h1 {
   font-weight: 600;
 }
 
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
 p {
   margin: 0;
 }

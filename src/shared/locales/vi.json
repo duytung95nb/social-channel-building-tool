@@ -15,10 +15,18 @@
     "checked": "Đã kiểm tra thư mục đầu ra. Lần kiểm tra này không bảo đảm lần lưu sau vẫn ghi được.",
     "folderLabel": "Thư mục đầu ra"
   },
+  "settings": {
+    "title": "Cài đặt",
+    "versionLabel": "Phiên bản",
+    "sourceLabel": "Mã nguồn",
+    "openSource": "Mở mã nguồn",
+    "back": "Quay lại"
+  },
   "errors": {
     "traversal_denied": "Từ chối truy cập ngoài thư mục dữ liệu người dùng.",
     "path_outside_root": "Đường dẫn nằm ngoài thư mục gốc được phép.",
     "output_folder_unwritable": "Không thể ghi vào thư mục đầu ra",
-    "output_folder_open_failed": "Không thể mở thư mục đầu ra"
+    "output_folder_open_failed": "Không thể mở thư mục đầu ra",
+    "source_open_failed": "Không thể mở liên kết mã nguồn"
   }
 }

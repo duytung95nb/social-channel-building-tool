@@ -5,11 +5,12 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  statSync,
   rmSync,
   unlinkSync,
   writeFileSync,
 } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { platform, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -43,7 +44,7 @@ function read(relativePath: string): string {
 }
 
 function probeFiles(directory: string): string[] {
-  if (!existsSync(directory)) return []
+  if (!existsSync(directory) || !statSync(directory).isDirectory()) return []
   return readdirSync(directory).filter((name) => name.startsWith('.write-probe-'))
 }
 
@@ -254,7 +255,13 @@ describe('first launch profile and output probe', () => {
     const me = readMeFromArgs([{ displayName: 'Trân' }])
     const dir = join(tempDir, 'output')
     expect((await readOutputFolder()).status).toBe('ok')
-    chmodSync(dir, 0o555)
+    if (platform() === 'win32') {
+      // Directory mode bits do not make a Windows folder unwritable. Occupy the path instead.
+      rmSync(dir, { recursive: true, force: true })
+      writeFileSync(dir, 'not-a-directory')
+    } else {
+      chmodSync(dir, 0o555)
+    }
     try {
       const failed = await readOutputFolder({ action: 'recheck' })
       expect(failed).toMatchObject({
@@ -275,7 +282,12 @@ describe('first launch profile and output probe', () => {
       expect(view.briefEnabled).toBe(false)
       expect(view.provesLaterWrite).toBe(false)
     } finally {
-      chmodSync(dir, 0o755)
+      if (platform() === 'win32') {
+        rmSync(dir, { force: true })
+        mkdirSync(dir, { recursive: true })
+      } else {
+        chmodSync(dir, 0o755)
+      }
     }
 
     const restored = await readOutputFolder({ action: 'recheck' })

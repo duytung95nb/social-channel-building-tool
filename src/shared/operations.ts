@@ -1,4 +1,4 @@
-export const operationNames = ['me', 'outputFolder', 'logRendererError'] as const
+export const operationNames = ['me', 'outputFolder', 'logRendererError', 'settings'] as const
 
 export type OperationName = (typeof operationNames)[number]
 
@@ -64,14 +64,29 @@ export type LogRendererErrorParams = {
   component?: string
 }
 
+export type SettingsAction = 'read' | 'openSource'
+
+export type SettingsParams = {
+  action?: SettingsAction
+}
+
+export type SettingsResult = {
+  version: string
+  sourceUrl: string
+  opened?: boolean
+  message?: string
+}
+
 export type OperationResults = {
   me: MeResult
   outputFolder: OutputFolderResult
   logRendererError: { success: true }
+  settings: SettingsResult
 }
 
 export type StudioBridge = {
   me: (params?: MeParams) => Promise<MeResult>
   outputFolder: (params?: OutputFolderParams) => Promise<OutputFolderResult>
   logRendererError: (params: LogRendererErrorParams) => Promise<{ success: true }>
+  settings: (params?: SettingsParams) => Promise<SettingsResult>
 }

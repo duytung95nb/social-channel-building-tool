@@ -1,71 +1,16 @@
-import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
+import { type ChildProcess, spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, platform, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import Database from 'better-sqlite3'
 import { expect, it } from 'vitest'
+import { killTree, waitForExit } from './helpers/electron-process'
 
 const require = createRequire(import.meta.url)
 const root = join(import.meta.dirname, '..')
 const electronBinary = require('electron') as string
 const htmlPath = join(root, 'out/renderer/index.html')
-
-function descendantPids(rootPid: number): number[] {
-  const output = execFileSync('ps', ['-axo', 'pid=,ppid='], { encoding: 'utf8' })
-  const children = new Map<number, number[]>()
-  for (const line of output.trim().split('\n')) {
-    const [pidText, parentText] = line.trim().split(/\s+/)
-    const pid = Number(pidText)
-    const parent = Number(parentText)
-    if (!Number.isInteger(pid) || !Number.isInteger(parent)) continue
-    const list = children.get(parent) ?? []
-    list.push(pid)
-    children.set(parent, list)
-  }
-
-  const pids: number[] = []
-  const stack = [rootPid]
-  while (stack.length > 0) {
-    const current = stack.pop()
-    if (current === undefined) break
-    pids.push(current)
-    for (const next of children.get(current) ?? []) stack.push(next)
-  }
-  return pids
-}
-
-function killTree(pid: number): void {
-  for (const current of descendantPids(pid).reverse()) {
-    try {
-      process.kill(current, 'SIGTERM')
-    } catch {
-      // The process already exited.
-    }
-  }
-}
-
-function waitForExit(proc: ChildProcess): Promise<void> {
-  if (proc.exitCode !== null || proc.signalCode !== null) return Promise.resolve()
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => {
-      if (proc.pid) {
-        for (const current of descendantPids(proc.pid).reverse()) {
-          try {
-            process.kill(current, 'SIGKILL')
-          } catch {
-            // The process already exited.
-          }
-        }
-      }
-      resolve()
-    }, 5_000)
-    proc.once('exit', () => {
-      clearTimeout(timer)
-      resolve()
-    })
-  })
-}
 
 async function waitForMissingRoot(
   userData: string,

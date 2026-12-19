@@ -8,6 +8,7 @@ import { resolveStudioPath } from './protocol-helper'
 import { getDb, closeDb } from './db'
 import { probeExistingProfile, readMeFromArgs, readOutputFolderFromArgs } from './first-launch'
 import { logError } from './logger'
+import { readSettingsFromArgs } from './settings'
 import {
   operationNames,
   type OperationName,
@@ -102,6 +103,8 @@ function handleOperation(
       })
       return { success: true }
     }
+    case 'settings':
+      return readSettingsFromArgs(args)
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)
@@ -217,9 +220,11 @@ async function publishReady(win: BrowserWindow, readyFile: string): Promise<void
       `(async () => {
         const me = await window.studio.me()
         const outputFolder = await window.studio.outputFolder()
+        const settings = await window.studio.settings()
         return {
           me,
           outputFolder,
+          settings,
           bridgeKeys: Object.keys(window.studio),
           hasIpcRenderer: Object.prototype.hasOwnProperty.call(window, 'ipcRenderer'),
           hasRequire: typeof require !== 'undefined',
@@ -230,6 +235,7 @@ async function publishReady(win: BrowserWindow, readyFile: string): Promise<void
     )) as {
       me: OperationResults['me']
       outputFolder: OperationResults['outputFolder']
+      settings: OperationResults['settings']
       bridgeKeys: string[]
       hasIpcRenderer: boolean
       hasRequire: boolean
@@ -247,6 +253,7 @@ async function publishReady(win: BrowserWindow, readyFile: string): Promise<void
       windowTitle: win.getTitle(),
       me: bridge.me,
       outputFolder: bridge.outputFolder,
+      settings: bridge.settings,
       bridgeKeys: bridge.bridgeKeys,
       hasIpcRenderer: bridge.hasIpcRenderer,
       hasRequire: bridge.hasRequire,
