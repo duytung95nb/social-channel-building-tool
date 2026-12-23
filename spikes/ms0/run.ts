@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { listBriefFiles, loadLockImages, readBrief, type Brief } from './brief.ts'
 import { loadModelConfig, loadPromptTemplate } from './config.ts'
@@ -6,8 +6,10 @@ import { buildContactSheet, slideFilename } from './contact-sheet.ts'
 import { readProviderKeys, redactSecrets, type ProviderKeys } from './env.ts'
 import type { FetchLike } from './http.ts'
 import { fixturesDir, locksDir, outputDir, VAL04_BRIEF_IDS } from './paths.ts'
+import sharp from 'sharp'
 import { renderSlide } from './render.ts'
 import { generateScript } from './script.ts'
+import { parseScriptJson, type CarouselScript } from './script-json.ts'
 
 export type ScriptRunRecord = {
   briefId: string
@@ -28,6 +30,55 @@ export type RenderMetric = {
 
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`)
+}
+
+async function readExistingSlide(path: string): Promise<
+  | {
+      bytes: Buffer
+      latencyMs: number
+      byteSize: number
+      width: number
+      height: number
+    }
+  | undefined
+> {
+  if (!existsSync(path)) return undefined
+  const bytes = readFileSync(path)
+  const metadata = await sharp(bytes).metadata()
+  if (metadata.format !== 'jpeg' || metadata.width !== 1080 || metadata.height !== 1920) {
+    return undefined
+  }
+  return {
+    bytes,
+    latencyMs: 0,
+    byteSize: bytes.length,
+    width: 1080,
+    height: 1920,
+  }
+}
+
+async function renderSlideWithRetry(
+  options: Parameters<typeof renderSlide>[0],
+): Promise<Awaited<ReturnType<typeof renderSlide>>> {
+  try {
+    return await renderSlide(options)
+  } catch (firstError) {
+    try {
+      return await renderSlide(options)
+    } catch {
+      throw firstError
+    }
+  }
+}
+
+function readVal03Script(briefId: string, destinationRoot?: string): CarouselScript | undefined {
+  const path = join(destinationRoot ?? outputDir, 'val-03', briefId, 'script.json')
+  if (!existsSync(path)) return undefined
+  const parsed = parseScriptJson(readFileSync(path, 'utf8'))
+  if (!parsed.ok) {
+    throw new Error(`VAL-03 script for ${briefId} is not valid: ${parsed.error}`)
+  }
+  return parsed.script
 }
 
 export async function runScriptBrief(options: {
@@ -72,8 +123,7 @@ export async function runRenderBrief(options: {
 }): Promise<RenderMetric[]> {
   const models = loadModelConfig()
   const locks = loadLockImages(options.brief, options.locksDirectory ?? locksDir)
-  const script =
-    options.script ??
+  const script = options.script ?? readVal03Script(options.brief.id, options.destinationRoot) ??
     (
       await generateScript({
         apiKey: options.keys.anthropicApiKey,
@@ -94,7 +144,9 @@ export async function runRenderBrief(options: {
   const slideBytes: Buffer[] = []
   for (const [offset, slide] of script.slides.entries()) {
     const index = offset + 1
-    const rendered = await renderSlide({
+    const slidePath = join(slidesDir, slideFilename(index))
+    const existing = await readExistingSlide(slidePath)
+    const rendered = existing ?? (await renderSlideWithRetry({
       apiKey: options.keys.openaiApiKey,
       model: models.image,
       quality: models.imageQuality,
@@ -102,8 +154,8 @@ export async function runRenderBrief(options: {
       index,
       locks,
       fetchImpl: options.fetchImpl,
-    })
-    writeFileSync(join(slidesDir, slideFilename(index)), rendered.bytes)
+    }))
+    if (!existing) writeFileSync(slidePath, rendered.bytes)
     slideBytes.push(rendered.bytes)
     const metric: RenderMetric = {
       briefId: options.brief.id,
@@ -115,7 +167,7 @@ export async function runRenderBrief(options: {
     }
     metrics.push(metric)
     console.log(
-      `${options.brief.id} slide ${index}: ${rendered.latencyMs} ms, ${rendered.byteSize} bytes, ${rendered.width}x${rendered.height}`,
+      `${options.brief.id} slide ${index}: ${rendered.latencyMs} ms, ${rendered.byteSize} bytes, ${rendered.width}x${rendered.height}${existing ? ' reused' : ''}`,
     )
   }
 
