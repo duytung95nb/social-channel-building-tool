@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-04 |
 | Order | 5 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-04 |

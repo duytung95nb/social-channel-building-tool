@@ -29,15 +29,15 @@ Every coding prompt includes these by reference. They are Phase 1 rules.
 
 ## Status counts
 
-Counted from the story files on 2026-12-23.
+Counted from the story files on 2026-12-24.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 24 | `notStarted` |
+| Not started | 23 | `notStarted` |
 | Ready | 6 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 1 | `blocked` |
-| Done | 10 | `done` |
+| Done | 11 | `done` |
 
 ## Ordered backlog
 
@@ -47,8 +47,8 @@ Counted from the story files on 2026-12-23.
 | 2 | [US-02](US-02-repository-remote-and-harness-folder.md) | Repository remote and harness folder | MS-0 | Done | Required | DP-01 is already resolved: this repository stores the app and the releases |
 | 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Done | Required | US-02 |
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Done | Required for fixture text only | US-02 |
-| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
-| 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
+| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Done | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
+| 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Ready | None | US-04, US-05, operator review |
 | 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
 | 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
 | 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
@@ -98,8 +98,8 @@ flowchart TD
     US02["US-02 Repo · Done"]
     US03["US-03 Template · Done"]
     US05["US-05 Fixtures · Done"]
-    US04["US-04 Spike calls · Ready"]
-    US06["US-06 Record defaults · Not started"]
+    US04["US-04 Spike calls · Done"]
+    US06["US-06 Record defaults · Ready"]
   end
   subgraph ms1 [MS-1]
     US07["US-07 Shell · Done"]
@@ -244,10 +244,10 @@ flowchart TD
   US40 --> US41
   US38 --> US41
 
-  class US06,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US04,US14,US15,US18,US20,US33 ready
+  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US06,US14,US15,US18,US20,US33 ready
   class US13 blocked
-  class US01,US02,US03,US05,US07,US08,US09,US10,US11,US12 done
+  class US01,US02,US03,US04,US05,US07,US08,US09,US10,US11,US12 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -262,4 +262,4 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Ready: dependencies US-01, US-02, US-03, and US-05 are Done and its gate (OD-16) is closed as SD-29. The Gate row is `—` so implementation can start; SD-29 stays on the story Traces row. US-06 stays Not started because US-04 is not Done. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done.
+US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-04, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): harness code merged in PR #6 (`8de408c`) and 19 sample lock JPEGs are placed in gitignored `spikes/ms0/locks/`; live paid VAL-03 and VAL-04 output is not yet generated in `spikes/ms0/output/`. US-06 is Ready: US-04 and US-05 are Done and its gate is closed. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done.
