@@ -5,6 +5,8 @@
 
 # US-05 lock images. Bytes stay on disk and never enter a commit or a package.
 spikes/ms0/locks/
+# US-04 spike output. Generated scripts and JPEGs stay on disk for US-06.
+spikes/ms0/output/
 
 node_modules/
 out/
