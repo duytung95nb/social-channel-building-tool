@@ -1,0 +1,45 @@
+{
+  "id": "01-sop-hair",
+  "topic": "chủ đề tóc: rụng tóc, haircare, hair routine, nang tóc, chăm sóc tóc, hair, longhair",
+  "product": {
+    "name": "Dầu gội phục hồi",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Mai"
+  },
+  "style": {
+    "name": "Studio sáng"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-1-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-1-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-1-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-1-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-1-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-1-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-1.jpg"
+    }
+  ]
+}

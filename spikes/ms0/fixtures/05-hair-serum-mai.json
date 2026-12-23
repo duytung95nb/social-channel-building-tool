@@ -1,0 +1,42 @@
+{
+  "id": "05-hair-serum-mai",
+  "topic": "Serum dưỡng tóc dùng sau khi sấy để tóc bớt xơ",
+  "product": {
+    "name": "Serum dưỡng tóc",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Mai"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-2-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-2-label.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-1-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-1-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-1-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ],
+  "patternNote": "Mở bằng cận cảnh tóc khô, rồi mới đưa chai serum vào khung."
+}

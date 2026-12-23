@@ -1,0 +1,46 @@
+{
+  "id": "09-sunscreen-ha",
+  "topic": "Kem chống nắng cho người mới tập chạy bộ buổi sáng",
+  "product": {
+    "name": "Kem chống nắng",
+    "productType": "chăm sóc da",
+    "hairCare": false
+  },
+  "character": {
+    "name": "Hà"
+  },
+  "style": {
+    "name": "Studio sáng"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-3-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-3-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-3-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-3-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-3-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-3-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-1.jpg"
+    }
+  ],
+  "patternNote": "Giữ bao bì kem chống nắng rõ ở slide sản phẩm."
+}

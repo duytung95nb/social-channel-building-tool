@@ -1,0 +1,45 @@
+{
+  "id": "10-hair-routine-morning",
+  "topic": "Hair routine năm phút trước khi ra khỏi nhà",
+  "product": {
+    "name": "Dầu gội phục hồi",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Mai"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-1-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-1-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-1-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-1-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-1-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-1-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}

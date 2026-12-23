@@ -1,0 +1,45 @@
+{
+  "id": "18-sunscreen-cloudy",
+  "topic": "Trời nhiều mây vẫn thoa kem chống nắng trước khi đi chợ",
+  "product": {
+    "name": "Kem chống nắng",
+    "productType": "chăm sóc da",
+    "hairCare": false
+  },
+  "character": {
+    "name": "Hà"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-3-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-3-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-3-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-3-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-3-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-3-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}

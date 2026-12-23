@@ -1,0 +1,45 @@
+{
+  "id": "11-hair-nang-toc",
+  "topic": "Nang tóc yếu thì nên đổi thói quen gội như thế nào",
+  "product": {
+    "name": "Dầu gội phục hồi",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Linh"
+  },
+  "style": {
+    "name": "Studio sáng"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-1-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-1-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-1-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-2-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-2-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-2-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-1.jpg"
+    }
+  ]
+}

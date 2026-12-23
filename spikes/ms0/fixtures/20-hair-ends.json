@@ -1,0 +1,41 @@
+{
+  "id": "20-hair-ends",
+  "topic": "Ngọn tóc chẻ thì dưỡng buổi tối trước khi buộc tóc đi ngủ",
+  "product": {
+    "name": "Serum dưỡng tóc",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Hà"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-2-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-2-label.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-3-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-3-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-3-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}
