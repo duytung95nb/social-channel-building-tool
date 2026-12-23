@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | US-14 |
 | Order | 14 |
-| Status | Not started |
+| Status | Ready |
 | Blocked by | — |
 | Milestone | MS-2 |
 | Work | WB-21 |
 | Coding | Required |
-| Depends on | US-08, US-11, and the config from US-03 |
+| Depends on | US-08, US-11, US-03 |
 | Blocks | US-17 |
 | Gate | — |
 | Traces | SD-21, DG-7 |

@@ -10,7 +10,7 @@
 | Work | WB-03 |
 | Coding | Required |
 | Depends on | US-02 |
-| Blocks | US-04, US-19 |
+| Blocks | US-04, US-14, US-19 |
 | Gate | — |
 | Traces | NFR-04, NG10, D-21, DG-7 |
 

@@ -33,8 +33,8 @@ Counted from the story files on 2026-12-23.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 26 | `notStarted` |
-| Ready | 4 | `ready` |
+| Not started | 24 | `notStarted` |
+| Ready | 6 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 1 | `blocked` |
 | Done | 10 | `done` |
@@ -47,7 +47,7 @@ Counted from the story files on 2026-12-23.
 | 2 | [US-02](US-02-repository-remote-and-harness-folder.md) | Repository remote and harness folder | MS-0 | Done | Required | DP-01 is already resolved: this repository stores the app and the releases |
 | 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Done | Required | US-02 |
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Done | Required for fixture text only | US-02 |
-| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Not started | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
+| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
 | 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
 | 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
 | 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
@@ -56,7 +56,7 @@ Counted from the story files on 2026-12-23.
 | 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Done | Required | US-08, US-11 |
 | 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Done | Required | US-09, US-10, US-02 |
 | 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Blocked | Required | US-12 |
-| 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Not started | Required | US-08, US-11, and the config from US-03 |
+| 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Ready | Required | US-08, US-11, US-03 |
 | 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Ready | Required | US-08, US-11 |
 | 16 | [US-16](US-16-library-screens.md) | Library screens | MS-2 | Not started | Required | US-15 |
 | 17 | [US-18](US-18-job-state-machine-and-queue.md) | Job state machine and queue | MS-3 | Ready | Required | US-08 |
@@ -98,7 +98,7 @@ flowchart TD
     US02["US-02 Repo · Done"]
     US03["US-03 Template · Done"]
     US05["US-05 Fixtures · Done"]
-    US04["US-04 Spike calls · Not started"]
+    US04["US-04 Spike calls · Ready"]
     US06["US-06 Record defaults · Not started"]
   end
   subgraph ms1 [MS-1]
@@ -111,7 +111,7 @@ flowchart TD
   end
   subgraph ms2 [MS-2]
     US13["US-13 API keys · Blocked"]
-    US14["US-14 Model settings · Not started"]
+    US14["US-14 Model settings · Ready"]
     US15["US-15 Catalog records · Ready"]
     US16["US-16 Library · Not started"]
   end
@@ -154,6 +154,7 @@ flowchart TD
   US02 --> US03
   US02 --> US05
   US01 --> US04
+  US02 --> US04
   US03 --> US04
   US05 --> US04
   US04 --> US06
@@ -167,10 +168,12 @@ flowchart TD
   US11 --> US09
   US09 --> US12
   US10 --> US12
+  US02 --> US12
 
   US12 --> US13
   US08 --> US14
   US11 --> US14
+  US03 --> US14
   US08 --> US15
   US11 --> US15
   US15 --> US16
@@ -224,17 +227,25 @@ flowchart TD
   US12 --> US40
   US13 --> US40
   US10 --> US40
-  US37 --> US38
-  US34 --> US38
+  US22 --> US38
+  US23 --> US38
+  US24 --> US38
+  US25 --> US38
+  US26 --> US38
+  US27 --> US38
+  US28 --> US38
   US31 --> US38
   US32 --> US38
-  US27 --> US38
+  US34 --> US38
+  US35 --> US38
+  US36 --> US38
+  US37 --> US38
   US39 --> US41
   US40 --> US41
   US38 --> US41
 
-  class US04,US06,US14,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US15,US18,US20,US33 ready
+  class US06,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
+  class US04,US14,US15,US18,US20,US33 ready
   class US13 blocked
   class US01,US02,US03,US05,US07,US08,US09,US10,US11,US12 done
 
@@ -249,6 +260,6 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 ## Notes
 
-With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
+With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
 
-US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 dependencies US-01, US-02, US-03, and US-05 are Done, but US-04 stays Not started because OD-16 is still open. US-06 stays Not started because US-04 is not Done. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done.
+US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Ready: dependencies US-01, US-02, US-03, and US-05 are Done and its gate (OD-16) is closed. US-06 stays Not started because US-04 is not Done. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done.

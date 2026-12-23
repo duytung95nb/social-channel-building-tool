@@ -4,14 +4,14 @@
 | --- | --- |
 | ID | US-04 |
 | Order | 5 |
-| Status | Not started |
+| Status | Ready |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-04 |
 | Coding | Required, throwaway |
 | Depends on | US-01, US-02, US-03; US-05 before the paid image batch |
 | Blocks | US-06 |
-| Gate | OD-16 before any paid batch. Request fixtures against the studio accounts and record model id, size, and reference limits. Do not assume the design's verified limits match the studio project. |
+| Gate | OD-16 (Resolved as SD-29) |
 | Traces | FR-07, SD-21, SD-22, SD-23 |
 
 ## Story
