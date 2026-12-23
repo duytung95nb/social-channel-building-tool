@@ -11,8 +11,8 @@
 | Coding | Required, throwaway |
 | Depends on | US-01, US-02, US-03; US-05 before the paid image batch |
 | Blocks | US-06 |
-| Gate | OD-16 (Resolved as SD-29) |
-| Traces | FR-07, SD-21, SD-22, SD-23 |
+| Gate | — |
+| Traces | FR-07, SD-21, SD-22, SD-23, SD-29 |
 
 ## Story
 
