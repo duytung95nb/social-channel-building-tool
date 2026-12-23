@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { arch, homedir, platform, release, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
+import packageJson from '../package.json'
 import strings from '../src/shared/locales/vi.json'
 import { sourceUrlForVersion } from '../src/shared/release'
 import { descendantPids, killTree, listeningTcp, waitForExit } from './helpers/electron-process'
@@ -11,6 +12,7 @@ import { descendantPids, killTree, listeningTcp, waitForExit } from './helpers/e
 const require = createRequire(import.meta.url)
 const root = join(import.meta.dirname, '..')
 const electronBinary = require('electron') as string
+const appVersion = packageJson.version
 
 type ReadyPayload = {
   error?: string
@@ -125,8 +127,8 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     provesLaterWrite: false,
   })
   expect(payload.settings).toEqual({
-    version: '0.0.0',
-    sourceUrl: sourceUrlForVersion('0.0.0'),
+    version: appVersion,
+    sourceUrl: sourceUrlForVersion(appVersion),
   })
   expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError', 'settings'])
   expect(payload.hasIpcRenderer).toBe(false)

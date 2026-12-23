@@ -3,10 +3,12 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { arch, platform, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
+import packageJson from '../package.json'
 import { sourceUrlForVersion } from '../src/shared/release'
 import { descendantPids, killTree, listeningTcp, waitForExit } from './helpers/electron-process'
 
 const root = join(import.meta.dirname, '..')
+const appVersion = packageJson.version
 const packagedBinary = join(
   root,
   'dist/mac-arm64/Carousel Studio.app/Contents/MacOS/Carousel Studio',
@@ -63,8 +65,8 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
     expect(payload.error).toBeUndefined()
     expect(payload.body).toContain('Cài đặt')
     expect(payload.settings).toEqual({
-      version: '0.0.0',
-      sourceUrl: sourceUrlForVersion('0.0.0'),
+      version: appVersion,
+      sourceUrl: sourceUrlForVersion(appVersion),
     })
     expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError', 'settings'])
 
