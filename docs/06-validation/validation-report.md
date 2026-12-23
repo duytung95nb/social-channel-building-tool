@@ -34,6 +34,17 @@ The MS-1 gate in the delivery plan is: both CI-built installers open on test mac
 
 No operator sat with the app for this report. Trân and Trúc have no MS-1 session recorded.
 
+### US-03 — Prompt template v1
+
+Status: **Pass** for MS-0 file acceptance. NFR-04 on live scripts is still VAL-03 / VAL-04.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| Prompt file | `prompts/carousel/script.vi.md` exists with `promptTemplateVersion: v1` | Pass. Automated text checks in `tests/config/model-config.test.ts` found the SOP duty phrases (story about the topic, per-slide content and image, consistent character and style, TikTok safe-zone). |
+| Slide count / JSON schema | The creative instruction does not set a product slide count and is not a JSON schema | Pass. The 2–20 guard stays US-04. |
+| Model config | Versioned file with SD-21 defaults a job can snapshot | Pass: `config/model-config.v1.json`. |
+| Operator confirmation | Template still requires those SOP duties | **Pass (2026-12-23).** The operator on this repository accepted v1 as ok for now. VAL-04 contact-sheet judgement by Trân and Trúc is a later check, not a reopen of this file story. |
+
 ## 3. Requirements and acceptance-criteria results
 
 | ID | What MS-1 owes | Result | Evidence |

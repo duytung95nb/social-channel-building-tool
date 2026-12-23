@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-03 |
 | Order | 3 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-03 |
@@ -37,5 +37,5 @@ Add one versioned JSON config for model ids and image quality, using the SD-21 d
 
 1. Draft `prompts/carousel/script.vi.md` from the SOP carousel instruction. Keep it a product instruction, not a JSON schema.
 2. Add the model config with `version`, `script`, `rewritePrompts`, `image`, and `imageQuality`.
-3. Put the operator-confirmation result in `docs/06-validation/validation-report.md` when they reply. Until then the template is a proposal.
+3. Operator accepted v1 as ok for now on 2026-12-23. Result is in `docs/06-validation/validation-report.md`. VAL-04 contact-sheet judgement by Trân and Trúc is still later.
 4. Leave the app unwired. US-19 reads this version; it does not copy the text into a second unversioned string.

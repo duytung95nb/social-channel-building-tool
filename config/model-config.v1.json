@@ -1,0 +1,7 @@
+{
+  "version": "v1",
+  "script": "claude-sonnet-5-5",
+  "rewritePrompts": "claude-sonnet-5-5",
+  "image": "gpt-image-2.6-sunburst",
+  "imageQuality": "high"
+}
