@@ -28,7 +28,8 @@ describe('US-03 prompt template and model config', () => {
 
   it('keeps prompt template v1 as a Vietnamese product instruction, not a JSON schema', () => {
     expect(existsSync(promptPath)).toBe(true)
-    const prompt = readFileSync(promptPath, 'utf8')
+    // Windows checkouts may convert the committed LF file to CRLF.
+    const prompt = readFileSync(promptPath, 'utf8').replaceAll('\r\n', '\n')
 
     expect(prompt).toMatch(/^---\npromptTemplateVersion: v1\n---\n/)
     expect(prompt).toContain('kể chuyện về chủ đề')
