@@ -1,0 +1,45 @@
+{
+  "id": "02-non-hair-care",
+  "topic": "Cách chọn kem chống nắng cho da dầu mỗi sáng trước khi ra đường",
+  "product": {
+    "name": "Kem chống nắng",
+    "productType": "chăm sóc da",
+    "hairCare": false
+  },
+  "character": {
+    "name": "Mai"
+  },
+  "style": {
+    "name": "Studio sáng"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-3-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-3-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-3-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-1-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-1-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-1-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-1.jpg"
+    }
+  ]
+}

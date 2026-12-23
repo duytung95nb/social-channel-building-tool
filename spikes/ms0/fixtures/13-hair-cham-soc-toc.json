@@ -1,0 +1,41 @@
+{
+  "id": "13-hair-cham-soc-toc",
+  "topic": "Chăm sóc tóc sau một tuần thức khuya",
+  "product": {
+    "name": "Serum dưỡng tóc",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Mai"
+  },
+  "style": {
+    "name": "Studio sáng"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-2-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-2-label.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-1-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-1-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-1-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-1.jpg"
+    }
+  ]
+}

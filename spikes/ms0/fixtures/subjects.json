@@ -1,0 +1,79 @@
+{
+  "lockDirectory": "spikes/ms0/locks/",
+  "note": "Operators place lock-image bytes in lockDirectory. Filenames below must match the briefs. Do not commit the bytes.",
+  "products": [
+    {
+      "slot": "product-1",
+      "name": "Dầu gội phục hồi",
+      "productType": "chăm sóc tóc",
+      "hairCare": true,
+      "locks": [
+        { "role": "pack", "filename": "product-1-pack.jpg" },
+        { "role": "label", "filename": "product-1-label.jpg" },
+        { "role": "reference", "filename": "product-1-reference.jpg" }
+      ]
+    },
+    {
+      "slot": "product-2",
+      "name": "Serum dưỡng tóc",
+      "productType": "chăm sóc tóc",
+      "hairCare": true,
+      "locks": [
+        { "role": "pack", "filename": "product-2-pack.jpg" },
+        { "role": "label", "filename": "product-2-label.jpg" }
+      ]
+    },
+    {
+      "slot": "product-3",
+      "name": "Kem chống nắng",
+      "productType": "chăm sóc da",
+      "hairCare": false,
+      "locks": [
+        { "role": "pack", "filename": "product-3-pack.jpg" },
+        { "role": "label", "filename": "product-3-label.jpg" },
+        { "role": "reference", "filename": "product-3-reference.jpg" }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "slot": "character-1",
+      "name": "Mai",
+      "locks": [
+        { "role": "face", "filename": "character-1-face.jpg" },
+        { "role": "hair", "filename": "character-1-hair.jpg" },
+        { "role": "wardrobe", "filename": "character-1-wardrobe.jpg" }
+      ]
+    },
+    {
+      "slot": "character-2",
+      "name": "Linh",
+      "locks": [
+        { "role": "face", "filename": "character-2-face.jpg" },
+        { "role": "hair", "filename": "character-2-hair.jpg" },
+        { "role": "wardrobe", "filename": "character-2-wardrobe.jpg" }
+      ]
+    },
+    {
+      "slot": "character-3",
+      "name": "Hà",
+      "locks": [
+        { "role": "face", "filename": "character-3-face.jpg" },
+        { "role": "hair", "filename": "character-3-hair.jpg" },
+        { "role": "wardrobe", "filename": "character-3-wardrobe.jpg" }
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "slot": "style-1",
+      "name": "Studio sáng",
+      "locks": [{ "role": "style", "filename": "style-1.jpg" }]
+    },
+    {
+      "slot": "style-2",
+      "name": "Đời thường ấm",
+      "locks": [{ "role": "style", "filename": "style-2.jpg" }]
+    }
+  ]
+}

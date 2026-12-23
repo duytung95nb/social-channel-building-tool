@@ -1,0 +1,45 @@
+{
+  "id": "16-hair-after-swim",
+  "topic": "Tóc sau khi bơi hồ: gội lại và dưỡng ngay",
+  "product": {
+    "name": "Dầu gội phục hồi",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Hà"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-1-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-1-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-1-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-3-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-3-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-3-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "08-sunscreen-linh",
+  "topic": "Thoa kem chống nắng lại sau bốn tiếng ngồi gần cửa sổ",
+  "product": {
+    "name": "Kem chống nắng",
+    "productType": "chăm sóc da",
+    "hairCare": false
+  },
+  "character": {
+    "name": "Linh"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-3-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-3-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-3-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-2-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-2-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-2-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}
