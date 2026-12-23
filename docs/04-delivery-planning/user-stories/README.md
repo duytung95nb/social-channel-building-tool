@@ -34,8 +34,8 @@ Counted from the story files on 2026-12-24.
 | Status | Count | Graph class |
 | --- | --- | --- |
 | Not started | 24 | `notStarted` |
-| Ready | 6 | `ready` |
-| In progress | 0 | `inProgress` |
+| Ready | 5 | `ready` |
+| In progress | 1 | `inProgress` |
 | Blocked | 1 | `blocked` |
 | Done | 10 | `done` |
 
@@ -47,7 +47,7 @@ Counted from the story files on 2026-12-24.
 | 2 | [US-02](US-02-repository-remote-and-harness-folder.md) | Repository remote and harness folder | MS-0 | Done | Required | DP-01 is already resolved: this repository stores the app and the releases |
 | 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Done | Required | US-02 |
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Done | Required for fixture text only | US-02 |
-| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
+| 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | In progress | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
 | 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Not started | None | US-04, US-05, operator review |
 | 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
 | 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
@@ -98,7 +98,7 @@ flowchart TD
     US02["US-02 Repo · Done"]
     US03["US-03 Template · Done"]
     US05["US-05 Fixtures · Done"]
-    US04["US-04 Spike calls · Ready"]
+    US04["US-04 Spike calls · In progress"]
     US06["US-06 Record defaults · Not started"]
   end
   subgraph ms1 [MS-1]
@@ -245,7 +245,8 @@ flowchart TD
   US38 --> US41
 
   class US06,US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41 notStarted
-  class US04,US14,US15,US18,US20,US33 ready
+  class US14,US15,US18,US20,US33 ready
+  class US04 inProgress
   class US13 blocked
   class US01,US02,US03,US05,US07,US08,US09,US10,US11,US12 done
 
