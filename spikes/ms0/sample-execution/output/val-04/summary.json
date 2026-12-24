@@ -1,0 +1,578 @@
+[
+  {
+    "briefId": "01-sop-hair",
+    "slide": 1,
+    "latencyMs": 0,
+    "byteSize": 141234,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 2,
+    "latencyMs": 0,
+    "byteSize": 145356,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 3,
+    "latencyMs": 0,
+    "byteSize": 188727,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 4,
+    "latencyMs": 0,
+    "byteSize": 192662,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 5,
+    "latencyMs": 0,
+    "byteSize": 145866,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 6,
+    "latencyMs": 0,
+    "byteSize": 169705,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 7,
+    "latencyMs": 0,
+    "byteSize": 167967,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 8,
+    "latencyMs": 0,
+    "byteSize": 154265,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 1,
+    "latencyMs": 0,
+    "byteSize": 223132,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 2,
+    "latencyMs": 0,
+    "byteSize": 206290,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 3,
+    "latencyMs": 0,
+    "byteSize": 210332,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 4,
+    "latencyMs": 0,
+    "byteSize": 215702,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 5,
+    "latencyMs": 0,
+    "byteSize": 268447,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 6,
+    "latencyMs": 0,
+    "byteSize": 199931,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 7,
+    "latencyMs": 0,
+    "byteSize": 224014,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "slide": 8,
+    "latencyMs": 0,
+    "byteSize": 229066,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 1,
+    "latencyMs": 0,
+    "byteSize": 171183,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 2,
+    "latencyMs": 0,
+    "byteSize": 161554,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 3,
+    "latencyMs": 0,
+    "byteSize": 164262,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 4,
+    "latencyMs": 0,
+    "byteSize": 157525,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 5,
+    "latencyMs": 0,
+    "byteSize": 181022,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 6,
+    "latencyMs": 30569,
+    "byteSize": 185555,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 7,
+    "latencyMs": 31344,
+    "byteSize": 185462,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 8,
+    "latencyMs": 28481,
+    "byteSize": 192897,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 1,
+    "latencyMs": 31072,
+    "byteSize": 243253,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 2,
+    "latencyMs": 27843,
+    "byteSize": 240102,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 3,
+    "latencyMs": 26846,
+    "byteSize": 229009,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 4,
+    "latencyMs": 29813,
+    "byteSize": 167411,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 5,
+    "latencyMs": 32720,
+    "byteSize": 220309,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 6,
+    "latencyMs": 33089,
+    "byteSize": 205771,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 7,
+    "latencyMs": 32859,
+    "byteSize": 225510,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "slide": 1,
+    "latencyMs": 27828,
+    "byteSize": 173453,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "slide": 2,
+    "latencyMs": 29464,
+    "byteSize": 168267,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "slide": 3,
+    "latencyMs": 25523,
+    "byteSize": 167886,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "slide": 4,
+    "latencyMs": 28803,
+    "byteSize": 166497,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "slide": 5,
+    "latencyMs": 28081,
+    "byteSize": 223070,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "slide": 6,
+    "latencyMs": 28894,
+    "byteSize": 182896,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 1,
+    "latencyMs": 30587,
+    "byteSize": 237615,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 2,
+    "latencyMs": 29527,
+    "byteSize": 236995,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 3,
+    "latencyMs": 31932,
+    "byteSize": 218083,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 4,
+    "latencyMs": 28700,
+    "byteSize": 229812,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 5,
+    "latencyMs": 30434,
+    "byteSize": 151508,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 6,
+    "latencyMs": 30780,
+    "byteSize": 252454,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 7,
+    "latencyMs": 27690,
+    "byteSize": 230732,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "slide": 8,
+    "latencyMs": 32850,
+    "byteSize": 233538,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 1,
+    "latencyMs": 30157,
+    "byteSize": 165154,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 2,
+    "latencyMs": 27950,
+    "byteSize": 155716,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 3,
+    "latencyMs": 30526,
+    "byteSize": 110648,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 4,
+    "latencyMs": 26723,
+    "byteSize": 109202,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 5,
+    "latencyMs": 27446,
+    "byteSize": 162871,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 6,
+    "latencyMs": 26541,
+    "byteSize": 159617,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 7,
+    "latencyMs": 26122,
+    "byteSize": 181248,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 8,
+    "latencyMs": 30113,
+    "byteSize": 82175,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 9,
+    "latencyMs": 26891,
+    "byteSize": 174739,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 1,
+    "latencyMs": 28474,
+    "byteSize": 234970,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 2,
+    "latencyMs": 27528,
+    "byteSize": 157651,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 3,
+    "latencyMs": 32214,
+    "byteSize": 205181,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 4,
+    "latencyMs": 31313,
+    "byteSize": 164894,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 5,
+    "latencyMs": 28505,
+    "byteSize": 116940,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 6,
+    "latencyMs": 34841,
+    "byteSize": 191316,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 7,
+    "latencyMs": 29379,
+    "byteSize": 189352,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 8,
+    "latencyMs": 34656,
+    "byteSize": 226062,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "slide": 9,
+    "latencyMs": 30900,
+    "byteSize": 169464,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 1,
+    "latencyMs": 27230,
+    "byteSize": 160666,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 2,
+    "latencyMs": 28907,
+    "byteSize": 144879,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 3,
+    "latencyMs": 27460,
+    "byteSize": 154473,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 4,
+    "latencyMs": 28094,
+    "byteSize": 137475,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 5,
+    "latencyMs": 27135,
+    "byteSize": 149985,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 6,
+    "latencyMs": 27646,
+    "byteSize": 148908,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 7,
+    "latencyMs": 24915,
+    "byteSize": 133343,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 8,
+    "latencyMs": 26638,
+    "byteSize": 162536,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 9,
+    "latencyMs": 27867,
+    "byteSize": 143986,
+    "width": 1080,
+    "height": 1920
+  }
+]

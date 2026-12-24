@@ -1,0 +1,41 @@
+{
+  "id": "17-hair-heat",
+  "topic": "Dùng máy sấy ở nhiệt vừa và khóa ẩm bằng serum",
+  "product": {
+    "name": "Serum dưỡng tóc",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Linh"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-2-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-2-label.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-2-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-2-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-2-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}

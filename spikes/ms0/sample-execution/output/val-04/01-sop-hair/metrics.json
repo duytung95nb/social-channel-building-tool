@@ -1,0 +1,66 @@
+[
+  {
+    "briefId": "01-sop-hair",
+    "slide": 1,
+    "latencyMs": 0,
+    "byteSize": 141234,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 2,
+    "latencyMs": 0,
+    "byteSize": 145356,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 3,
+    "latencyMs": 0,
+    "byteSize": 188727,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 4,
+    "latencyMs": 0,
+    "byteSize": 192662,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 5,
+    "latencyMs": 0,
+    "byteSize": 145866,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 6,
+    "latencyMs": 0,
+    "byteSize": 169705,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 7,
+    "latencyMs": 0,
+    "byteSize": 167967,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "01-sop-hair",
+    "slide": 8,
+    "latencyMs": 0,
+    "byteSize": 154265,
+    "width": 1080,
+    "height": 1920
+  }
+]
