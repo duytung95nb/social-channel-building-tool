@@ -23,12 +23,19 @@ export type ScriptCallResult = {
 
 type AnthropicContent =
   | { type: 'text'; text: string }
-  | { type: 'tool_use'; name: string; input: unknown }
+  | { type: 'tool_use'; id?: string; name: string; input: unknown }
   | { type: string; [key: string]: unknown }
 
 type AnthropicResponse = {
   content?: AnthropicContent[]
   error?: { message?: string }
+}
+
+type AnthropicCall = {
+  payload: string
+  latencyMs: number
+  content: AnthropicContent[]
+  toolUseId?: string
 }
 
 function imageBlock(lock: LoadedLock): Record<string, unknown> {
@@ -73,13 +80,53 @@ export function extractScriptPayload(response: AnthropicResponse): string {
   return texts.join('\n')
 }
 
+export function extractToolUseId(response: AnthropicResponse): string | undefined {
+  const tool = (response.content ?? []).find(
+    (block) => block.type === 'tool_use' && block.name === SCRIPT_TOOL_NAME,
+  )
+  if (tool && tool.type === 'tool_use' && typeof tool.id === 'string' && tool.id.length > 0) {
+    return tool.id
+  }
+  return undefined
+}
+
+export function buildRepairMessages(
+  userContent: unknown[],
+  first: Pick<AnthropicCall, 'payload' | 'content' | 'toolUseId'>,
+  validationError: string,
+): unknown[] {
+  const repairText = repairUserMessage(validationError)
+  if (first.toolUseId) {
+    return [
+      { role: 'user', content: userContent },
+      { role: 'assistant', content: first.content },
+      {
+        role: 'user',
+        content: [
+          {
+            type: 'tool_result',
+            tool_use_id: first.toolUseId,
+            is_error: true,
+            content: repairText,
+          },
+        ],
+      },
+    ]
+  }
+  return [
+    { role: 'user', content: userContent },
+    { role: 'assistant', content: first.payload },
+    { role: 'user', content: repairText },
+  ]
+}
+
 async function callAnthropic(options: {
   apiKey: string
   model: string
   system: string
   messages: unknown[]
   fetchImpl: FetchLike
-}): Promise<{ payload: string; latencyMs: number }> {
+}): Promise<AnthropicCall> {
   const started = Date.now()
   const response = await options.fetchImpl(ANTHROPIC_URL, {
     method: 'POST',
@@ -100,7 +147,6 @@ async function callAnthropic(options: {
           input_schema: SCRIPT_JSON_SCHEMA,
         },
       ],
-      tool_choice: { type: 'tool', name: SCRIPT_TOOL_NAME },
     }),
   })
   const latencyMs = Date.now() - started
@@ -108,7 +154,12 @@ async function callAnthropic(options: {
   if (!response.ok) {
     throw new Error(body.error?.message ?? `Anthropic script call failed with HTTP ${response.status}.`)
   }
-  return { payload: extractScriptPayload(body), latencyMs }
+  return {
+    payload: extractScriptPayload(body),
+    latencyMs,
+    content: body.content ?? [],
+    toolUseId: extractToolUseId(body),
+  }
 }
 
 export async function generateScript(options: {
@@ -143,11 +194,7 @@ export async function generateScript(options: {
     apiKey: options.apiKey,
     model: options.model,
     system: options.system,
-    messages: [
-      { role: 'user', content: userContent },
-      { role: 'assistant', content: first.payload },
-      { role: 'user', content: repairUserMessage(firstValidation.error) },
-    ],
+    messages: buildRepairMessages(userContent, first, firstValidation.error),
     fetchImpl,
   })
   const secondValidation: ScriptValidation = parseScriptJson(repair.payload)

@@ -9,17 +9,18 @@ function usage(): never {
 const command = process.argv[2]
 if (command !== 'script' && command !== 'render') usage()
 
+let keys: ReturnType<typeof readProviderKeys> | undefined
 try {
   if (command === 'script') {
-    const keys = readProviderKeys(process.env, { anthropic: true, openai: false })
+    keys = readProviderKeys(process.env, { anthropic: true, openai: false })
     const records = await runVal03({ keys })
     console.log(`VAL-03 wrote ${records.length} script files under spikes/ms0/output/val-03/`)
   } else {
-    const keys = readProviderKeys()
+    keys = readProviderKeys()
     const metrics = await runVal04({ keys })
     console.log(`VAL-04 wrote ${metrics.length} slide JPEGs under spikes/ms0/output/val-04/`)
   }
 } catch (error) {
-  console.error(formatCliError(error))
+  console.error(formatCliError(error, keys))
   process.exit(1)
 }

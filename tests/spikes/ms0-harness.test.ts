@@ -11,7 +11,7 @@ import type { FetchLike } from '../../spikes/ms0/http.ts'
 import { REQUEST_SIZE, VAL04_BRIEF_IDS } from '../../spikes/ms0/paths.ts'
 import { selectReferences } from '../../spikes/ms0/references.ts'
 import { buildEditsForm, buildRenderPrompt, renderSlide } from '../../spikes/ms0/render.ts'
-import { runRenderBrief, runScriptBrief, runVal03 } from '../../spikes/ms0/run.ts'
+import { formatCliError, runRenderBrief, runScriptBrief, runVal03, runVal04 } from '../../spikes/ms0/run.ts'
 import { generateScript } from '../../spikes/ms0/script.ts'
 
 const root = join(import.meta.dirname, '../..')
@@ -80,6 +80,21 @@ describe('US-04 harness wiring with fake providers', () => {
     expect(keys.openaiApiKey).toBe(FAKE_OPENAI)
   })
 
+  it('redacts loaded key values from CLI error strings before print', () => {
+    const keys = {
+      anthropicApiKey: FAKE_ANTHROPIC,
+      openaiApiKey: FAKE_OPENAI,
+    }
+    const printed = formatCliError(
+      new Error(`provider rejected ${FAKE_ANTHROPIC} and ${FAKE_OPENAI}`),
+      keys,
+    )
+    expect(printed).not.toContain(FAKE_ANTHROPIC)
+    expect(printed).not.toContain(FAKE_OPENAI)
+    expect(printed).toContain('[redacted]')
+    expect(printed).toBe('provider rejected [redacted] and [redacted]')
+  })
+
   it('requests structured JSON and repairs once with the validator error', async () => {
     const locksDir = await writeLockFixtures('01-sop-hair')
     const brief = readBrief('01-sop-hair', fixturesDir)
@@ -90,24 +105,42 @@ describe('US-04 harness wiring with fake providers', () => {
       expect(url).toBe('https://api.anthropic.com/v1/messages')
       const payload = JSON.parse(String(init?.body)) as {
         model: string
-        tools: Array<{ input_schema: { required: string[] } }>
-        tool_choice: { name: string }
+        tools: Array<{
+          name: string
+          input_schema: {
+            required: string[]
+            properties: { slides: { items: { required: string[] } } }
+          }
+        }>
+        tool_choice?: unknown
         messages: Array<{ role: string; content: unknown }>
       }
       bodies.push(payload)
       expect(payload.model).toBe('claude-sonnet-5-5')
+      expect(payload.tools[0].name).toBe('carousel_script')
       expect(payload.tools[0].input_schema.required).toEqual(['caption', 'slides'])
-      expect(payload.tool_choice.name).toBe('carousel_script')
+      expect(payload.tools[0].input_schema.properties.slides.items.required).toEqual([
+        'text',
+        'visual',
+        'imagePrompt',
+      ])
+      expect(payload.tool_choice).toBeUndefined()
       calls += 1
       if (calls === 1) {
         return jsonResponse({
-          content: [{ type: 'tool_use', name: 'carousel_script', input: validScript(1) }],
+          content: [{ type: 'tool_use', id: 'toolu_script_1', name: 'carousel_script', input: validScript(1) }],
         })
       }
-      const repair = payload.messages.at(-1)
+      const repair = payload.messages.at(-1) as {
+        role: string
+        content: Array<{ type: string; tool_use_id?: string; content?: string }>
+      }
+      expect(repair.role).toBe('user')
+      expect(repair.content[0]?.type).toBe('tool_result')
+      expect(repair.content[0]?.tool_use_id).toBe('toolu_script_1')
       expect(JSON.stringify(repair)).toContain('outside the 2–20 guard')
       return jsonResponse({
-        content: [{ type: 'tool_use', name: 'carousel_script', input: validScript(2) }],
+        content: [{ type: 'tool_use', id: 'toolu_script_2', name: 'carousel_script', input: validScript(2) }],
       })
     }
 
@@ -147,6 +180,94 @@ describe('US-04 harness wiring with fake providers', () => {
     expect(calls).toBe(1)
     expect(result.repaired).toBe(false)
     expect(result.script.slides).toHaveLength(3)
+  })
+
+  it('accepts a structured JSON text reply when the model does not use the tool', async () => {
+    const locksDir = await writeLockFixtures('01-sop-hair')
+    const brief = readBrief('01-sop-hair', fixturesDir)
+    const fetchImpl: FetchLike = async () =>
+      jsonResponse({
+        content: [{ type: 'text', text: JSON.stringify(validScript(2)) }],
+      })
+    const result = await generateScript({
+      apiKey: FAKE_ANTHROPIC,
+      model: 'claude-sonnet-5-5',
+      system: 'system',
+      brief,
+      locks: loadLockImages(brief, locksDir),
+      fetchImpl,
+    })
+    expect(result.repaired).toBe(false)
+    expect(result.script.slides).toHaveLength(2)
+    expect(result.script.caption).toBe('Chú thích thử')
+  })
+
+  it('repairs an invalid text-only first reply with one string user message', async () => {
+    const locksDir = await writeLockFixtures('01-sop-hair')
+    const brief = readBrief('01-sop-hair', fixturesDir)
+    let calls = 0
+    const fetchImpl: FetchLike = async (_url, init) => {
+      const payload = JSON.parse(String(init?.body)) as {
+        messages: Array<{ role: string; content: unknown }>
+      }
+      calls += 1
+      if (calls === 1) {
+        return jsonResponse({
+          content: [{ type: 'text', text: JSON.stringify(validScript(1)) }],
+        })
+      }
+      expect(payload.messages).toHaveLength(3)
+      expect(payload.messages[1]?.role).toBe('assistant')
+      expect(typeof payload.messages[1]?.content).toBe('string')
+      const repair = payload.messages.at(-1) as { role: string; content: unknown }
+      expect(repair.role).toBe('user')
+      expect(typeof repair.content).toBe('string')
+      expect(String(repair.content)).toContain('outside the 2–20 guard')
+      return jsonResponse({
+        content: [{ type: 'text', text: JSON.stringify(validScript(2)) }],
+      })
+    }
+    const result = await generateScript({
+      apiKey: FAKE_ANTHROPIC,
+      model: 'claude-sonnet-5-5',
+      system: 'system',
+      brief,
+      locks: loadLockImages(brief, locksDir),
+      fetchImpl,
+    })
+    expect(calls).toBe(2)
+    expect(result.repaired).toBe(true)
+    expect(result.script.slides).toHaveLength(2)
+  })
+
+  it('stops after one failed repair and does not make a third script call', async () => {
+    const locksDir = await writeLockFixtures('01-sop-hair')
+    const brief = readBrief('01-sop-hair', fixturesDir)
+    let calls = 0
+    const fetchImpl: FetchLike = async () => {
+      calls += 1
+      return jsonResponse({
+        content: [
+          {
+            type: 'tool_use',
+            id: `toolu_script_${calls}`,
+            name: 'carousel_script',
+            input: validScript(1),
+          },
+        ],
+      })
+    }
+    await expect(
+      generateScript({
+        apiKey: FAKE_ANTHROPIC,
+        model: 'claude-sonnet-5-5',
+        system: 'system',
+        brief,
+        locks: loadLockImages(brief, locksDir),
+        fetchImpl,
+      }),
+    ).rejects.toThrow('Script repair failed')
+    expect(calls).toBe(2)
   })
 
   it('posts /v1/images/edits with at most 16 references and size 1152x2048', async () => {
@@ -194,6 +315,113 @@ describe('US-04 harness wiring with fake providers', () => {
     expect(rendered.byteSize).toBeGreaterThan(0)
     expect(rendered.latencyMs).toBeGreaterThanOrEqual(0)
     expect(rendered.referenceFilenames).not.toContain('slide-1.jpg')
+  })
+
+  it('renders later slides from lock images and does not attach slide 1', async () => {
+    const locksDirectory = await writeLockFixtures('01-sop-hair')
+    const destinationRoot = mkdtempSync(join(tmpdir(), 'us04-anchor-'))
+    const source = await jpegBytes(1152, 2048)
+    const brief = readBrief('01-sop-hair', fixturesDir)
+    const lockNames = brief.locks.map((lock) => lock.filename)
+    const requestNames: string[][] = []
+    const fetchImpl: FetchLike = async (url, init) => {
+      expect(url).toBe('https://api.openai.com/v1/images/edits')
+      const form = init?.body as FormData
+      const names = form.getAll('image[]').map((part) => (part instanceof File ? part.name : ''))
+      requestNames.push(names)
+      return jsonResponse({ data: [{ b64_json: source.toString('base64') }] })
+    }
+
+    const metrics = await runRenderBrief({
+      brief,
+      keys: { anthropicApiKey: FAKE_ANTHROPIC, openaiApiKey: FAKE_OPENAI },
+      fetchImpl,
+      locksDirectory,
+      destinationRoot,
+      script: validScript(2),
+    })
+
+    expect(metrics).toHaveLength(2)
+    expect(requestNames).toHaveLength(2)
+    expect(requestNames[0]).toEqual(lockNames)
+    expect(requestNames[1]).toEqual(lockNames)
+    expect(requestNames.flat()).not.toContain('01.jpg')
+    expect(requestNames.flat()).not.toContain('02.jpg')
+  })
+
+  it('reuses a VAL-03 script for VAL-04 and does not call Anthropic again', async () => {
+    const locksDirectory = await writeLockFixtures('01-sop-hair')
+    const destinationRoot = mkdtempSync(join(tmpdir(), 'us04-reuse-'))
+    const source = await jpegBytes(1152, 2048)
+    mkdirSync(join(destinationRoot, 'val-03', '01-sop-hair'), { recursive: true })
+    writeFileSync(
+      join(destinationRoot, 'val-03', '01-sop-hair', 'script.json'),
+      `${JSON.stringify(validScript(2), null, 2)}\n`,
+    )
+    const urls: string[] = []
+    const fetchImpl: FetchLike = async (url) => {
+      urls.push(url)
+      if (url.includes('anthropic.com')) {
+        throw new Error('VAL-04 reused a VAL-03 script and must not call Anthropic.')
+      }
+      return jsonResponse({ data: [{ b64_json: source.toString('base64') }] })
+    }
+
+    const metrics = await runVal04({
+      keys: { anthropicApiKey: FAKE_ANTHROPIC, openaiApiKey: FAKE_OPENAI },
+      fetchImpl,
+      locksDirectory,
+      fixturesDirectory: fixturesDir,
+      destinationRoot,
+      briefIds: ['01-sop-hair'],
+    })
+
+    expect(metrics).toHaveLength(2)
+    expect(urls.every((url) => url.includes('/v1/images/edits'))).toBe(true)
+    expect(urls).toHaveLength(2)
+  })
+
+  it('reuses finished 1080x1920 slides and retries a failed render once', async () => {
+    const locksDirectory = await writeLockFixtures('01-sop-hair')
+    const destinationRoot = mkdtempSync(join(tmpdir(), 'us04-resume-'))
+    const source = await jpegBytes(1152, 2048)
+    const finished = await sharp({
+      create: { width: 1080, height: 1920, channels: 3, background: { r: 12, g: 80, b: 40 } },
+    })
+      .jpeg()
+      .toBuffer()
+    mkdirSync(join(destinationRoot, 'val-03', '01-sop-hair'), { recursive: true })
+    mkdirSync(join(destinationRoot, 'val-04', '01-sop-hair', 'slides'), { recursive: true })
+    writeFileSync(
+      join(destinationRoot, 'val-03', '01-sop-hair', 'script.json'),
+      `${JSON.stringify(validScript(2), null, 2)}\n`,
+    )
+    writeFileSync(join(destinationRoot, 'val-04', '01-sop-hair', 'slides', '01.jpg'), finished)
+
+    let calls = 0
+    const fetchImpl: FetchLike = async (url) => {
+      expect(url).toBe('https://api.openai.com/v1/images/edits')
+      calls += 1
+      if (calls === 1) {
+        return jsonResponse({ error: { message: 'temporary render failure' } }, 500)
+      }
+      return jsonResponse({ data: [{ b64_json: source.toString('base64') }] })
+    }
+
+    const metrics = await runRenderBrief({
+      brief: readBrief('01-sop-hair', fixturesDir),
+      keys: { anthropicApiKey: FAKE_ANTHROPIC, openaiApiKey: FAKE_OPENAI },
+      fetchImpl,
+      locksDirectory,
+      destinationRoot,
+    })
+
+    expect(calls).toBe(2)
+    expect(metrics).toHaveLength(2)
+    expect(metrics[0].latencyMs).toBe(0)
+    expect(metrics[0].width).toBe(1080)
+    expect(metrics[1].width).toBe(1080)
+    expect(metrics[1].height).toBe(1920)
   })
 
   it('puts Vietnamese slide text in the image prompt and does not overlay text in code', () => {
