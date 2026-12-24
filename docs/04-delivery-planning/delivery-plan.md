@@ -2,7 +2,7 @@
 
 Sources: [`mvp-local.md`](../03-solution-design/mvp-local.md) (design), [`product-definition.md`](../02-product-definition/product-definition.md) (requirements, AC-01–AC-14, D-28–D-34).
 
-Status: **Draft** (2026-12-23). US-01, US-02, US-03, US-05, US-07, US-08, US-09, US-10, US-11, and US-12 are Done in the [story backlog](user-stories/README.md). US-04, US-14, US-15, US-18, US-20, and US-33 are Ready. US-13 is Blocked on OD-15. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). CI run 50484336643 created draft release `v0.0.0` with the three unsigned installers and source. The [MS-1 validation report](../06-validation/validation-report.md) still predates that pass. No engineer is assigned. The [stage exit](#stage-exit) is not met.
+Status: **Draft** (2026-12-24). US-01, US-02, US-03, US-04, US-05, US-07, US-08, US-09, US-10, US-11, and US-12 are Done in the [story backlog](user-stories/README.md). US-06, US-14, US-15, US-18, US-20, and US-33 are Ready. US-13 is Blocked on OD-15. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). CI run 50484336643 created draft release `v0.0.0` with the three unsigned installers and source. The [MS-1 validation report](../06-validation/validation-report.md) still predates that pass. No engineer is assigned. The [stage exit](#stage-exit) is not met.
 
 Scope: Phase 1 only — the local carousel studio in `mvp-local.md`. The hosted enhancement in [`solution-design.md`](../03-solution-design/solution-design.md) is not a milestone in this plan.
 
