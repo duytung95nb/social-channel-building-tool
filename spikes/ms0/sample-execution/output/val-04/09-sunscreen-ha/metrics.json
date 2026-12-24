@@ -1,0 +1,74 @@
+[
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 1,
+    "latencyMs": 27230,
+    "byteSize": 160666,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 2,
+    "latencyMs": 28907,
+    "byteSize": 144879,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 3,
+    "latencyMs": 27460,
+    "byteSize": 154473,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 4,
+    "latencyMs": 28094,
+    "byteSize": 137475,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 5,
+    "latencyMs": 27135,
+    "byteSize": 149985,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 6,
+    "latencyMs": 27646,
+    "byteSize": 148908,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 7,
+    "latencyMs": 24915,
+    "byteSize": 133343,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 8,
+    "latencyMs": 26638,
+    "byteSize": 162536,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "slide": 9,
+    "latencyMs": 27867,
+    "byteSize": 143986,
+    "width": 1080,
+    "height": 1920
+  }
+]

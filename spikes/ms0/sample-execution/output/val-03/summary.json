@@ -1,0 +1,142 @@
+[
+  {
+    "briefId": "01-sop-hair",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 33893,
+    "slideCount": 8
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 42637,
+    "slideCount": 9
+  },
+  {
+    "briefId": "03-hair-shampoo-linh",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 46393,
+    "slideCount": 8
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 41147,
+    "slideCount": 8
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 40229,
+    "slideCount": 7
+  },
+  {
+    "briefId": "06-hair-serum-linh",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 36113,
+    "slideCount": 6
+  },
+  {
+    "briefId": "07-hair-serum-ha",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 40376,
+    "slideCount": 8
+  },
+  {
+    "briefId": "08-sunscreen-linh",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 32146,
+    "slideCount": 9
+  },
+  {
+    "briefId": "09-sunscreen-ha",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 29268,
+    "slideCount": 9
+  },
+  {
+    "briefId": "10-hair-routine-morning",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 44413,
+    "slideCount": 8
+  },
+  {
+    "briefId": "11-hair-nang-toc",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 42580,
+    "slideCount": 8
+  },
+  {
+    "briefId": "12-hair-longhair",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 22287,
+    "slideCount": 8
+  },
+  {
+    "briefId": "13-hair-cham-soc-toc",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 27254,
+    "slideCount": 9
+  },
+  {
+    "briefId": "14-sunscreen-reapply",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 30708,
+    "slideCount": 9
+  },
+  {
+    "briefId": "15-sunscreen-office",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 27960,
+    "slideCount": 9
+  },
+  {
+    "briefId": "16-hair-after-swim",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 41273,
+    "slideCount": 7
+  },
+  {
+    "briefId": "17-hair-heat",
+    "repaired": true,
+    "attempts": 2,
+    "latencyMs": 95216,
+    "slideCount": 8
+  },
+  {
+    "briefId": "18-sunscreen-cloudy",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 25248,
+    "slideCount": 8
+  },
+  {
+    "briefId": "19-hair-scalp",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 43407,
+    "slideCount": 7
+  },
+  {
+    "briefId": "20-hair-ends",
+    "repaired": false,
+    "attempts": 1,
+    "latencyMs": 45935,
+    "slideCount": 8
+  }
+]

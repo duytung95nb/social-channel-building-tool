@@ -1,0 +1,45 @@
+{
+  "id": "03-hair-shampoo-linh",
+  "topic": "Gội đầu đúng cách khi tóc dễ gãy sau khi nhuộm",
+  "product": {
+    "name": "Dầu gội phục hồi",
+    "productType": "chăm sóc tóc",
+    "hairCare": true
+  },
+  "character": {
+    "name": "Linh"
+  },
+  "style": {
+    "name": "Đời thường ấm"
+  },
+  "locks": [
+    {
+      "role": "pack",
+      "filename": "product-1-pack.jpg"
+    },
+    {
+      "role": "label",
+      "filename": "product-1-label.jpg"
+    },
+    {
+      "role": "reference",
+      "filename": "product-1-reference.jpg"
+    },
+    {
+      "role": "face",
+      "filename": "character-2-face.jpg"
+    },
+    {
+      "role": "hair",
+      "filename": "character-2-hair.jpg"
+    },
+    {
+      "role": "wardrobe",
+      "filename": "character-2-wardrobe.jpg"
+    },
+    {
+      "role": "style",
+      "filename": "style-2.jpg"
+    }
+  ]
+}

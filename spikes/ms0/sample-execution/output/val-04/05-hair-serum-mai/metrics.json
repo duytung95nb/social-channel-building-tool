@@ -1,0 +1,58 @@
+[
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 1,
+    "latencyMs": 31072,
+    "byteSize": 243253,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 2,
+    "latencyMs": 27843,
+    "byteSize": 240102,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 3,
+    "latencyMs": 26846,
+    "byteSize": 229009,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 4,
+    "latencyMs": 29813,
+    "byteSize": 167411,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 5,
+    "latencyMs": 32720,
+    "byteSize": 220309,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 6,
+    "latencyMs": 33089,
+    "byteSize": 205771,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "05-hair-serum-mai",
+    "slide": 7,
+    "latencyMs": 32859,
+    "byteSize": 225510,
+    "width": 1080,
+    "height": 1920
+  }
+]

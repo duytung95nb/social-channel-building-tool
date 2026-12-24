@@ -1,0 +1,74 @@
+[
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 1,
+    "latencyMs": 30157,
+    "byteSize": 165154,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 2,
+    "latencyMs": 27950,
+    "byteSize": 155716,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 3,
+    "latencyMs": 30526,
+    "byteSize": 110648,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 4,
+    "latencyMs": 26723,
+    "byteSize": 109202,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 5,
+    "latencyMs": 27446,
+    "byteSize": 162871,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 6,
+    "latencyMs": 26541,
+    "byteSize": 159617,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 7,
+    "latencyMs": 26122,
+    "byteSize": 181248,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 8,
+    "latencyMs": 30113,
+    "byteSize": 82175,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "02-non-hair-care",
+    "slide": 9,
+    "latencyMs": 26891,
+    "byteSize": 174739,
+    "width": 1080,
+    "height": 1920
+  }
+]

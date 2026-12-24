@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spikes/ms0/fixtures/brief.schema.json",
+  "title": "MS-0 fixture brief",
+  "description": "US-05 fixture schema agreed for US-04 to read. Briefs name lock-image filenames; image bytes stay in spikes/ms0/locks/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "topic", "product", "character", "style", "locks"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "topic": { "type": "string", "minLength": 1 },
+    "patternNote": { "type": "string", "minLength": 1 },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "productType", "hairCare"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "productType": { "type": "string", "minLength": 1 },
+        "hairCare": { "type": "boolean" }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "locks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "filename"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["pack", "label", "reference", "face", "hair", "wardrobe", "style"]
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+\\.(jpg|jpeg|png|webp)$"
+          }
+        }
+      }
+    }
+  }
+}

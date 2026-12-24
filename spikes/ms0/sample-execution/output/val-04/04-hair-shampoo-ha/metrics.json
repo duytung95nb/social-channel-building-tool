@@ -1,0 +1,66 @@
+[
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 1,
+    "latencyMs": 0,
+    "byteSize": 171183,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 2,
+    "latencyMs": 0,
+    "byteSize": 161554,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 3,
+    "latencyMs": 0,
+    "byteSize": 164262,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 4,
+    "latencyMs": 0,
+    "byteSize": 157525,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 5,
+    "latencyMs": 0,
+    "byteSize": 181022,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 6,
+    "latencyMs": 30569,
+    "byteSize": 185555,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 7,
+    "latencyMs": 31344,
+    "byteSize": 185462,
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "briefId": "04-hair-shampoo-ha",
+    "slide": 8,
+    "latencyMs": 28481,
+    "byteSize": 192897,
+    "width": 1080,
+    "height": 1920
+  }
+]
