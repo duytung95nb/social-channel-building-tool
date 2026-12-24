@@ -167,6 +167,8 @@ MS-1 does not collect M7, M8, M10, M11, M14, M15, or M16. Those queries are WB-7
 
 The SD-19 sink is present and the tests above wrote sanitized rows to `errorLogs` and to a dated JSONL file. `usageEvents` is US-20 and is absent. Instrumentation for the milestone's own logging check is in place on this tree. Production metrics are not.
 
+US-04 live-batch wall clock is recorded in [iteration-report.md](../08-measurement-iteration/iteration-report.md): VAL-03 `npm run spike:script` 789,038 ms; VAL-04 render commands 2,323,087 ms combined. Per-call latency, JPEG byte size, and billed cost were not recovered after gitignored `spikes/ms0/output/` left this checkout. VAL-03 and VAL-04 quality evidence remains US-06 work and is still out of this MS-1 report.
+
 ## 9. Residual risks
 
 | Risk | Why it remains |

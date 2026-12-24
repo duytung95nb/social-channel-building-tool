@@ -20,7 +20,7 @@ As the product owner, I want VAL-03 and VAL-04 written down and the model defaul
 
 ## Done when
 
-`docs/06-validation/validation-report.md` records VAL-03 (20 briefs, valid JSON on the first attempt or after one repair) and VAL-04 (Trân and Trúc accept the contact sheets, or they reject them). OD-14, OD-15, OD-16, and OD-17 starting values are SD entries in `mvp-local.md`. DP-03 records keep defaults, change model or quality, or revisit image-rendered text (SD-22).
+`docs/06-validation/validation-report.md` records VAL-03 (20 briefs, valid JSON on the first attempt or after one repair) and VAL-04 (Trân and Trúc accept the contact sheets, or they reject them). OD-14, OD-15, OD-16, and OD-17 starting values are SD entries in `mvp-local.md`. DP-03 records keep defaults, change model or quality, or revisit image-rendered text (SD-22). On 2026-12-24 gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` were absent from this checkout, so contact-sheet review needs those artifacts restored or regenerated first. Command wall clock for the US-04 batch is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md); per-call latency and JPEG size were not recovered.
 
 ## Coding prompt
 
