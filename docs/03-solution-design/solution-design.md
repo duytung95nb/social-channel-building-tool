@@ -6,7 +6,7 @@ Source: [`product-definition.md`](../02-product-definition/product-definition.md
 
 **Stale for lesson context (D-37, 2026-12-27):** Lessons are selected by default, each lesson names the generate-prompt phase or the generate-final-output phase, and each AI provider receives the selected lessons for its step (FR-43, FR-44, AC-27). This hosted design still stores no lesson step and still sends lessons only into the script step.
 
-**Stale for style research (D-38, D-40, D-41, 2026-12-29; Q-21 places it in the MVP):** The desktop MVP includes Douyin style research (FR-54–FR-61, SD-32 in [`mvp-local.md`](mvp-local.md), AC-28). Each approved channel contributes 3 most viral posts from the previous 6 months (D-41). This hosted design has no style-research flow, channel approval, stored channel style prompt, or Q-22 brief selection.
+**Stale for style research (D-38, D-41, D-42, D-43, 2026-12-29; Q-21 places it in the MVP):** The desktop MVP includes style research from operator-attached channel packs on Douyin, TikTok, and RedNote (FR-54–FR-61, SD-32, SD-33, and SD-34 in [`mvp-local.md`](mvp-local.md), AC-28). Each approved channel contributes 3 most viral attached posts from the previous 6 months (D-41). D-43 / SD-34 store one style prompt per kept post. This hosted design has no style-research flow, channel naming, post attach, stored post style prompt, or Q-22 brief selection.
 
 Status: **draft**. This is the hosted enhancement after the [Electron MVP](mvp-local.md) (D-28). It covers the full initial release (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09, AC-01–AC-14). Next and Later requirements only shape the stored data and extension points (section 9).
 

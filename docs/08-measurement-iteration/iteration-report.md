@@ -2,6 +2,8 @@
 
 Status: **Draft** (2026-12-24). This report covers the live VAL-03 and VAL-04 runs of [US-04](../04-delivery-planning/user-stories/US-04-script-and-render-spike.md). It is not a production measurement of the Electron app. Stage 08 exit stays open.
 
+**Style research (D-43, 2026-12-29):** Product definition now stores one style prompt per kept post. US-51 writes one prompt per kept fixture post. This report has no production measurement of that path.
+
 Sources: [product definition](../02-product-definition/product-definition.md) M13, M14, FR-31, NFR-02, C8, D-22; [mvp-local.md](../03-solution-design/mvp-local.md) VAL-03, VAL-04, SD-21; [delivery plan](../04-delivery-planning/delivery-plan.md) MS-0; [implementation notes](../05-implementation/implementation-notes.md); harness `spikes/ms0/run.ts`, `spikes/ms0/script.ts`, `spikes/ms0/render.ts`; `config/model-config.v1.json`.
 
 Labels: **Fact** is observed in this repository or in recovered run metadata. **Unknown** is a number the run did not keep. **Derived** is arithmetic on recovered facts.
@@ -101,7 +103,7 @@ No operator timed these runs. Trân and Trúc have not yet recorded VAL-04 conta
 
 ## 8. Recommended decisions
 
-**Continue** MS-0 into US-06 and US-51, with these conditions:
+**Continue** MS-0 into US-06 and US-51, with these conditions. US-51 is now the attach-pack style-research spike (D-42, D-43, SD-33, SD-34); it uses fixture attached posts, writes one prompt per kept post, and does not call a network API.
 
 1. US-06 operator review uses the tracked `spikes/ms0/sample-execution/output/` contact sheets. Do not rerun the 72-slide `quality: high` batch.
 2. Copy per-brief VAL-03 `latencyMs` and per-slide VAL-04 `byteSize` from those sample files into the validation record. Treat reused-slide `latencyMs` 0 as reuse, not as a measured generate time.

@@ -12,7 +12,7 @@
 | Depends on | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37, US-46, US-50 |
 | Blocks | US-41 |
 | Gate | — |
-| Traces | D-30, D-36, D-37, D-38, D-40, D-41, AC-01–AC-14 local portions, AC-25, AC-27, AC-28, ED-6 |
+| Traces | D-30, D-36, D-37, D-38, D-41, D-42, D-43, AC-01–AC-14 local portions, AC-25, AC-27, AC-28, ED-6 |
 
 ## Story
 
@@ -28,4 +28,4 @@ None.
 
 ## Coding plan
 
-No code. Use the checklist in `mvp-local.md` (desktop acceptance checks, D-30–D-34, D-36, D-37, D-38, D-40, D-41, AC-25, AC-27, AC-28). Book operator time (ED-6) before calling the story started.
+No code. Use the checklist in `mvp-local.md` (desktop acceptance checks, D-30–D-34, D-36, D-37, D-38, D-41, D-42, D-43, AC-25, AC-27, AC-28). Book operator time (ED-6) before calling the story started.

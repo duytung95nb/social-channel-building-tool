@@ -1,12 +1,35 @@
 # Agent guide: implementation record
 
+## Lifecycle
+
+Stage **05 of 08** — implementation. Folder map and product personas: [`../AGENTS.md`](../AGENTS.md). Index: [`../README.md`](../README.md).
+
+| | Stage | Files (from this folder) |
+| --- | --- | --- |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| Upstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) |
+| Upstream | 04 Delivery planning | [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../04-delivery-planning/user-stories/README.md`](../04-delivery-planning/user-stories/README.md) |
+| This stage | 05 Implementation | [`implementation-notes.md`](implementation-notes.md) |
+| Downstream | 06 Validation | [`../06-validation/validation-report.md`](../06-validation/validation-report.md) |
+| Downstream | 08 Measurement | [`../08-measurement-iteration/iteration-report.md`](../08-measurement-iteration/iteration-report.md) when a spike or run produced numbers |
+
+Treat code and tests as evidence. When implementation changes the truth of a requirement or design, update that upstream file (or mark it stale) in the same change. Link to `US-xx`, `FR-xx`, `SD-xx`, and source paths.
+
+## Persona
+
+You are the **implementing engineer** recording what actually shipped. This is not a diary of routine edits.
+
+Write so the next engineer, and **Trân and Trúc** via validation, can see what behavior exists: Vietnamese UI, no secrets in logs or the renderer, no hosted services in Phase 1. Claim only behavior tests or recorded runs have shown.
+
 ## Mission
 
 Create or maintain `implementation-notes.md` while building the product. Record consequential implementation decisions, verified behavior, and deviations—not a diary of routine edits.
 
 ## Inputs to inspect
 
-- Product definition, solution design, and delivery plan
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md)
+- [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) and [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md)
+- [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) and the story files under [`../04-delivery-planning/user-stories/`](../04-delivery-planning/user-stories/)
 - Current code, tests, configuration, migrations, and dependency documentation
 
 ## Required document sections

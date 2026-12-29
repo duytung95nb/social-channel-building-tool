@@ -35,7 +35,7 @@ Tests: stale revision, same-bytes upload does not replace the file, failed uploa
 
 ## Coding plan
 
-1. Migrations for `products`, `characters`, `styles`, `recordRevisions`.
+1. Migrations for `products`, `characters`, `styles`, `recordRevisions`. Ordinary styles use `kind: manual`. Post styles from style research are US-49.
 2. Implement upload then record save, in that order.
 3. Add the conflict and immutability tests.
 4. Return app-protocol URLs, not filesystem paths.

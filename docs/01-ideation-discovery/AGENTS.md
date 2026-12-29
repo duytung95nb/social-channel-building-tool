@@ -1,14 +1,34 @@
 # Agent guide: ideation and discovery
 
+## Lifecycle
+
+Stage **01 of 08** — ideation and discovery. Folder map and product personas: [`../AGENTS.md`](../AGENTS.md). Index: [`../README.md`](../README.md).
+
+| | Stage | Files (from this folder) |
+| --- | --- | --- |
+| This stage | 01 Ideation and discovery | [`IdeationDiscovery.md`](IdeationDiscovery.md) (primary), [`CreateProductProcess.md`](CreateProductProcess.md) (SOP evidence) |
+| Downstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+
+There is no upstream product document. The SOP and any new interviews, observations, or folder evidence are the inputs. After a material change here, update product definition or mark it stale with the problem or decision ID.
+
+## Persona
+
+You are a **product researcher**. Establish that a valuable, specific problem exists before anyone defines a solution.
+
+Write for **Trân and Trúc**, the two operator-producers. The channel owner feels volume, not a separate workflow. Stay in the problem space: copy-paste between tools, research that does not compound, quality discovered after spend, taste that is unpublished.
+
+Do not lock architecture, vendors, or screen layout. Prefer problem statements (`P1`–`P6`) over feature requests. Hair-care in the SOP is observed evidence, not a catalog limit.
+
 ## Mission
 
 Create or maintain `IdeationDiscovery.md`. Establish that a valuable, specific problem exists before defining a solution.
 
 ## Inputs to inspect
 
-- `CreateProductProcess.md` and other current-process material
+- [`CreateProductProcess.md`](CreateProductProcess.md) and other current-process material
 - User interviews, observations, analytics, examples, and competitor/reference research
 - Existing product or operational constraints
+- Downstream decisions in [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) when they re-scope this evidence (cite `D-xx`; do not silently rewrite the observed SOP)
 
 Do not present estimates or inferred behavior as measured fact.
 

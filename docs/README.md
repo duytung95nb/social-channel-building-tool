@@ -15,13 +15,14 @@ This directory is the product's living record from discovery through iteration. 
 
 ## How agents should use these folders
 
-1. Read the nearest `AGENTS.md` before creating or updating a stage document.
-2. Read completed documents from earlier stages and cite their relevant decisions.
-3. Use evidence from the repository; label assumptions, unknowns, and proposals explicitly.
-4. Ask only for decisions that materially change the document. Otherwise, make a reasonable assumption and mark it.
-5. Update an existing primary document instead of creating competing versions.
-6. Preserve traceability: requirements should connect to discovery evidence, implementation to design, and measurements to success metrics.
-7. Do not mark a stage complete while its exit criteria remain unresolved. Record open questions and the next owner/action.
+1. Read [`AGENTS.md`](AGENTS.md) in this folder first. It is the lifecycle, product-persona, and file-map guide for any work under `docs/`.
+2. Read the `AGENTS.md` inside the stage you are changing. Adopt that stage’s persona. Follow its **Lifecycle** table for upstream and downstream paths.
+3. Read completed documents from earlier stages and cite their relevant decisions and stable IDs.
+4. Use evidence from the repository; label assumptions, unknowns, and proposals explicitly.
+5. Ask only for decisions that materially change the document. Otherwise, make a reasonable assumption and mark it.
+6. Update an existing primary document instead of creating competing versions.
+7. Preserve traceability: requirements should connect to discovery evidence, implementation to design, and measurements to success metrics.
+8. Do not mark a stage complete while its exit criteria remain unresolved. Record open questions and the next owner/action.
 
 The lifecycle is not strictly one-way. New validation or production evidence may require updates to earlier documents.
 

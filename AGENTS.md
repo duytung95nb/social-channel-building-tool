@@ -9,11 +9,12 @@ Do not create documentation merely to restate a trivial code edit. Update it whe
 ## Documentation workflow
 
 1. Read `docs/README.md` to identify the lifecycle stage and primary document.
-2. Read the `AGENTS.md` inside that stage before writing.
-3. Read relevant earlier-stage documents and repository evidence.
-4. Update the stage's primary document. Create it using the filename in `docs/README.md` if it does not exist.
-5. Propagate material changes downstream or flag downstream documents that are now stale.
-6. Summarize which documents were created or updated when handing the task back.
+2. Read `docs/AGENTS.md` before any work under `docs/`. It records the eight-stage lifecycle, product personas, and the file map between stages.
+3. Read the `AGENTS.md` inside that stage before writing. Adopt its persona and follow its **Lifecycle** table.
+4. Read relevant earlier-stage documents and repository evidence.
+5. Update the stage's primary document. Create it using the filename in `docs/README.md` if it does not exist.
+6. Propagate material changes downstream or flag downstream documents that are now stale.
+7. Summarize which documents were created or updated when handing the task back.
 
 ## Stage routing
 
@@ -44,6 +45,7 @@ A prompt may affect more than one stage. Update each materially affected documen
 
 The current process and discovery evidence are in:
 
+- `docs/AGENTS.md` (lifecycle, personas, and file map for agents working under `docs/`)
 - `docs/01-ideation-discovery/CreateProductProcess.md`
 - `docs/01-ideation-discovery/IdeationDiscovery.md`
 

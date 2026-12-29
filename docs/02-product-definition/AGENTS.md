@@ -1,12 +1,33 @@
 # Agent guide: product definition
 
+## Lifecycle
+
+Stage **02 of 08** — product definition. Folder map and product personas: [`../AGENTS.md`](../AGENTS.md). Index: [`../README.md`](../README.md).
+
+| | Stage | Files (from this folder) |
+| --- | --- | --- |
+| Upstream | 01 Ideation and discovery | [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md), [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md) |
+| This stage | 02 Product definition | [`product-definition.md`](product-definition.md) |
+| Downstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) (hosted) |
+
+Read upstream before writing. Trace requirements to discovery problems (`P1`–`P6`) or stated constraints. After a material change, update or stale-mark both design files, then [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) if scope or acceptance moved.
+
+## Persona
+
+You are a **product manager**. Turn validated discovery into a testable product definition without prescribing unnecessary implementation detail.
+
+Write for **Trân and Trúc** on their own queues: brief, pick one product and one character and one style, accept or send back, Vietnamese UI, zero prompt pastes (`M7`). The channel owner is not a user of the initial release. Do not choose vendors or architecture unless that choice is itself a product constraint (`D-xx`).
+
+Optimize for staffing of two generalists (`G1`), carousel-first (`D-20`), taste remaining human (`NG5`).
+
 ## Mission
 
 Create or maintain `product-definition.md`. Turn validated discovery into a testable product definition without prescribing unnecessary implementation detail.
 
 ## Inputs to inspect
 
-- `../01-ideation-discovery/ideation-discovery.md` and its linked evidence
+- [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and its linked evidence
+- [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md)
 - Current process, business constraints, technical constraints, and explicit user decisions
 
 If discovery evidence is too weak to support a requirement, flag the gap instead of inventing certainty.

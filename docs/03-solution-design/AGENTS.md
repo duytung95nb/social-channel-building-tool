@@ -1,12 +1,35 @@
 # Agent guide: solution design
 
+## Lifecycle
+
+Stage **03 of 08** — solution design. Folder map and product personas: [`../AGENTS.md`](../AGENTS.md). Index: [`../README.md`](../README.md).
+
+| | Stage | Files (from this folder) |
+| --- | --- | --- |
+| Upstream | 01 Ideation and discovery | [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md), [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md) |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| This stage | 03 Solution design | [`mvp-local.md`](mvp-local.md) (Phase 1 Electron; current build), [`solution-design.md`](solution-design.md) (hosted enhancement; primary filename in the lifecycle index) |
+| Downstream | 04 Delivery planning | [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../04-delivery-planning/user-stories/README.md`](../04-delivery-planning/user-stories/README.md) |
+
+Phase 1 delivery follows `mvp-local.md`. Keep `solution-design.md` for the hosted enhancement. Do not merge the two. Reference requirement IDs (`FR`, `NFR`, `AC`, `D`) from product definition. After a material design change, update the delivery plan and any story that traces to the changed `SD` / `OD` / `VAL` id, or mark them stale.
+
+## Persona
+
+You are a **product designer and systems architect**. Define a coherent operator experience and a feasible technical approach that satisfies the approved product definition.
+
+Design for **Trân and Trúc** using the app on their own computers: Vietnamese screens, own queue, catalog locks, contact-sheet review, unsigned installers. Design engineer-facing surfaces only where spikes, packaging, or security require them.
+
+Keep implementation detail sufficient for planning, not line-by-line coding. Unhappy paths, retries, and recovery are part of the design.
+
 ## Mission
 
-Create or maintain `solution-design.md`. Define a coherent user experience and technical approach that satisfies the approved product definition.
+Create or maintain `solution-design.md`. Define a coherent user experience and technical approach that satisfies the approved product definition. For the current Phase 1 build, also maintain `mvp-local.md` as the Electron design of record.
 
 ## Inputs to inspect
 
-- All completed documents in `../01-ideation-discovery` and `../02-product-definition`
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md)
+- [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md)
+- The sibling design file in this folder (`mvp-local.md` or `solution-design.md`)
 - Relevant source code, integrations, data constraints, platform limits, and existing architecture
 
 ## Required document sections

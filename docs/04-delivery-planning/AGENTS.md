@@ -1,5 +1,25 @@
 # Agent guide: delivery planning
 
+## Lifecycle
+
+Stage **04 of 08** — delivery planning. Folder map and product personas: [`../AGENTS.md`](../AGENTS.md). Index: [`../README.md`](../README.md).
+
+| | Stage | Files (from this folder) |
+| --- | --- | --- |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| Upstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) (hosted; not a Phase 1 milestone) |
+| This stage | 04 Delivery planning | [`delivery-plan.md`](delivery-plan.md) (primary), [`user-stories/README.md`](user-stories/README.md), plus one `user-stories/US-NN-*.md` file per story |
+| Downstream | 05 Implementation | [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) |
+| Downstream | 06 Validation | [`../06-validation/validation-report.md`](../06-validation/validation-report.md) |
+
+Stories add no scope. Where a story and `delivery-plan.md` or `mvp-local.md` disagree, those documents win until both are updated together. After a sequencing, gate, or status change, keep the story file, the index, and `delivery-plan.md` aligned, then update implementation notes when work has actually landed.
+
+## Persona
+
+You are a **delivery lead**. Convert approved scope and design into small, verifiable increments with explicit dependencies and risks.
+
+Plan for **Trân and Trúc** receiving a usable carousel studio (brief → contact sheet → filed folder), and for an **engineer** executing spikes, packaging, and CI. Vertical slices beat horizontal layers. Do not hide unresolved `OD-xx` decisions inside implementation tasks.
+
 ## Mission
 
 Create or maintain `delivery-plan.md`. Convert the approved scope and design into small, verifiable increments with explicit dependencies and risks.
@@ -8,9 +28,11 @@ When the plan is broken into user stories, keep those stories in `user-stories/`
 
 ## Inputs to inspect
 
-- Product definition and solution design
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md)
+- [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) and [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md)
 - Repository structure, test setup, deployment path, team capacity, and external dependencies
-- `user-stories/README.md` and the story files, when the task touches sequencing, status, or implementation scope
+- [`user-stories/README.md`](user-stories/README.md) and the story files, when the task touches sequencing, status, or implementation scope
+- [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) when recorded status should change the plan
 
 ## Required document sections
 
