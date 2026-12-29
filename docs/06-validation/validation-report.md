@@ -56,6 +56,7 @@ Status: **Pass** for MS-0 file acceptance. NFR-04 on live scripts is still VAL-0
 | SD-19 | Sanitized errors in `errorLogs` and rotated JSONL, including renderer errors | Pass on this Mac | V-US10-1 through V-US10-4. **Nhật ký lỗi** is US-28. |
 | D-32, AC-04 | First launch probes `output/` and shows failure before Accept. A successful probe is not a filed carousel. | Not run | US-09. The cross-operator half of AC-04 stays in the enhancement. |
 | SD-17, SD-25, SD-27 | Unsigned installers on a draft public GitHub Release, version and source in **Cài đặt** | Not run | US-12. ED-3 still records that GitHub visibility has not been switched and CI runners are unset. This run did not re-check GitHub. |
+| VAL-17 | Douyin style research on the OD-30 path: channel list, approved channels, 6-month window, 3-post cap, D-39 ranking, and style prompt. | Pass | US-51. Recorded access-path fail on official Douyin calls. |
 | VAL-11 | Packaged app, no listener, no bundled key, no plaintext key, bridge returns `last4` only | Inconclusive | The port assertion passed on this Mac in dev-built Electron (V-US07-5). The launch test found no `credentials.enc`. The rest of the VAL-11 exit is the packaged app and US-13. |
 
 ## 4. User and usability findings
@@ -116,6 +117,18 @@ Story status in the backlog: Done. Work: WB-13. US-10 was merged into `origin/ma
 | V-US10-4 | A renderer error is forwarded through a dedicated preload operation into the same log, with `phase` `renderer`. | Pass. `tests/renderer-error-log.test.ts` removes `<div id="root"></div>` from the built renderer, launches the app, and expects one JSONL line and one `errorLogs` row with `phase` `renderer`, `component` `renderer`, and message `Missing #root`. |
 
 The implementation notes say the tests did not crash the renderer process or throw from `uncaughtException` in the main process. Those listeners exist. This run did not add coverage for them. That leaves V-US10-4 covering the preload forward path the story names.
+
+### VAL-17 — Douyin style-research spike
+
+Story status in the backlog: Done. Work: WB-07, WB-08. QE round 4 passed 20 criteria with 0 defects.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-VAL17-1 | A throwaway harness under `spikes/ms0/` tries documented official Douyin Open Platform calls only, without scraping or a third-party vendor. | Pass. `spikes/ms0/style-research/` contains the harness. The implementation uses the documented URLs in `douyin.ts` and `access.ts`. |
+| V-VAL17-2 | One request either lists up to 10 channels with identity, follower count, and match reason, or records why that list cannot be obtained. | Pass. The 2026-12-29 run for “top trending in tooth brush marketing now” recorded a fail in `summary.json`: official search calls return a nickname but not a follower count, and require experimental access tokens and device IDs that were not in the environment. |
+| V-VAL17-3 | After two approvals, the harness keeps at most 3 posts from the previous 6 months ranked by D-39, or records the shortfall. | Pass for the logic. `tests/spikes/ms0-style-research.test.ts` covers the approval, 6-month window, 3-post cap, and D-39 ranking with fixture data. The live run recorded the access fail before this step. |
+| V-VAL17-4 | The style-prompt call uses `claude-haiku-5-5`, default criteria, and 200–300 word sections. | Pass for the logic. The same test suite fakes the prompt call and verifies the model ID and section word counts. |
+| V-VAL17-5 | Output for US-52 is on disk. | Pass. `spikes/ms0/output/val-17/summary.json` exists with the access fail evidence and latency. |
 
 ### US-09 — First launch: name and output folder
 

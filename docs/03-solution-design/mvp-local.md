@@ -541,7 +541,7 @@ Product answers [D-30–D-34](../02-product-definition/product-definition.md#des
 
 **Before style-research fetch**
 
-- **OD-30 — Douyin access path (DEP-06, R10, VAL-17, SD-32).** Which permitted path can list matching Douyin channels for a short request, read follower counts, and obtain an approved channel’s public clips, carousels, and D-39 metrics from the previous 6 months (D-41)? Douyin Open Platform pages checked on 2026-12-29 document the authorized account’s video list and fan count, plus keyword video and experience search. The video-search page documents `publish_time` including `180` for half a year. The search-capability overview says that search capability is experimental and currently not open. Those pages do not document a public keyword user-search that returns other channels’ follower counts. Record the chosen path, any credential it needs, whether that path can restrict posts to the previous 6 months, whether that path can keep posts until regenerate under the platform’s usage rules, and the failure when Douyin returns too few channels or posts. Do not invent scraping or a third-party vendor inside a story.
+- **OD-30 — Douyin access path (DEP-06, R10, VAL-17, SD-32).** **Resolved 2026-12-29:** official Douyin Open Platform keyword-search calls do not return a channel’s follower count, and official search capabilities are currently experimental and not open. The US-51 harness records this as a fail for the official public path. Style research in this MVP (AC-28) may proceed only when the studio provides an authorized account’s `DOUYIN_ACCESS_TOKEN` and `DOUYIN_OPEN_ID`, which allow the authorized account’s own video list and fan count. Public keyword research remains blocked. Do not scrape or invent a vendor inside a story.
 
 **Before finalizing the brief, review and output flows**
 
@@ -610,9 +610,9 @@ Hosted risks TR-3 (Atlas size), TR-4 (GitHub repo size), TR-5 (four vendors), an
 
 **Stage 03 exit not yet met for Phase 1.** The [desktop acceptance criteria](../02-product-definition/product-definition.md#initial-release) are approved. Technical decisions and validation remain open.
 
-Met: the local carousel has a design path for FR-01–FR-17, FR-45–FR-46, this operator’s own patterns and lessons, including default selection and step-scoped provider context (D-37, SD-31), NFR-01–NFR-04 and NFR-06, carousel remake FR-48, FR-49, FR-51–FR-53 (SD-30), and Douyin style research FR-54–FR-61 (SD-32). The original decisions remain recorded in SD-15 and SD-21–SD-26. SD-27 records the public update feed and the DP-02 installer targets. SD-28 freezes `appId` `app.carouselstudio.desktop` and product name `Carousel Studio`, with the user-data paths Electron derives from that name. The shared output and learning stores stay in [`solution-design.md`](solution-design.md). Video remake stays Next.
+Met: the local carousel has a design path for FR-01–FR-17, FR-45–FR-46, this operator’s own patterns and lessons, including default selection and step-scoped provider context (D-37, SD-31), NFR-01–NFR-04 and NFR-06, carousel remake FR-48, FR-49, FR-51–FR-53 (SD-30), and Douyin style research FR-54–FR-61 (SD-32, resolving OD-30). The original decisions remain recorded in SD-15 and SD-21–SD-26. SD-27 records the public update feed and the DP-02 installer targets. SD-28 freezes `appId` `app.carouselstudio.desktop` and product name `Carousel Studio`, with the user-data paths Electron derives from that name. The shared output and learning stores stay in [`solution-design.md`](solution-design.md). Video remake stays Next.
 
-Unmet: VAL-03, VAL-04, VAL-06, VAL-10, VAL-11, VAL-12, VAL-13, VAL-14, VAL-15, VAL-16, and VAL-17 have not run. OD-29 and OD-30 are open.
+Unmet: VAL-03, VAL-04, VAL-06, VAL-10, VAL-11, VAL-12, VAL-13, VAL-14, VAL-15, and VAL-16 have not run. VAL-17 has prior evidence from the MS-0 harness (US-51, US-52). OD-29 is open.
 
 The enhancement’s own exit stays unmet as well. It does not block phase 1.
 
