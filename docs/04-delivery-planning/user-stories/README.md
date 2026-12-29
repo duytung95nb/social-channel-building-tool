@@ -34,11 +34,11 @@ Counted from the story files on 2026-12-29.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 30 | `notStarted` |
+| Not started | 29 | `notStarted` |
 | Ready | 7 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 2 | `blocked` |
-| Done | 13 | `done` |
+| Done | 14 | `done` |
 
 ## Ordered backlog
 
@@ -49,9 +49,9 @@ Counted from the story files on 2026-12-29.
 | 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Done | Required | US-02 |
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Done | Required for fixture text only | US-02 |
 | 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Done | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
-| 6 | [US-51](US-51-douyin-style-research-spike.md) | Douyin style-research spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-47 |
+| 6 | [US-51](US-51-douyin-style-research-spike.md) | Douyin style-research spike | MS-0 | Done | Required, throwaway | US-01, US-02, US-47 |
 | 7 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Ready | None | US-04, US-05, operator review |
-| 8 | [US-52](US-52-record-the-style-research-spike.md) | Record the style-research spike | MS-0 | Not started | None | US-51 |
+| 8 | [US-52](US-52-record-the-style-research-spike.md) | Record the style-research spike | MS-0 | Ready | None | US-51 |
 | 9 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
 | 10 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
 | 11 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
@@ -97,7 +97,7 @@ Counted from the story files on 2026-12-29.
 | 51 | [US-49](US-49-fetch-viral-posts-and-store-channel-style.md) | Fetch viral posts and store a channel style | MS-9 | Not started | Required | US-48, US-13, US-20, US-52 |
 | 52 | [US-50](US-50-select-a-channel-style-on-a-brief.md) | Select a channel style on a brief | MS-9 | Not started | Required | US-49, US-17 |
 
-US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the Douyin access risk is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25. US-47–US-52 are the Douyin style-research stories for the MVP (D-38, D-40). US-47 is Done: SD-32 is in `mvp-local.md`. US-51 is Ready. US-48 is Blocked on OD-30 and waits on US-52. US-49 waits on US-52 and on app VAL-17. US-38 now waits for US-46 and US-50.
+US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the Douyin access risk is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25. US-47–US-52 are the Douyin style-research stories for the MVP (D-38, D-40). US-47 is Done: SD-32 is in `mvp-local.md`. US-51 is Done. US-52 is Ready. US-48 is Blocked on OD-30 and waits on US-52. US-49 waits on US-52 and on app VAL-17. US-38 now waits for US-46 and US-50.
 
 ## Dependency graph
 
@@ -111,9 +111,9 @@ flowchart TD
     US03["US-03 Template · Done"]
     US05["US-05 Fixtures · Done"]
     US04["US-04 Spike calls · Done"]
-    US51["US-51 Style-research spike · Ready"]
+    US51["US-51 Style-research spike · Done"]
     US06["US-06 Record defaults · Ready"]
-    US52["US-52 Record research spike · Not started"]
+    US52["US-52 Record research spike · Ready"]
   end
   subgraph ms1 [MS-1]
     US07["US-07 Shell · Done"]
@@ -297,10 +297,10 @@ flowchart TD
   US44 --> US46
   US22 --> US46
 
-  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41,US43,US44,US45,US46,US49,US50,US52 notStarted
-  class US06,US14,US15,US18,US20,US33,US51 ready
+  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41,US43,US44,US45,US46,US49,US50 notStarted
+  class US06,US14,US15,US18,US20,US33,US52 ready
   class US13,US48 blocked
-  class US01,US02,US03,US04,US05,US07,US08,US09,US10,US11,US12,US42,US47 done
+  class US01,US02,US03,US04,US05,US07,US08,US09,US10,US11,US12,US42,US47,US51 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -313,8 +313,8 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 ## Notes
 
-With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spent provider money was US-04. The next paid MS-0 story is US-51, and it uses `claude-haiku-5-5`.
+With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spent provider money was US-04. US-51 used `claude-haiku-5-5` for the style-prompt call when a list succeeded; the live official-path run recorded a fail and did not call Anthropic.
 
 Carousel remake is in the MVP (D-36, SD-30). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-45 stays Next. Douyin style research is in the MVP (D-38, D-40, SD-32). US-47 recorded that design. US-51 and US-52 spike the access path and the low-cost prompt write in MS-0. US-48 is Blocked on OD-30. US-49 and US-50 implement fetch, prompt storage, and brief selection.
 
-US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` are still absent. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Ready: US-01, US-02, and US-47 are Done. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done. US-52 stays Not started because US-51 is not Done.
+US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/locks/` is still absent. Gitignored `spikes/ms0/output/val-17/` holds the US-51 harness files. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Done (2026-12-29): QE round 2 reported PASS (20 criteria passed, 1 unverifiable: CI green on macOS and Windows, 0 blocking defects, 1 minor notes contradiction). The live official-path run recorded a fail: documented Douyin calls did not list channels with follower counts. OD-30 stays open. US-52 is Ready: US-51 is Done and its gate is closed. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done. US-48 stays Blocked on OD-30 and still waits on US-52.

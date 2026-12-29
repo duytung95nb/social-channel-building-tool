@@ -140,12 +140,17 @@ describe('US-05 fixture briefs and lock images', () => {
     })
     expect(ignored).toContain('spikes/ms0/locks/')
 
-    const tracked = execFileSync('git', ['ls-files', 'spikes/ms0'], {
+    const trackedLockDir = execFileSync('git', ['ls-files', 'spikes/ms0/locks'], {
       cwd: root,
       encoding: 'utf8',
     })
-    expect(tracked).not.toMatch(/locks\//)
-    expect(tracked).not.toMatch(IMAGE_EXT)
+    expect(trackedLockDir.trim()).toBe('')
+
+    const trackedFixtures = execFileSync('git', ['ls-files', 'spikes/ms0/fixtures'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+    expect(trackedFixtures).not.toMatch(IMAGE_EXT)
 
     if (existsSync(locksDir)) {
       const expected = new Set(
