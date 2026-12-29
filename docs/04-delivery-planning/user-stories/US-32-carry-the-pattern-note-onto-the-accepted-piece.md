@@ -20,7 +20,7 @@ As an operator, I want a pattern note and source link on the brief to show up in
 
 ## Done when
 
-The brief can store a pattern note and a source link. Accept copies them into `meta.json` with the loaded patterns and lessons from US-30 (each with creator and `origin: own`). The link is text. No code path performs an HTTP GET of that URL. A test accepts a job and reads the note back from `meta.json`.
+The brief can store a pattern note and a source link. Accept copies them into `meta.json` with the loaded patterns and lessons from US-30 (each with creator, `origin: own`, and lesson `step`). The link is text. No code path performs an HTTP GET of that URL. A test accepts a job and reads the note back from `meta.json`.
 
 ## Coding prompt
 

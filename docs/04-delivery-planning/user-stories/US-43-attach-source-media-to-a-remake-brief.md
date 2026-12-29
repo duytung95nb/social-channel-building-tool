@@ -1,0 +1,41 @@
+# US-43 — Attach source media to a remake brief
+
+| | |
+| --- | --- |
+| ID | US-43 |
+| Order | 43 |
+| Status | Not started |
+| Blocked by | — |
+| Milestone | MS-8 |
+| Work | WB-81 |
+| Coding | Required |
+| Depends on | US-42, US-17 |
+| Blocks | US-44, US-45 |
+| Gate | — |
+| Traces | FR-48, FR-51, NG7, D-35, D-36, SD-30, C14 |
+
+## Story
+
+As an operator, I want a remake brief to take carousel slides I already saved, one product, one character, and one style, so a remake starts from files I attached and never from a network fetch.
+
+## Done when
+
+`attachRemakeSource` copies local png/jpeg/webp files through the main-process picker. A remake brief rejects a missing source, a video file, a non-carousel format, or a missing product, character, or style. Files land in `jobs/{jobId}/source/`. A pasted URL is stored as text and is not fetched. Catalog, pattern, and lesson records still have no frame upload. Tests: missing source rejected, URL-only brief does not download, video file rejected.
+
+## Coding prompt
+
+```text
+This is MVP carousel remake work (US-43). Read docs/04-delivery-planning/user-stories/README.md and SD-30 / Flow F in docs/03-solution-design/mvp-local.md.
+Read D-36, FR-48, FR-51, NG7.
+Keep the Phase 1 safety rules: no TCP port, Vietnamese copy, no secrets in git or logs, fake providers in automated tests.
+
+Build attachRemakeSource and the remake brief: local source slides, one product, one character, one style, optional source link and pattern note. Store the files as job inputs under jobs/{jobId}/source/. Never fetch Douyin, TikTok, RedNote, or the pasted URL. Reject video files. Do not generate slides in this story.
+```
+
+## Coding plan
+
+1. Stop until US-42 and US-17 are Done.
+2. Add `attachRemakeSource` and remake fields on `submitJob`, following SD-30.
+3. Keep pattern, lesson, and catalog records free of source frames.
+4. Test rejection, attach, and the absence of a fetch.
+5. Leave generation to US-44.

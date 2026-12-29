@@ -9,10 +9,10 @@
 | Milestone | MS-7 |
 | Work | WB-70 |
 | Coding | None |
-| Depends on | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37 |
+| Depends on | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37, US-46, US-50 |
 | Blocks | US-41 |
 | Gate | — |
-| Traces | D-30, AC-01–AC-14 local portions, ED-6 |
+| Traces | D-30, D-36, D-37, D-38, D-40, D-41, AC-01–AC-14 local portions, AC-25, AC-27, AC-28, ED-6 |
 
 ## Story
 
@@ -20,7 +20,7 @@ As Trân or Trúc, I want to run the acceptance checklist on my own computer fro
 
 ## Done when
 
-The local portions of AC-01–AC-14 are recorded on isolated profiles on macOS and Windows. Each deferred cross-operator clause is listed as deferred, not passed. Findings sit in the validation report, separate from metadata comparisons.
+The local portions of AC-01–AC-14, AC-25, AC-27, and AC-28 are recorded on isolated profiles on macOS and Windows. Each deferred cross-operator clause is listed as deferred, not passed. Findings sit in the validation report, separate from metadata comparisons.
 
 ## Coding prompt
 
@@ -28,4 +28,4 @@ None.
 
 ## Coding plan
 
-No code. Use the checklist in `mvp-local.md` (desktop acceptance checks, D-30–D-34). Book operator time (ED-6) before calling the story started.
+No code. Use the checklist in `mvp-local.md` (desktop acceptance checks, D-30–D-34, D-36, D-37, D-38, D-40, D-41, AC-25, AC-27, AC-28). Book operator time (ED-6) before calling the story started.

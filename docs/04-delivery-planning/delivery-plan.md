@@ -1,6 +1,6 @@
 # Delivery plan — Phase 1 Electron desktop MVP
 
-Sources: [`mvp-local.md`](../03-solution-design/mvp-local.md) (design), [`product-definition.md`](../02-product-definition/product-definition.md) (requirements, AC-01–AC-14, D-28–D-34).
+Sources: [`mvp-local.md`](../03-solution-design/mvp-local.md) (design), [`product-definition.md`](../02-product-definition/product-definition.md) (requirements, AC-01–AC-14, AC-25, AC-27, AC-28, D-28–D-41). Carousel remake is in the MVP (D-36, SD-30, MS-8). Video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). Douyin style research is in the MVP (D-38, D-39, D-40, D-41, SD-32, MS-9, Q-21).
 
 Status: **Draft** (2026-12-24). US-01, US-02, US-03, US-04, US-05, US-07, US-08, US-09, US-10, US-11, and US-12 are Done in the [story backlog](user-stories/README.md). US-06, US-14, US-15, US-18, US-20, and US-33 are Ready. US-13 is Blocked on OD-15. US-04 live-batch wall clock is in [iteration-report.md](../08-measurement-iteration/iteration-report.md); billed cost and per-call latency were not recovered. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). CI run 50484336643 created draft release `v0.0.0` with the three unsigned installers and source. The [MS-1 validation report](../06-validation/validation-report.md) still predates that pass. No engineer is assigned. The [stage exit](#stage-exit) is not met.
 
@@ -25,11 +25,11 @@ Labels:
 
 ### First releasable increment (R1)
 
-**R1 = desktop release `v1.0.0`**, published as unsigned macOS and Windows installers on a GitHub Release with the source for that version. R1 contains MS-1 through MS-6 and ships only after the MS-7 sign-off:
+**R1 = desktop release `v1.0.0`**, published as unsigned macOS and Windows installers on a GitHub Release with the source for that version. R1 contains MS-1 through MS-6, MS-8, and MS-9, and ships only after the MS-7 sign-off:
 
-- The local portions of AC-01–AC-14 pass on isolated profiles on both systems (D-30).
-- VAL-03, VAL-04, VAL-06, VAL-10, VAL-11, VAL-12, VAL-13, VAL-14 and VAL-15 have recorded evidence in `validation-report.md`.
-- OD-14–OD-23 and OD-28 are resolved in `mvp-local.md`.
+- The local portions of AC-01–AC-14, AC-25, AC-27, and AC-28 pass on isolated profiles on both systems (D-30, D-36, D-37, D-38, D-40, D-41).
+- VAL-03, VAL-04, VAL-06, VAL-10, VAL-11, VAL-12, VAL-13, VAL-14, VAL-15, VAL-16, and VAL-17 have recorded evidence in `validation-report.md`.
+- OD-14–OD-23, OD-28, OD-29, and OD-30 are resolved in `mvp-local.md`.
 
 R1 includes the updater, so `v1.0.0` can take `v1.0.1` without moving the user-data folder (DG-9). Builds before R1 are numbered `0.x` (internal) and `1.0.0-rc.N` (release candidates). They are not releases and carry no update guarantee.
 
@@ -44,11 +44,13 @@ Effort is in ideal engineer-days for one full-time engineer experienced with Ele
 | MS-2 | Keys, model settings, catalog         | A fresh install blocks **Brief mới** until both keys are entered. The operator stores products, characters and several styles with lock images and sees revisions.                                          | VAL-11 passes on the packaged app. Local AC-14 passes.                                                                                | 5–7                 |
 | MS-3 | First carousel end to end             | Brief with an inline new style → **Generating script** → **Generating slides** → contact sheet → **Chấp nhận** → folder with slides, `caption.md` and `meta.json`, listed in **Đầu ra**.                     | Local AC-01, AC-04, AC-10 and AC-13 pass on one machine. M7, M8 and M10 hold for every accepted test job.                             | 11–17               |
 | MS-4 | Review loop, failure and resilience   | Script approval and send-back, slide regenerate, drop with reasons, failed components with `Thử lại x/3`, resume after kill, sleep and wake, and eight jobs in flight.                                       | Local AC-03, AC-06, AC-07 pass. VAL-06, VAL-10, VAL-14 pass; VAL-15 retry and logging parts pass.                                    | 10–15               |
-| MS-5 | Patterns and lessons                  | Save and pin patterns and lessons, see the "sẽ được dùng" set on the brief, compose a lesson from stored regeneration commands, and read the loaded context in `meta.json`.                                  | Local AC-09, AC-11 and AC-12 pass. VAL-15 compose part passes. Preview, snapshot and prompt agree under OD-18's overflow cases.       | 5–8                 |
+| MS-5 | Patterns and lessons                  | Save and pin patterns and lessons with a required step, see the default-selected "sẽ được dùng" set on the brief, compose a lesson from stored regeneration commands, send prompt-step lessons to Claude and output-step lessons to OpenAI, and read the loaded context in `meta.json`. | Local AC-09, AC-11, AC-12 and AC-27 pass. VAL-15 compose part passes. Preview, snapshot, prompt-step call and output-step call agree under OD-18's overflow cases. | 5–8                 |
 | MS-6 | Updates and release hardening         | `1.0.0-rc.1` with a saved key and a finished slide updates to `rc.2` on both systems, following the Vietnamese guides, with the key decryptable and no slide bought twice.                                  | VAL-12 and VAL-13 pass. OD-21, OD-22 and OD-23 resolved and implemented. The public feed (SD-27) is the one the app checks.           | 6–10                |
+| MS-8 | Carousel remake                       | Attach a three-slide source, remake it with one product and one character, review the contact sheet, and file a new piece whose `meta.json` has `remake: true` and no source files.                         | VAL-16 recorded and OD-29 closed. AC-25 passes on one machine.                                                                        | 6–10                |
+| MS-9 | Douyin style research                 | Enter a short request, approve channels from a list of up to 10, store a style prompt per approved channel from that channel’s 3 most viral posts in the previous 6 months, keep those posts until regenerate, and select that prompt onto a brief. | VAL-17 recorded and OD-30 closed. AC-28 passes on one machine.                                                                        | 8–14                |
 | MS-7 | Release candidate and desktop sign-off | Operators run the acceptance checklist on their own computers with the release candidate.                                                                                                                    | R1 criteria in section 1 are met and DP-07 says ship.                                                                                 | 5–10 (includes fix time) |
 
-Total: about 50–82 ideal engineer-days, roughly 10–16 calendar weeks for one engineer before contingency, operator availability and provider-quota waits (assumption).
+Total: about 64–106 ideal engineer-days, roughly 13–21 calendar weeks for one engineer before contingency, operator availability and provider-quota waits (assumption). The MS-8 band is an assumption added with D-36. The MS-9 band is an assumption added with D-38. Neither is a commitment.
 
 ## 3. Work breakdown mapped to requirements
 
@@ -113,9 +115,9 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 
 | ID    | Work                                                                                                                                                                       | Traces to                     |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| WB-50 | Pattern and lesson records: create, edit with revision, archive, `pinRecord` with at most 3 pins per table. No image upload on either.                                     | FR-18, FR-43, SD-24, NG6      |
-| WB-51 | Token-budget resolver following the OD-18 answer; the brief's "sẽ được dùng" list, the snapshot and the prompt are produced from the same resolved set.                    | FR-19, FR-44, SD-24, M15      |
-| WB-52 | `regenerationCommands` filter, **Soạn bài học** from selected commands, **Lưu bài học** from the contact sheet; nothing is saved without confirmation.                      | FR-43, SD-18                  |
+| WB-50 | Pattern and lesson records: create, edit with revision, archive, `pinRecord` with at most 3 pins per table. A lesson requires `step` (`prompt` or `output`) and can record what was done correctly. No image upload on either. | FR-18, FR-43, SD-24, SD-31, NG6, D-37 |
+| WB-51 | Token-budget resolver following the OD-18 answer; the brief's default-selected "sẽ được dùng" list and the snapshot are produced from the same resolved set. Prompt calls receive prompt-step lessons. Render calls receive output-step lessons. | FR-19, FR-44, SD-24, SD-31, M15, M18, D-37 |
+| WB-52 | `regenerationCommands` filter, **Soạn bài học** from selected commands, **Lưu bài học** from the contact sheet; nothing is saved without confirmation. A script command pre-fills step `prompt`; a slide command pre-fills step `output`. | FR-43, SD-18, SD-31, D-37 |
 | WB-53 | Pattern note and source link on the brief, copied to `meta.json`, never fetched.                                                                                            | FR-13, NG6, NFR-06            |
 
 ### MS-6 — Updates and release hardening
@@ -132,10 +134,29 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 
 | ID    | Work                                                                                                                                                                                         | Traces to                      |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| WB-70 | Run the local portions of AC-01–AC-14 on isolated profiles on macOS and Windows. List each deferred cross-operator clause explicitly rather than marking it passed.                           | D-30, AC-01–AC-14              |
-| WB-71 | Metric extraction queries over local tables and `meta.json` for M7, M8, M10, M11, M14, M15 and M16; rerun VAL-04 on the release build with operators.                                        | §7 metrics, VAL-04             |
+| WB-70 | Run the local portions of AC-01–AC-14, AC-25, AC-27, and AC-28 on isolated profiles on macOS and Windows. List each deferred cross-operator clause explicitly rather than marking it passed.                           | D-30, D-36, D-37, D-38, D-40, D-41, AC-01–AC-14, AC-25, AC-27, AC-28 |
+| WB-71 | Metric extraction queries over local tables and `meta.json` for M7, M8, M10, M11, M14, M15, M16 and M18; rerun VAL-04 on the release build with operators.                                        | §7 metrics, VAL-04             |
 | WB-72 | Security pass on the release build: VAL-11 rerun, log sanitizer audit, review of the preload operation list.                                                                                 | SD-12, SD-13, SD-19            |
 | WB-73 | Write `implementation-notes.md` (05), `validation-report.md` (06) and `launch-plan.md` (07). Publish `v1.0.0`.                                                                               | Lifecycle                      |
+
+### MS-8 — Carousel remake
+
+| ID    | Work                                                                                                                                                                                         | Traces to                      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| WB-80 | Record SD-30 in `mvp-local.md`. Done with US-42 on 2026-12-27.                                                                                                                                | D-36, SD-30                    |
+| WB-81 | `attachRemakeSource` and remake brief: local source slides, no URL fetch, files under `jobs/{jobId}/source/`.                                                                                | FR-48, FR-51, SD-30            |
+| WB-82 | Remake script and render: keep source order, send the matching source slide plus snapshot locks, contact-sheet review. VAL-16 before merge.                                                  | FR-49, FR-52, AC-25, OD-29     |
+| WB-84 | File an accepted remake with `remake: true`. Source files stay out of the accepted folder.                                                                                                   | FR-53, AC-25                   |
+
+### MS-9 — Douyin style research
+
+| ID    | Work                                                                                                                                                                                         | Traces to                      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| WB-90 | Record SD-32 in `mvp-local.md`. Done with this documentation update on 2026-12-29. D-40 revises the first network to Douyin the same day. D-41 revises the post count to 3 and the window to the previous 6 months. OD-30 remains open. | D-38, D-39, D-40, D-41, SD-32  |
+| WB-91 | **Nghiên cứu phong cách**: short request, list up to 10 Douyin channels with follower count, human approval. Access path from OD-30. Empty request rejected.                                 | FR-54–FR-56, SD-32, OD-30      |
+| WB-92 | Fetch and keep each approved channel’s top 3 viral clips and carousels from the previous 6 months, ranked by D-39. Posts stay under `style-research/{styleId}/` until regenerate. VAL-17 before merge. | FR-57, FR-61, D-39, D-41, Q-24 |
+| WB-93 | Write and store the channel style prompt with default or edited criteria, each section 200 to 300 words. Regenerate replaces the prompt and the kept posts.                                   | FR-58–FR-60, FR-46             |
+| WB-94 | Brief style picker lists stored channel styles. A brief uses one only when selected. Default brief does not apply it.                                                                        | FR-04, FR-05, Q-22             |
 
 ## 4. Dependencies and critical path
 
@@ -149,6 +170,7 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | ED-4 | Test machines for the DP-02 targets: one Apple silicon Mac (M1) and Windows machines that can install the x64 and ARM64 builds.      | Product owner               | MS-1 demo onward               |
 | ED-5 | An OpenAI rate-limit tier that can absorb eight concurrent jobs (OD-17).                                    | Studio account owner        | VAL-06, AC-06                  |
 | ED-6 | Operator time on their own computers for the acceptance run.                                                 | Trân and Trúc               | MS-7                           |
+| ED-7 | A permitted Douyin access path that can list matching channels, read follower counts, and obtain another channel’s public posts and D-39 metrics (OD-30). | Engineering with product owner | MS-9, VAL-17, AC-28            |
 
 ### Design decisions by milestone
 
@@ -160,6 +182,8 @@ Implementable stories for this breakdown are one file each under [`user-stories/
 | MS-4                    | OD-19 (partial failure and cancellation), OD-20 (interrupted filing)  |
 | MS-5                    | OD-18 (context overflow)                                              |
 | MS-6                    | OD-21 (local deletion), OD-22 (release provenance), OD-23 (in-flight upgrades). OD-28 is resolved as SD-27. |
+| MS-8                    | OD-29 (remake source acceptance, VAL-16)                                                                    |
+| MS-9                    | OD-30 (Douyin access path, VAL-17)                                                                          |
 
 ### Critical path
 
@@ -174,11 +198,15 @@ flowchart LR
   MS3 --> MS4["MS-4 resilience"]
   MS3 --> MS5["MS-5 patterns and lessons"]
   MS4 --> MS6["MS-6 updates"]
-  MS5 --> MS7["MS-7 sign-off"]
+  MS5 --> MS8["MS-8 carousel remake"]
+  MS3 --> MS8
+  MS8 --> MS9["MS-9 style research"]
+  ED7["ED-7 Douyin access"] --> MS9
+  MS9 --> MS7["MS-7 sign-off"]
   MS6 --> MS7
 ```
 
-The critical path is ED-1 → MS-0 → MS-3 → MS-4 → MS-6 → MS-7. MS-1 and MS-2 fit inside the wait for keys, fixtures and operator review. With one engineer MS-5 runs after MS-4; a second engineer could run MS-5 alongside MS-4 (DP-05).
+The critical path is ED-1 → MS-0 → MS-3 → MS-4 → MS-6 → MS-7, with MS-8 after MS-3 and MS-5, and MS-9 after MS-8 and ED-7, both before MS-7. MS-1 and MS-2 fit inside the wait for keys, fixtures and operator review. With one engineer MS-5 runs after MS-4; a second engineer could run MS-5 alongside MS-4 (DP-05).
 
 Story-level edges, including which MS-5 stories can start beside MS-4, are in the [user-story index](user-stories/README.md#dependency-graph). Node color and label follow each story's status.
 
@@ -193,9 +221,11 @@ Story-level edges, including which MS-5 stories can start beside MS-4, are in th
 | MS-2      | Credential storage refuses when encryption is unavailable; revision conflict; content-addressed upload never overwrites.                | VAL-11 full: no plaintext key in `studio.sqlite` or `credentials.enc`, bridge returns `last4` only, fresh install blocks briefing.     | AC-13 (setup half), AC-14, FR-16         |
 | MS-3      | Script JSON schema, slide guard and repair; resize output is 1080×1920 JPEG; snapshot survives a mid-flight catalog edit; idempotent submit; `meta.json` fields complete; file step marks `filed` once. | One real carousel per system on the default path; compare `meta.json` with `job.snapshot`. Rerun 5 of the VAL-03 fixtures, including the non-hair-care brief, through the app pipeline (proposal). | AC-01, AC-02 (snapshot half), AC-04, AC-10, AC-13, M7, M8, M10 |
 | MS-4      | Fake-provider runs: 3/3 cap per component, finished slides not re-requested, kill at each checkpoint, drop during render, double-click conflict. | VAL-06 eight real jobs with a run report; VAL-10 kill and restart; VAL-14 sleep, wake and power assertion on both systems; VAL-15 retry UI and logs. | AC-03, AC-06, AC-07, FR-15, DG-6          |
-| MS-5      | Resolver: pins first, newest-first, budget overflow cases from OD-18; preview equals snapshot equals prompt input; no auto-created lesson. | VAL-15 compose-a-lesson part.                                                                                                          | AC-09, AC-11 and AC-12 (own-record halves), M15 |
+| MS-5      | Resolver: pins first, newest-first, budget overflow cases from OD-18; preview equals snapshot; prompt-step call receives only prompt lessons; output-step call receives only output lessons; no auto-created lesson. | VAL-15 compose-a-lesson part.                                                                                                          | AC-09, AC-11 and AC-12 (own-record halves), AC-27, M15, M18 |
 | MS-6      | Migrations from each prior schema fixture; pending-job resume with an older template version.                                          | VAL-12 and VAL-13: `rc.1` → `rc.2` on both systems with a saved key and a finished slide; blocked-update path keeps the old version.  | DG-9, SD-17, SD-25                        |
-| MS-7      | Full suite on the release commit.                                                                                                       | Acceptance run by operators; VAL-04 rerun; security pass.                                                                              | AC-01–AC-14 local portions, D-30          |
+| MS-8      | Remake brief rejects a missing source, a video file, and a URL-only submit. Fake remake script returns the source slide count. Filing writes `remake: true` and omits source files. | VAL-16: one three-slide remake on the default models, with operator review of pack and face.                                          | AC-25, FR-48, FR-49, FR-51–FR-53, OD-29   |
+| MS-9      | Empty request rejected. Unapproved channels are not fetched. Posts older than 6 months are outside the candidate set. At most 3 posts kept per approved channel. D-39 ranking on fixture metrics. Criterion word-count guard. Default brief omits an unselected channel style. Posts remain until regenerate. | VAL-17: one live request, channel list, approval, post fetch, prompt store, and brief selection on the OD-30 path.                    | AC-28, FR-54–FR-61, D-38, D-39, D-40, D-41, OD-30 |
+| MS-7      | Full suite on the release commit.                                                                                                       | Acceptance run by operators; VAL-04 rerun; security pass.                                                                              | AC-01–AC-14 local portions, AC-25, AC-27, AC-28, D-30, D-36, D-37, D-38, D-40, D-41 |
 
 Results, defects and operator findings go to `docs/06-validation/validation-report.md`, kept separate from metadata comparisons as the desktop acceptance note in `mvp-local.md` requires. The 2026-12-17 MS-1 record in that report leaves the milestone gate open: local tests passed on one Mac, and the installers, the output-folder failure, and the port check on both systems have not run.
 
@@ -256,6 +286,8 @@ Not planned here; each item stays in the document named.
 - Shared output store, shared learning and catalog, selecting another operator's records, the cross-operator halves of AC-02, AC-04, AC-05, AC-11, AC-12 and AC-14, Google sign-in (D-25), 30-day hosted retention (D-26), shared revision history (NFR-09), and import (hosted OD-24–OD-27): [`solution-design.md`](../03-solution-design/solution-design.md).
 - Anchor-slide referencing (VAL-05, OD-05) and the visual checker (FR-26–FR-28): Next.
 - Video (FR-20–FR-25), cost per piece (FR-31), send-back reporting (FR-32): Next.
+- Video remake (FR-50, AC-26, US-45): Next, with the video path.
+- Style research on TikTok or RedNote: later decision after D-38 and D-40.
 - Publishing to TikTok (FR-40), weekly slate (FR-29, FR-30), shared queue (FR-42), server-managed keys (FR-47): Later.
 - Code signing, notarization and silent macOS updates: excluded from Phase 1 by SD-25.
 - Off-machine backup: accepted Phase 1 limit (TR-8).

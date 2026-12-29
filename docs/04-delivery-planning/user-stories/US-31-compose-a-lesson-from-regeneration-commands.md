@@ -12,7 +12,7 @@
 | Depends on | US-29, US-23, US-24 |
 | Blocks | US-38 |
 | Gate | — |
-| Traces | FR-43, SD-18, VAL-15 compose part |
+| Traces | FR-43, SD-18, SD-31, D-37, VAL-15 compose part |
 
 ## Story
 
@@ -20,7 +20,7 @@ As an operator, I want to filter past regeneration commands and save a lesson on
 
 ## Done when
 
-`regenerationCommands` can filter by reason, product, character, style, and uncomposed. **Soạn bài học** from **Thư viện → Bài học** and from the contact sheet pre-fills a draft from the selected commands. **Lưu bài học** writes the lesson only after confirmation and stores `sourceCommandIds`. Cancelling the draft writes nothing. Tests: no row appears before confirmation. VAL-15's compose clause is recorded.
+`regenerationCommands` can filter by reason, product, character, style, and uncomposed. **Soạn bài học** from **Thư viện → Bài học** and from the contact sheet pre-fills a draft from the selected commands, including step `prompt` for a script command and step `output` for a slide command. **Lưu bài học** writes the lesson only after confirmation and stores `sourceCommandIds` and `step`. Cancelling the draft writes nothing. Tests: no row appears before confirmation. VAL-15's compose clause is recorded.
 
 ## Coding prompt
 
@@ -28,7 +28,7 @@ As an operator, I want to filter past regeneration commands and save a lesson on
 Apply the standing constraints in docs/04-delivery-planning/user-stories/README.md (US-31).
 Read Flow D and the regenerationCommands operation.
 
-List and filter regenerationCommands. Soạn bài học pre-fills note and reason from the selection. Lưu bài học is a separate confirm and is the only insert into lessons. Link sourceCommandIds. Cancelling leaves the lessons table unchanged. Do not fetch external content. Test the cancel path and one confirmed save.
+List and filter regenerationCommands. Soạn bài học pre-fills note, reason, and step from the selection: script commands pre-fill `prompt`, slide commands pre-fill `output`. Lưu bài học is a separate confirm and is the only insert into lessons. Link sourceCommandIds. Cancelling leaves the lessons table unchanged. Do not fetch external content. Test the cancel path and one confirmed save.
 ```
 
 ## Coding plan

@@ -10,7 +10,7 @@
 | Work | WB-23 |
 | Coding | Required |
 | Depends on | US-15 |
-| Blocks | US-17 |
+| Blocks | US-17, US-48 |
 | Gate | — |
 | Traces | JTBD-2 |
 

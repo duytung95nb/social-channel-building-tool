@@ -2,6 +2,12 @@
 
 Source: [`product-definition.md`](../02-product-definition/product-definition.md) (initial carousel release approved 2026-12-15), with evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
 
+**Stale for remake (D-36, 2026-12-27):** The desktop MVP includes carousel remake (FR-48, FR-49, FR-51–FR-53, SD-30 in [`mvp-local.md`](mvp-local.md)). This hosted design has not been updated for that path. Video remake stays Next.
+
+**Stale for lesson context (D-37, 2026-12-27):** Lessons are selected by default, each lesson names the generate-prompt phase or the generate-final-output phase, and each AI provider receives the selected lessons for its step (FR-43, FR-44, AC-27). This hosted design still stores no lesson step and still sends lessons only into the script step.
+
+**Stale for style research (D-38, D-40, D-41, 2026-12-29; Q-21 places it in the MVP):** The desktop MVP includes Douyin style research (FR-54–FR-61, SD-32 in [`mvp-local.md`](mvp-local.md), AC-28). Each approved channel contributes 3 most viral posts from the previous 6 months (D-41). This hosted design has no style-research flow, channel approval, stored channel style prompt, or Q-22 brief selection.
+
 Status: **draft**. This is the hosted enhancement after the [Electron MVP](mvp-local.md) (D-28). It covers the full initial release (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09, AC-01–AC-14). Next and Later requirements only shape the stored data and extension points (section 9).
 
 [D-30–D-34](../02-product-definition/product-definition.md#desktop-mvp-review) distinguish desktop sign-off from hosted acceptance. The enhancement must demonstrate the cross-operator portions of AC-02, AC-04, AC-05, AC-11, AC-12 and AC-14. The first-launch folder check is desktop-only; hosted filing still requires a linked private repository.
