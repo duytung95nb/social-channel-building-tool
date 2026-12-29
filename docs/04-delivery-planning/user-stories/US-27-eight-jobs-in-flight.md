@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-27 |
-| Order | 27 |
+| Order | 29 |
 | Status | Not started |
 | Blocked by | — |
 | Milestone | MS-4 |

@@ -3,14 +3,14 @@
 | | |
 | --- | --- |
 | ID | US-47 |
-| Order | 47 |
+| Order | 49 |
 | Status | Done |
 | Blocked by | — |
 | Milestone | MS-9 |
 | Work | WB-90 |
 | Coding | None |
 | Depends on | — |
-| Blocks | US-48, US-49, US-50 |
+| Blocks | US-48, US-49, US-50, US-51 |
 | Gate | — |
 | Traces | D-38, D-39, D-40, D-41, FR-54–FR-61, SD-32, AC-28, Q-21–Q-24, OD-30 |
 

@@ -1,6 +1,6 @@
 # User stories — Phase 1 Electron desktop MVP
 
-Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-9, work items WB-01–WB-94), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). Douyin style research stories US-47–US-50 are MVP (D-38, D-39, D-40, D-41, SD-32, Q-21).
+Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-9, work items WB-01–WB-08 and WB-10–WB-94), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). Douyin style research stories US-47–US-52 are MVP (D-38, D-39, D-40, D-41, SD-32, Q-21). US-51 and US-52 are the MS-0 style-research spike.
 
 Status of this index: **Draft** (2026-12-29). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together. Done stories are not rewritten when later scope is added; alignment uses a new story.
 
@@ -25,6 +25,7 @@ Every coding prompt includes these by reference. They are Phase 1 rules.
 - An open decision (OD-xx) named on the story is a gate. Record the answer as an SD entry in `mvp-local.md` before the code that depends on it merges.
 - Record a deviation from `mvp-local.md` in `docs/05-implementation/implementation-notes.md` when the story merges. Claim only behavior that tests have shown.
 - Automated tests use fake Anthropic, OpenAI, and Douyin responses. Real paid calls happen only in VAL-03, VAL-04, VAL-06, VAL-16, VAL-17, and the acceptance runs.
+- New MS-0 spike calls use a low-cost model to save spend: `claude-haiku-5-5` for language, and `gpt-image-2.6-sunburst` at `quality: low` only if an image plumbing check is required. Do not rerun the US-04 `quality: high` VAL-04 batch. App defaults stay SD-21 until US-06 records DP-03.
 - The MS-0 harness is throwaway. The app build must not import or package `spikes/ms0/` (**proposal** path from the delivery plan).
 
 ## Status counts
@@ -33,8 +34,8 @@ Counted from the story files on 2026-12-29.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 29 | `notStarted` |
-| Ready | 6 | `ready` |
+| Not started | 30 | `notStarted` |
+| Ready | 7 | `ready` |
 | In progress | 0 | `inProgress` |
 | Blocked | 2 | `blocked` |
 | Done | 13 | `done` |
@@ -48,53 +49,55 @@ Counted from the story files on 2026-12-29.
 | 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Done | Required | US-02 |
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Done | Required for fixture text only | US-02 |
 | 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Done | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
-| 6 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Ready | None | US-04, US-05, operator review |
-| 7 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
-| 8 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
-| 9 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
-| 10 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Done | Required | US-08 |
-| 11 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Done | Required | US-08, US-11 |
-| 12 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Done | Required | US-09, US-10, US-02 |
-| 13 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Blocked | Required | US-12 |
-| 14 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Ready | Required | US-08, US-11, US-03 |
-| 15 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Ready | Required | US-08, US-11 |
-| 16 | [US-16](US-16-library-screens.md) | Library screens | MS-2 | Not started | Required | US-15 |
-| 17 | [US-18](US-18-job-state-machine-and-queue.md) | Job state machine and queue | MS-3 | Ready | Required | US-08 |
-| 18 | [US-20](US-20-usage-event-on-every-provider-call.md) | Usage event on every provider call | MS-3 | Ready | Required | US-08 |
-| 19 | [US-17](US-17-brief-a-carousel.md) | Brief a carousel | MS-3 | Not started | Required | US-13, US-14, US-16, US-18, US-06 |
-| 20 | [US-19](US-19-generate-script-and-slides-on-the-default-path.md) | Generate script and slides on the default path | MS-3 | Not started | Required, new main-process code | US-17, US-18, US-20, US-03, US-06 |
-| 21 | [US-21](US-21-contact-sheet-accept-or-drop.md) | Contact sheet: accept or drop | MS-3 | Not started | Required | US-19 |
-| 22 | [US-22](US-22-file-the-accepted-folder-and-list-output.md) | File the accepted folder and list output | MS-3 | Not started | Required | US-21, US-09 |
-| 23 | [US-23](US-23-optional-script-approval.md) | Optional script approval | MS-4 | Not started | Required | US-19 |
-| 24 | [US-24](US-24-regenerate-marked-slides.md) | Regenerate marked slides | MS-4 | Not started | Required | US-21, US-19 |
-| 25 | [US-25](US-25-retry-failures-per-component.md) | Retry failures per component | MS-4 | Not started | Required | US-19, US-21 |
-| 26 | [US-26](US-26-resume-after-kill-sleep-and-wake.md) | Resume after kill, sleep, and wake | MS-4 | Not started | Required | US-19, US-22 |
-| 27 | [US-27](US-27-eight-jobs-in-flight.md) | Eight jobs in flight | MS-4 | Not started | Required | US-25 |
-| 28 | [US-28](US-28-job-timeline-and-error-log.md) | Job timeline and error log | MS-4 | Not started | Required | US-10, US-18 |
-| 29 | [US-29](US-29-save-and-pin-patterns-and-lessons.md) | Save and pin patterns and lessons | MS-5 | Not started | Required | US-15 |
-| 30 | [US-30](US-30-show-the-context-the-brief-will-use.md) | Show the context the brief will use | MS-5 | Not started | Required | US-29, US-17 |
-| 31 | [US-32](US-32-carry-the-pattern-note-onto-the-accepted-piece.md) | Carry the pattern note onto the accepted piece | MS-5 | Not started | Required | US-30, US-22 |
-| 32 | [US-31](US-31-compose-a-lesson-from-regeneration-commands.md) | Compose a lesson from regeneration commands | MS-5 | Not started | Required | US-29, US-23, US-24 |
-| 33 | [US-33](US-33-check-for-an-update-and-keep-the-current-version-on-failure.md) | Check for an update and keep the current version on failure | MS-6 | Ready | Required | US-12 |
-| 34 | [US-36](US-36-vietnamese-launch-and-update-guides.md) | Vietnamese launch and update guides | MS-6 | Not started | Required for in-app help; the release-page copy is documentation | US-12; update pages depend on US-33 |
-| 35 | [US-35](US-35-check-release-provenance.md) | Check release provenance | MS-6 | Not started | Required | US-33 |
-| 36 | [US-34](US-34-update-without-losing-a-checkpoint-or-a-pending-job.md) | Update without losing a checkpoint or a pending job | MS-6 | Not started | Required | US-33, US-26 |
-| 37 | [US-37](US-37-delete-a-finished-local-job.md) | Delete a finished local job | MS-6 | Not started | Required | US-22 |
-| 38 | [US-39](US-39-read-local-metrics-from-tables-and-meta-json.md) | Read local metrics from tables and `meta.json` | MS-7 | Not started | Required | US-20, US-22 |
-| 39 | [US-40](US-40-security-pass-on-the-release-build.md) | Security pass on the release build | MS-7 | Not started | None unless the pass finds a defect | US-12, US-13, US-10 |
-| 40 | [US-38](US-38-operator-acceptance-on-both-computers.md) | Operator acceptance on both computers | MS-7 | Not started | None | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37, US-46, US-50 |
-| 41 | [US-41](US-41-sign-off-documents-and-v1-0-0.md) | Sign-off documents and `v1.0.0` | MS-7 | Not started | None | US-38, US-39, US-40 |
-| 42 | [US-42](US-42-record-the-remake-design.md) | Record the remake design | MS-8 | Done | None | — |
-| 43 | [US-43](US-43-attach-source-media-to-a-remake-brief.md) | Attach source media to a remake brief | MS-8 | Not started | Required | US-42, US-17 |
-| 44 | [US-44](US-44-generate-and-review-a-carousel-remake.md) | Generate and review a carousel remake | MS-8 | Not started | Required | US-43, US-19, US-21 |
-| 45 | [US-45](US-45-generate-and-review-a-video-remake.md) | Generate and review a video remake | Next | Not started | Required | US-43 |
-| 46 | [US-46](US-46-file-an-accepted-remake.md) | File an accepted remake | MS-8 | Not started | Required | US-44, US-22 |
-| 47 | [US-47](US-47-record-the-style-research-design.md) | Record the style-research design | MS-9 | Done | None | — |
-| 48 | [US-48](US-48-list-and-approve-douyin-channels.md) | List and approve Douyin channels | MS-9 | Blocked | Required | US-47, US-16 |
-| 49 | [US-49](US-49-fetch-viral-posts-and-store-channel-style.md) | Fetch viral posts and store a channel style | MS-9 | Not started | Required | US-48, US-13, US-20 |
-| 50 | [US-50](US-50-select-a-channel-style-on-a-brief.md) | Select a channel style on a brief | MS-9 | Not started | Required | US-49, US-17 |
+| 6 | [US-51](US-51-douyin-style-research-spike.md) | Douyin style-research spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-47 |
+| 7 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Ready | None | US-04, US-05, operator review |
+| 8 | [US-52](US-52-record-the-style-research-spike.md) | Record the style-research spike | MS-0 | Not started | None | US-51 |
+| 9 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
+| 10 | [US-08](US-08-sqlite-in-the-user-data-folder.md) | SQLite in the user-data folder | MS-1 | Done | Required | US-07 |
+| 11 | [US-11](US-11-vietnamese-strings-slugs-and-the-app-protocol.md) | Vietnamese strings, slugs, and the app protocol | MS-1 | Done | Required | US-07 |
+| 12 | [US-10](US-10-logging-and-secret-sanitizer.md) | Logging and secret sanitizer | MS-1 | Done | Required | US-08 |
+| 13 | [US-09](US-09-first-launch-name-and-output-folder.md) | First launch: name and output folder | MS-1 | Done | Required | US-08, US-11 |
+| 14 | [US-12](US-12-unsigned-installers-from-ci.md) | Unsigned installers from CI | MS-1 | Done | Required | US-09, US-10, US-02 |
+| 15 | [US-13](US-13-store-and-verify-both-api-keys.md) | Store and verify both API keys | MS-2 | Blocked | Required | US-12 |
+| 16 | [US-14](US-14-per-step-model-settings.md) | Per-step model settings | MS-2 | Ready | Required | US-08, US-11, US-03 |
+| 17 | [US-15](US-15-products-characters-and-styles.md) | Products, characters, and styles | MS-2 | Ready | Required | US-08, US-11 |
+| 18 | [US-16](US-16-library-screens.md) | Library screens | MS-2 | Not started | Required | US-15 |
+| 19 | [US-18](US-18-job-state-machine-and-queue.md) | Job state machine and queue | MS-3 | Ready | Required | US-08 |
+| 20 | [US-20](US-20-usage-event-on-every-provider-call.md) | Usage event on every provider call | MS-3 | Ready | Required | US-08 |
+| 21 | [US-17](US-17-brief-a-carousel.md) | Brief a carousel | MS-3 | Not started | Required | US-13, US-14, US-16, US-18, US-06 |
+| 22 | [US-19](US-19-generate-script-and-slides-on-the-default-path.md) | Generate script and slides on the default path | MS-3 | Not started | Required, new main-process code | US-17, US-18, US-20, US-03, US-06 |
+| 23 | [US-21](US-21-contact-sheet-accept-or-drop.md) | Contact sheet: accept or drop | MS-3 | Not started | Required | US-19 |
+| 24 | [US-22](US-22-file-the-accepted-folder-and-list-output.md) | File the accepted folder and list output | MS-3 | Not started | Required | US-21, US-09 |
+| 25 | [US-23](US-23-optional-script-approval.md) | Optional script approval | MS-4 | Not started | Required | US-19 |
+| 26 | [US-24](US-24-regenerate-marked-slides.md) | Regenerate marked slides | MS-4 | Not started | Required | US-21, US-19 |
+| 27 | [US-25](US-25-retry-failures-per-component.md) | Retry failures per component | MS-4 | Not started | Required | US-19, US-21 |
+| 28 | [US-26](US-26-resume-after-kill-sleep-and-wake.md) | Resume after kill, sleep, and wake | MS-4 | Not started | Required | US-19, US-22 |
+| 29 | [US-27](US-27-eight-jobs-in-flight.md) | Eight jobs in flight | MS-4 | Not started | Required | US-25 |
+| 30 | [US-28](US-28-job-timeline-and-error-log.md) | Job timeline and error log | MS-4 | Not started | Required | US-10, US-18 |
+| 31 | [US-29](US-29-save-and-pin-patterns-and-lessons.md) | Save and pin patterns and lessons | MS-5 | Not started | Required | US-15 |
+| 32 | [US-30](US-30-show-the-context-the-brief-will-use.md) | Show the context the brief will use | MS-5 | Not started | Required | US-29, US-17 |
+| 33 | [US-32](US-32-carry-the-pattern-note-onto-the-accepted-piece.md) | Carry the pattern note onto the accepted piece | MS-5 | Not started | Required | US-30, US-22 |
+| 34 | [US-31](US-31-compose-a-lesson-from-regeneration-commands.md) | Compose a lesson from regeneration commands | MS-5 | Not started | Required | US-29, US-23, US-24 |
+| 35 | [US-33](US-33-check-for-an-update-and-keep-the-current-version-on-failure.md) | Check for an update and keep the current version on failure | MS-6 | Ready | Required | US-12 |
+| 36 | [US-36](US-36-vietnamese-launch-and-update-guides.md) | Vietnamese launch and update guides | MS-6 | Not started | Required for in-app help; the release-page copy is documentation | US-12; update pages depend on US-33 |
+| 37 | [US-35](US-35-check-release-provenance.md) | Check release provenance | MS-6 | Not started | Required | US-33 |
+| 38 | [US-34](US-34-update-without-losing-a-checkpoint-or-a-pending-job.md) | Update without losing a checkpoint or a pending job | MS-6 | Not started | Required | US-33, US-26 |
+| 39 | [US-37](US-37-delete-a-finished-local-job.md) | Delete a finished local job | MS-6 | Not started | Required | US-22 |
+| 40 | [US-39](US-39-read-local-metrics-from-tables-and-meta-json.md) | Read local metrics from tables and `meta.json` | MS-7 | Not started | Required | US-20, US-22 |
+| 41 | [US-40](US-40-security-pass-on-the-release-build.md) | Security pass on the release build | MS-7 | Not started | None unless the pass finds a defect | US-12, US-13, US-10 |
+| 42 | [US-38](US-38-operator-acceptance-on-both-computers.md) | Operator acceptance on both computers | MS-7 | Not started | None | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37, US-46, US-50 |
+| 43 | [US-41](US-41-sign-off-documents-and-v1-0-0.md) | Sign-off documents and `v1.0.0` | MS-7 | Not started | None | US-38, US-39, US-40 |
+| 44 | [US-42](US-42-record-the-remake-design.md) | Record the remake design | MS-8 | Done | None | — |
+| 45 | [US-43](US-43-attach-source-media-to-a-remake-brief.md) | Attach source media to a remake brief | MS-8 | Not started | Required | US-42, US-17 |
+| 46 | [US-44](US-44-generate-and-review-a-carousel-remake.md) | Generate and review a carousel remake | MS-8 | Not started | Required | US-43, US-19, US-21 |
+| 47 | [US-45](US-45-generate-and-review-a-video-remake.md) | Generate and review a video remake | Next | Not started | Required | US-43 |
+| 48 | [US-46](US-46-file-an-accepted-remake.md) | File an accepted remake | MS-8 | Not started | Required | US-44, US-22 |
+| 49 | [US-47](US-47-record-the-style-research-design.md) | Record the style-research design | MS-9 | Done | None | — |
+| 50 | [US-48](US-48-list-and-approve-douyin-channels.md) | List and approve Douyin channels | MS-9 | Blocked | Required | US-47, US-16, US-52 |
+| 51 | [US-49](US-49-fetch-viral-posts-and-store-channel-style.md) | Fetch viral posts and store a channel style | MS-9 | Not started | Required | US-48, US-13, US-20, US-52 |
+| 52 | [US-50](US-50-select-a-channel-style-on-a-brief.md) | Select a channel style on a brief | MS-9 | Not started | Required | US-49, US-17 |
 
-US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25. US-47–US-50 are the Douyin style-research stories for the MVP (D-38, D-40, MS-9). US-47 is Done: SD-32 is in `mvp-local.md`. US-48 is Blocked on OD-30. US-49 waits on VAL-17. US-38 now waits for US-46 and US-50.
+US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the Douyin access risk is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25. US-47–US-52 are the Douyin style-research stories for the MVP (D-38, D-40). US-47 is Done: SD-32 is in `mvp-local.md`. US-51 is Ready. US-48 is Blocked on OD-30 and waits on US-52. US-49 waits on US-52 and on app VAL-17. US-38 now waits for US-46 and US-50.
 
 ## Dependency graph
 
@@ -108,7 +111,9 @@ flowchart TD
     US03["US-03 Template · Done"]
     US05["US-05 Fixtures · Done"]
     US04["US-04 Spike calls · Done"]
+    US51["US-51 Style-research spike · Ready"]
     US06["US-06 Record defaults · Ready"]
+    US52["US-52 Record research spike · Not started"]
   end
   subgraph ms1 [MS-1]
     US07["US-07 Shell · Done"]
@@ -183,6 +188,10 @@ flowchart TD
   US05 --> US04
   US04 --> US06
   US05 --> US06
+  US01 --> US51
+  US02 --> US51
+  US47 --> US51
+  US51 --> US52
 
   US02 --> US07
   US07 --> US08
@@ -267,9 +276,11 @@ flowchart TD
   US46 --> US38
   US47 --> US48
   US16 --> US48
+  US52 --> US48
   US48 --> US49
   US13 --> US49
   US20 --> US49
+  US52 --> US49
   US49 --> US50
   US17 --> US50
   US50 --> US38
@@ -286,8 +297,8 @@ flowchart TD
   US44 --> US46
   US22 --> US46
 
-  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41,US43,US44,US45,US46,US49,US50 notStarted
-  class US06,US14,US15,US18,US20,US33 ready
+  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41,US43,US44,US45,US46,US49,US50,US52 notStarted
+  class US06,US14,US15,US18,US20,US33,US51 ready
   class US13,US48 blocked
   class US01,US02,US03,US04,US05,US07,US08,US09,US10,US11,US12,US42,US47 done
 
@@ -298,12 +309,12 @@ flowchart TD
   classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
 ```
 
-Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 → US-27, then US-34 → US-38 → US-41. US-07 → US-12 → US-13 joins that path at US-17. US-29 → US-30 may run beside US-23 → US-27 when DP-05 assigns a second engineer. US-31 still waits on US-24.
+Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 → US-27, then US-34 → US-38 → US-41. US-07 → US-12 → US-13 joins that path at US-17. US-51 → US-52 joins the research path at US-48 and does not block MS-3. US-29 → US-30 may run beside US-23 → US-27 when DP-05 assigns a second engineer. US-31 still waits on US-24.
 
 ## Notes
 
-With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spends provider money is US-04, and only after US-01, US-05, and OD-16.
+With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spent provider money was US-04. The next paid MS-0 story is US-51, and it uses `claude-haiku-5-5`.
 
-Carousel remake is in the MVP (D-36, SD-30). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-45 stays Next. Douyin style research is in the MVP (D-38, D-40, SD-32). US-47 recorded that design. US-48 is Blocked on OD-30. US-49 and US-50 implement fetch, prompt storage, and brief selection.
+Carousel remake is in the MVP (D-36, SD-30). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-45 stays Next. Douyin style research is in the MVP (D-38, D-40, SD-32). US-47 recorded that design. US-51 and US-52 spike the access path and the low-cost prompt write in MS-0. US-48 is Blocked on OD-30. US-49 and US-50 implement fetch, prompt storage, and brief selection.
 
-US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets under gitignored `spikes/ms0/output/`. On 2026-12-24 this checkout no longer had that directory or gitignored `spikes/ms0/locks/`. US-04 command wall clock and the missing cost record are in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). The last PR #7 CI run cancelled `test (macos-15)` after GitHub did not assign a hosted macos-15 runner. US-06 is Ready: US-04 and US-05 are Done; operator review of VAL-03 and VAL-04 is still US-06 work, and needs the contact sheets restored or regenerated first. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done.
+US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` are still absent. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Ready: US-01, US-02, and US-47 are Done. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done. US-52 stays Not started because US-51 is not Done.

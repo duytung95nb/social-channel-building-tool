@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-42 |
-| Order | 42 |
+| Order | 44 |
 | Status | Done |
 | Blocked by | — |
 | Milestone | MS-8 |

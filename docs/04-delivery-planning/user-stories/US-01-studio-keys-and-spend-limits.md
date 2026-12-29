@@ -10,7 +10,7 @@
 | Work | WB-01 |
 | Coding | None |
 | Depends on | — |
-| Blocks | US-04, US-06 |
+| Blocks | US-04, US-06, US-51 |
 | Gate | — |
 | Traces | FR-46, D-29, SD-26, R2, ED-1 |
 

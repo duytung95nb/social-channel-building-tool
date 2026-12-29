@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-21 |
-| Order | 21 |
+| Order | 23 |
 | Status | Not started |
 | Blocked by | — |
 | Milestone | MS-3 |

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-45 |
-| Order | 45 |
+| Order | 47 |
 | Status | Not started |
 | Blocked by | — |
 | Milestone | Next |

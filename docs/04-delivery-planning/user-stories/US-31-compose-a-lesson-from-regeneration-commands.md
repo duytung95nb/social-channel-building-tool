@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-31 |
-| Order | 32 |
+| Order | 34 |
 | Status | Not started |
 | Blocked by | — |
 | Milestone | MS-5 |

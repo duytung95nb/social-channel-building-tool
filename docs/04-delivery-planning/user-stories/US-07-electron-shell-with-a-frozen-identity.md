@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-07 |
-| Order | 7 |
+| Order | 9 |
 | Status | Done |
 | Blocked by | — |
 | Milestone | MS-1 |

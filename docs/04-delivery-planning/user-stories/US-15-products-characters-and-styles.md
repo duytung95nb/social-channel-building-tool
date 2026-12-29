@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-15 |
-| Order | 15 |
+| Order | 17 |
 | Status | Ready |
 | Blocked by | — |
 | Milestone | MS-2 |

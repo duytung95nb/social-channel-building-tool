@@ -3,13 +3,13 @@
 | | |
 | --- | --- |
 | ID | US-48 |
-| Order | 48 |
+| Order | 50 |
 | Status | Blocked |
 | Blocked by | OD-30 |
 | Milestone | MS-9 |
 | Work | WB-91 |
 | Coding | Required |
-| Depends on | US-47, US-16 |
+| Depends on | US-47, US-16, US-52 |
 | Blocks | US-49 |
 | Gate | OD-30 |
 | Traces | FR-54, FR-55, FR-56, D-38, D-40, SD-32, AC-28 |
@@ -33,7 +33,7 @@ Implement startStyleResearch and approveStyleChannels in the main process and th
 
 ## Coding plan
 
-1. Stop until OD-30 is recorded as an SD entry in `mvp-local.md`.
+1. Stop until US-52 is Done and OD-30 is recorded as an SD entry in `mvp-local.md`.
 2. Add `styleResearchRuns` and the request / list / approve operations.
 3. Build the Vietnamese research screen.
 4. Test empty request, list cap, and that fetch does not start before approval.

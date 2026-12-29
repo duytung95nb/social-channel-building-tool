@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-43 |
-| Order | 43 |
+| Order | 45 |
 | Status | Not started |
 | Blocked by | — |
 | Milestone | MS-8 |

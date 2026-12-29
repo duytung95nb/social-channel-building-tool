@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | ID | US-18 |
-| Order | 17 |
+| Order | 19 |
 | Status | Ready |
 | Blocked by | — |
 | Milestone | MS-3 |

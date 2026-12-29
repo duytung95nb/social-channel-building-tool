@@ -16,7 +16,7 @@ Labels: **Fact** is observed in this repository or in recovered run metadata. **
 | Commands | `npm run spike:script` (VAL-03), then `npm run spike:render` (VAL-04), then a resume of `npm run spike:render` |
 | Product release | None. US-04 is Done. US-06 still records operator VAL-04 judgement. |
 
-The live batch wrote 20 VAL-03 scripts and 72 VAL-04 `1080x1920` JPEGs plus 9 contact sheets under gitignored `spikes/ms0/output/`. On 2026-12-24 that output directory, the live-run terminal logs, and gitignored `spikes/ms0/locks/` were absent from this checkout. Per-call `latencyMs` and JPEG `byteSize` lived in those output files. They are not in git.
+The live batch wrote 20 VAL-03 scripts and 72 VAL-04 `1080x1920` JPEGs plus 9 contact sheets under gitignored `spikes/ms0/output/`. On 2026-12-24 that output directory, the live-run terminal logs, and gitignored `spikes/ms0/locks/` were absent from this checkout. On 2026-12-29 the same default-model artifacts are present under tracked `spikes/ms0/sample-execution/output/`. VAL-03 `run.json` files keep per-brief `latencyMs`. VAL-04 `metrics.json` files keep `byteSize`. Several reused VAL-04 slides still show `latencyMs` 0, matching the earlier resume. Gitignored `spikes/ms0/output/` remains absent.
 
 ## 2. Original hypothesis and target outcomes
 
@@ -49,16 +49,16 @@ The first live `npm run spike:script` exited 1 with `tool_choice: type "tool" an
 
 C8’s 5–10 minutes per asset is an SOP operator wait, including the fix. The VAL-04 harness rendered slides sequentially with no operator regen loop. The 32.3 s derived mean is not a C8 comparison.
 
-### 3.2 Per-call latency and JPEG size (Unknown)
+### 3.2 Per-call latency and JPEG size
 
 The harness writes:
 
 - VAL-03 `run.json` / `summary.json`: `briefId`, `repaired`, `attempts`, `latencyMs`, `slideCount`
 - VAL-04 `metrics.json` / `summary.json`: `briefId`, `slide`, `latencyMs`, `byteSize`, `width`, `height`
 
-QE round 3 confirmed those latency and byte fields were present and that every kept slide was `1080x1920`. The numeric `latencyMs` and `byteSize` values were not copied into git, implementation notes, or surviving transcripts. They cannot be reconstructed from this checkout.
+QE round 3 confirmed those latency and byte fields were present and that every kept slide was `1080x1920`. On 2026-12-24 those numbers were absent with gitignored `spikes/ms0/output/`. On 2026-12-29 they are readable again in tracked `spikes/ms0/sample-execution/output/`. This report does not copy the full per-slide table. US-06 copies the figures into the validation record.
 
-VAL-03 scripts each had 6–9 slides. Per-brief slide counts were not kept after the output directory disappeared. 72 slides across 9 VAL-04 briefs is an 8-slide mean (Derived).
+VAL-03 scripts each had 6–9 slides. 72 slides across 9 VAL-04 briefs is an 8-slide mean (Derived). Several reused VAL-04 slides still show `latencyMs` 0.
 
 ### 3.3 Generation cost (Unknown)
 
@@ -83,45 +83,46 @@ No operator timed these runs. Trân and Trúc have not yet recorded VAL-04 conta
 - VAL-04 needed a resume after one safety rejection. Finished slides were reused, so the resume did not re-request those images.
 - Sequential render of 72 kept slides took 38 min 43.1 s of command wall clock across the failed batch and the resume.
 - Cost instrumentation is absent. FR-31 and `usageEvents` (US-20) are later work. The throwaway harness never stored usage.
-- Gitignored output is the only store of per-call latency and JPEG size. Losing that directory loses the VAL-04 latency and file-size evidence the delivery plan asks MS-0 to record.
+- Gitignored `spikes/ms0/output/` is still absent. Tracked `spikes/ms0/sample-execution/output/` now holds the per-call latency and JPEG size evidence the delivery plan asks MS-0 to record.
 
 ## 6. Unexpected outcomes and confounding factors
 
 - The first live script command failed on `tool_choice` and was rerun after the harness stopped sending it.
 - One OpenAI safety rejection interrupted VAL-04. Resume wall clock includes reuse of already finished JPEGs, whose recorded `latencyMs` is 0 in the harness.
 - Sample size is one sequential run on one Mac, one studio key pair, and the nine VAL-04 briefs. It is not eight concurrent jobs (FR-11, AC-06).
-- This checkout on 2026-12-24 no longer had `spikes/ms0/output/` or `spikes/ms0/locks/`. Tracked fixture briefs under `spikes/ms0/fixtures/` were also missing from the working tree and were restored from git before this report was written.
+- This checkout on 2026-12-24 no longer had `spikes/ms0/output/` or `spikes/ms0/locks/`. Tracked fixture briefs under `spikes/ms0/fixtures/` were also missing from the working tree and were restored from git before this report was written. On 2026-12-29 the default-model run is present under tracked `spikes/ms0/sample-execution/`.
 
 ## 7. Lessons and updated assumptions
 
 - Command wall clock for the US-04 paid batch is recoverable: about 13 minutes for 20 scripts and about 39 minutes for the VAL-04 image commands.
-- Per-slide latency, JPEG byte size, tokens, and dollars were not preserved. A later spike or the app pipeline needs a committed or copied summary if those numbers must survive a clean of gitignored output.
+- Per-slide latency and JPEG byte size were later recovered from tracked `spikes/ms0/sample-execution/output/`. Tokens and dollars are still unrecorded. A later spike or the app pipeline still needs usage persisted if cost must survive a clean of gitignored output.
 - C8 remains the planning latency range. This run does not replace it.
 - Cost per piece remains unmeasured. M14 can count 72 kept VAL-04 slides as a generation volume fact; it cannot yet attach spend.
 
 ## 8. Recommended decisions
 
-**Continue** MS-0 into US-06, with two conditions:
+**Continue** MS-0 into US-06 and US-51, with these conditions:
 
-1. Restore or regenerate the VAL-04 contact sheets before operator review. The images are not on this checkout.
-2. Do not treat this report as VAL-04 latency and file-size evidence. Those numbers are Unknown until the metrics files are recovered or the batch is rerun.
+1. US-06 operator review uses the tracked `spikes/ms0/sample-execution/output/` contact sheets. Do not rerun the 72-slide `quality: high` batch.
+2. Copy per-brief VAL-03 `latencyMs` and per-slide VAL-04 `byteSize` from those sample files into the validation record. Treat reused-slide `latencyMs` 0 as reuse, not as a measured generate time.
+3. New MS-0 spike calls, including US-51, use `claude-haiku-5-5`. An image plumbing check, if one is required later, uses `gpt-image-2.6-sunburst` at `quality: low`. Those cheap calls do not replace VAL-04 judgement of the SD-21 defaults.
 
 Do not change model or quality defaults from this report. Operator VAL-04 judgement is still open (DP-03).
 
 ## 9. Prioritized experiments or improvements
 
-1. **US-06.** Record VAL-03 and VAL-04 in `validation-report.md` after operator review. If the output directory is restored, copy per-brief `latencyMs` and per-slide `latencyMs` and `byteSize` into that record before any later clean.
+1. **US-06.** Record VAL-03 and VAL-04 in `validation-report.md` after operator review of `spikes/ms0/sample-execution/output/`. Copy per-brief `latencyMs` and per-slide `byteSize` into that record. Do not rerun the `quality: high` batch.
 2. **Provider consoles.** Record billed Anthropic and OpenAI amounts for 2026-12-23/24 against the call inventory above. Owner: account owner. This report does not open those consoles.
 3. **US-20 / FR-31.** Persist usage on the app path so cost per piece does not depend on gitignored spike files.
-4. **Optional rerun.** A paid VAL-04 rerun would recreate latency and byte size. It would spend provider money again. This report does not start that rerun.
+4. **No high-quality rerun.** The sample-execution sheets already hold the default-model contact sheets. A later plumbing check, if required, uses `claude-haiku-5-5` and `quality: low`.
 
 ## 10. Owners, timing, and next review
 
 | Item | Owner | When |
 | --- | --- | --- |
-| Operator VAL-04 review and US-06 write-up | Product owner, Trân and Trúc | US-06, after contact sheets are available again |
+| Operator VAL-04 review and US-06 write-up | Product owner, Trân and Trúc | US-06, using `spikes/ms0/sample-execution/output/` |
 | Billed amounts from provider consoles | Account owner | Before treating MS-0 spend as known |
 | Copy latency and JPEG size into validation evidence | Engineering, during US-06 | Same review |
 | Next measurement review | Product owner | After US-06 records VAL-03 and VAL-04 |
 
-Stage 08 exit is not met. This draft records one spike run, missing cost data, and the next decision: recover or regenerate VAL-04 artifacts, then let US-06 judge quality.
+Stage 08 exit is not met. This draft records one spike run, missing cost data, and the next decision: let US-06 judge the sample-execution contact sheets.

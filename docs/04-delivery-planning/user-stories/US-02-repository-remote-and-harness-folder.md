@@ -10,7 +10,7 @@
 | Work | WB-02 |
 | Coding | Required |
 | Depends on | DP-01 is already resolved: this repository stores the app and the releases |
-| Blocks | US-03, US-04, US-05, US-07, US-12 |
+| Blocks | US-03, US-04, US-05, US-07, US-12, US-51 |
 | Gate | — |
 | Traces | SD-10, SD-17, ED-3 |
 
