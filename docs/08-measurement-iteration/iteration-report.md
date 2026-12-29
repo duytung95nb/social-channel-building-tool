@@ -2,7 +2,7 @@
 
 Status: **Draft** (2026-12-24). This report covers the live VAL-03 and VAL-04 runs of [US-04](../04-delivery-planning/user-stories/US-04-script-and-render-spike.md). It is not a production measurement of the Electron app. Stage 08 exit stays open.
 
-**Style research (D-43, 2026-12-29):** Product definition now stores one style prompt per kept post. US-51 writes one prompt per kept fixture post. This report has no production measurement of that path.
+**Stale for style research (D-45, 2026-12-29):** Product definition now starts style research from downloaded posts the operator attaches and stores one style prompt per attached post. US-51 still describes the channel-pack spike. This report has no production measurement of that path.
 
 Sources: [product definition](../02-product-definition/product-definition.md) M13, M14, FR-31, NFR-02, C8, D-22; [mvp-local.md](../03-solution-design/mvp-local.md) VAL-03, VAL-04, SD-21; [delivery plan](../04-delivery-planning/delivery-plan.md) MS-0; [implementation notes](../05-implementation/implementation-notes.md); harness `spikes/ms0/run.ts`, `spikes/ms0/script.ts`, `spikes/ms0/render.ts`; `config/model-config.v1.json`.
 

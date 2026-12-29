@@ -1,5 +1,7 @@
 # US-51 — Style-research attach-pack spike
 
+**Stale (D-45, 2026-12-29):** Product definition starts style research from downloaded posts the operator attaches. This spike must not run against the old channel-pack path. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 | | |
 | --- | --- |
 | ID | US-51 |

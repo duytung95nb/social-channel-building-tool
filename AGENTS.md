@@ -12,8 +12,8 @@ Do not create documentation merely to restate a trivial code edit. Update it whe
 2. Read `docs/AGENTS.md` before any work under `docs/`. It records the eight-stage lifecycle, product personas, and the file map between stages.
 3. Read the `AGENTS.md` inside that stage before writing. Adopt its persona and follow its **Lifecycle** table.
 4. Read relevant earlier-stage documents and repository evidence.
-5. Update the stage's primary document. Create it using the filename in `docs/README.md` if it does not exist.
-6. Propagate material changes downstream or flag downstream documents that are now stale.
+5. Review and update that stage's primary document and the other files listed for that stage. Create the primary document using the filename in `docs/README.md` if it does not exist.
+6. Stop at that one stage. Align later stages only when the request asks to align all downstream stages.
 7. Summarize which documents were created or updated when handing the task back.
 
 ## Stage routing
@@ -27,7 +27,7 @@ Do not create documentation merely to restate a trivial code edit. Update it whe
 - Rollout, deployment, monitoring, support, communication, or rollback → `docs/07-launch/`
 - Production metrics, feedback, costs, incidents, experiments, or iteration decisions → `docs/08-measurement-iteration/`
 
-A prompt may affect more than one stage. Update each materially affected document, but avoid duplicating the same content across stages.
+A prompt names one stage to review and update. Align later stages only when the request asks to align all downstream stages. Avoid duplicating the same content across stages.
 
 ## Documentation standards
 

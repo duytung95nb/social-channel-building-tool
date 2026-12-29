@@ -1,5 +1,7 @@
 # US-48 — Name and approve style channels
 
+**Stale (D-45, 2026-12-29):** Product definition starts style research by attaching downloaded posts. This story must not be implemented until it is rewritten for that path. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 | | |
 | --- | --- |
 | ID | US-48 |

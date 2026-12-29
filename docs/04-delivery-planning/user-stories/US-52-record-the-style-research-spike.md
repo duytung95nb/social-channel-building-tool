@@ -1,5 +1,7 @@
 # US-52 — Record the style-research spike
 
+**Stale (D-45, 2026-12-29):** The US-51 channel-pack spike is stale. Record the D-45 downloaded-post path after that spike is rewritten. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 | | |
 | --- | --- |
 | ID | US-52 |

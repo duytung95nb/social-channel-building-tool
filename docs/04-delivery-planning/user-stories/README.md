@@ -1,5 +1,7 @@
 # User stories — Phase 1 Electron desktop MVP
 
+**Stale for style research (D-45, 2026-12-29):** Product definition now starts style research from downloaded posts the operator attaches and stores one style prompt per attached post. US-48, US-49, US-51, and US-52 still describe channel packs. Done stories US-47, US-53, and US-54 keep their historical wording. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-9, work items WB-01–WB-08 and WB-10–WB-94), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). Style-research stories US-47–US-54 are MVP (D-38, D-39, D-41, D-42, D-43, SD-32, SD-33, SD-34, Q-21). US-47 recorded the first SD-32 design. US-53 records the D-42 attach-pack revision. US-54 records the D-43 per-post prompt revision. US-51 and US-52 are the MS-0 style-research spike.
 
 Status of this index: **Draft** (2026-12-29). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together. Done stories are not rewritten when later scope is added; alignment uses a new story.

@@ -14,7 +14,7 @@ Stage **06 of 08** — validation. Folder map and product personas: [`../AGENTS.
 | Downstream | 07 Launch | [`../07-launch/launch-plan.md`](../07-launch/launch-plan.md) (create if missing), [`../07-launch/macos-install-guide.md`](../07-launch/macos-install-guide.md) |
 | Downstream | 08 Measurement | [`../08-measurement-iteration/iteration-report.md`](../08-measurement-iteration/iteration-report.md) |
 
-Map findings to `AC`, `VAL`, `US`, and success metrics. Carry every `conditional go` item into the launch checklist. Do not declare readiness from automated tests alone.
+Map findings to `AC`, `VAL`, `US`, and success metrics. Record every `conditional go` item in this report. Carry those items into the launch checklist only when the request asks to align all downstream stages. Do not declare readiness from automated tests alone. Review and update only this stage.
 
 ## Persona
 

@@ -12,7 +12,7 @@ Stage **07 of 08** — launch. Folder map and product personas: [`../AGENTS.md`]
 | This stage | 07 Launch | [`launch-plan.md`](launch-plan.md) (primary; create if missing), [`macos-install-guide.md`](macos-install-guide.md) |
 | Downstream | 08 Measurement | [`../08-measurement-iteration/iteration-report.md`](../08-measurement-iteration/iteration-report.md) |
 
-Carry every conditional-go item from validation into the checklist. After launch, the iteration report is where outcomes vs `M1`–`M19` are recorded.
+Carry every conditional-go item from validation into the checklist. Review and update only this stage. After launch, record outcomes vs `M1`–`M19` in the iteration report only when the request asks to align all downstream stages, or in a later task that names stage 08.
 
 ## Persona
 

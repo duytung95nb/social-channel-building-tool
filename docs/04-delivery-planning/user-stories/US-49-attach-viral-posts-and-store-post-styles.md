@@ -1,5 +1,7 @@
 # US-49 — Attach viral posts and store post styles
 
+**Stale (D-45, 2026-12-29):** Product definition now attaches downloaded posts and writes one style prompt per attached post. This story still describes ranking, the 3-post keep, the 6-month window, and per-channel regenerate. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 | | |
 | --- | --- |
 | ID | US-49 |

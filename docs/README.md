@@ -16,8 +16,8 @@ This directory is the product's living record from discovery through iteration. 
 ## How agents should use these folders
 
 1. Read [`AGENTS.md`](AGENTS.md) in this folder first. It is the lifecycle, product-persona, and file-map guide for any work under `docs/`.
-2. Read the `AGENTS.md` inside the stage you are changing. Adopt that stage’s persona. Follow its **Lifecycle** table for upstream and downstream paths.
-3. Read completed documents from earlier stages and cite their relevant decisions and stable IDs.
+2. Read the `AGENTS.md` inside the stage you are changing. Adopt that stage’s persona. Follow its **Lifecycle** table for upstream paths.
+3. Review and update only that one stage. Read completed documents from earlier stages and cite their relevant decisions and stable IDs. Align later stages only when the request asks to align all downstream stages.
 4. Use evidence from the repository; label assumptions, unknowns, and proposals explicitly.
 5. Ask only for decisions that materially change the document. Otherwise, make a reasonable assumption and mark it.
 6. Update an existing primary document instead of creating competing versions.

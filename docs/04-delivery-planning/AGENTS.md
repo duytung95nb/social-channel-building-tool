@@ -12,7 +12,7 @@ Stage **04 of 08** — delivery planning. Folder map and product personas: [`../
 | Downstream | 05 Implementation | [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) |
 | Downstream | 06 Validation | [`../06-validation/validation-report.md`](../06-validation/validation-report.md) |
 
-Stories add no scope. Where a story and `delivery-plan.md` or `mvp-local.md` disagree, those documents win until both are updated together. After a sequencing, gate, or status change, keep the story file, the index, and `delivery-plan.md` aligned, then update implementation notes when work has actually landed.
+Stories add no scope. Where a story and `delivery-plan.md` or `mvp-local.md` disagree, those documents win until both are updated together. After a sequencing, gate, or status change, keep the story file, the index, and `delivery-plan.md` aligned. Review and update only this stage. Align implementation notes only when the request asks to align all downstream stages, and only when work has actually landed.
 
 ## Persona
 

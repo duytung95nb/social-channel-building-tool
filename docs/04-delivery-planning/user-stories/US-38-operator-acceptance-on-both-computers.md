@@ -1,5 +1,7 @@
 # US-38 — Operator acceptance on both computers
 
+**Stale for AC-28 (D-45, 2026-12-29):** Desktop acceptance now checks attach of downloaded posts and one style prompt per attached post. This story still traces the channel-pack AC-28 wording. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 | | |
 | --- | --- |
 | ID | US-38 |

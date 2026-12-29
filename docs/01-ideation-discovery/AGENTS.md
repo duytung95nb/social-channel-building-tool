@@ -9,7 +9,7 @@ Stage **01 of 08** — ideation and discovery. Folder map and product personas: 
 | This stage | 01 Ideation and discovery | [`IdeationDiscovery.md`](IdeationDiscovery.md) (primary), [`CreateProductProcess.md`](CreateProductProcess.md) (SOP evidence) |
 | Downstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
 
-There is no upstream product document. The SOP and any new interviews, observations, or folder evidence are the inputs. After a material change here, update product definition or mark it stale with the problem or decision ID.
+There is no upstream product document. The SOP and any new interviews, observations, or folder evidence are the inputs. Review and update only this stage. Align product definition only when the request asks to align all downstream stages.
 
 ## Persona
 

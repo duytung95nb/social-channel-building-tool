@@ -13,7 +13,7 @@ Stage **05 of 08** — implementation. Folder map and product personas: [`../AGE
 | Downstream | 06 Validation | [`../06-validation/validation-report.md`](../06-validation/validation-report.md) |
 | Downstream | 08 Measurement | [`../08-measurement-iteration/iteration-report.md`](../08-measurement-iteration/iteration-report.md) when a spike or run produced numbers |
 
-Treat code and tests as evidence. When implementation changes the truth of a requirement or design, update that upstream file (or mark it stale) in the same change. Link to `US-xx`, `FR-xx`, `SD-xx`, and source paths.
+Treat code and tests as evidence. Review and update only this stage. When implementation changes the truth of a requirement or design, record the deviation here and cite the affected `US-xx`, `FR-xx`, or `SD-xx`. Update the upstream file in a later task that names that stage. Link to source paths.
 
 ## Persona
 
@@ -47,7 +47,7 @@ Create or maintain `implementation-notes.md` while building the product. Record 
 ## Working rules
 
 - Treat code and tests as evidence; do not claim unverified behavior.
-- Update upstream design or requirements when implementation changes their truth.
+- Record deviations from design or requirements in this stage. Update those upstream files only in a later task that names that stage.
 - Record why a consequential decision changed, not only what changed.
 - Never place secrets, credentials, personal data, or sensitive production values in the document.
 - Include commands or procedures only when they are stable and useful to future maintainers.

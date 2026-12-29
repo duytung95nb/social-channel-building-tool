@@ -2,9 +2,7 @@
 
 Status: **Draft** (2026-12-17). Scope is milestone MS-1, the packaged walking skeleton. This report does not recommend `v1.0.0`. Stage 06 exit stays open until the later milestones record their journeys.
 
-**Stale for style research (D-42, 2026-12-29):** VAL-17 now records attach, rank, prompt-write, and store from operator-attached channel packs (SD-33). It no longer records a live Douyin channel list or post fetch. This MS-1 report has not run VAL-17.
-
-**VAL-17 for D-43 (2026-12-29):** Product definition, SD-34, and the delivery plan now store one style prompt per kept post. VAL-17 and AC-28 evidence, when recorded, must check one prompt per kept post. This MS-1 report has not run VAL-17.
+**Stale for style research (D-45, 2026-12-29):** Product definition now starts style research from downloaded posts the operator attaches and stores one style prompt per attached post (AC-28). VAL-17 in `mvp-local.md` is stale for D-45 until it is revised. This MS-1 report has not run VAL-17.
 
 Sources: [user stories](../04-delivery-planning/user-stories/README.md) US-07–US-12, [delivery plan](../04-delivery-planning/delivery-plan.md) MS-1 gate and section 5, [mvp-local.md](../03-solution-design/mvp-local.md) VAL-11 and SD-13, [product-definition.md](../02-product-definition/product-definition.md) D-32 and AC-04, [implementation notes](../05-implementation/implementation-notes.md).
 

@@ -1,5 +1,7 @@
 # US-50 — Select a post style on a brief
 
+**Stale for D-45 traces (2026-12-29):** Brief selection of a stored post style prompt still holds (Q-22, D-43). This story still traces the channel-pack design and should be realigned after US-49 is rewritten. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+
 | | |
 | --- | --- |
 | ID | US-50 |

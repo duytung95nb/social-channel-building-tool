@@ -10,7 +10,7 @@ Stage **02 of 08** — product definition. Folder map and product personas: [`..
 | This stage | 02 Product definition | [`product-definition.md`](product-definition.md) |
 | Downstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) (hosted) |
 
-Read upstream before writing. Trace requirements to discovery problems (`P1`–`P6`) or stated constraints. After a material change, update or stale-mark both design files, then [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) if scope or acceptance moved.
+Read upstream before writing. Trace requirements to discovery problems (`P1`–`P6`) or stated constraints. Review and update only this stage. Align the design files and [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) only when the request asks to align all downstream stages.
 
 ## Persona
 

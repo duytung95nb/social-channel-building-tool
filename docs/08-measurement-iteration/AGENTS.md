@@ -12,7 +12,7 @@ Stage **08 of 08** — measurement and iteration. Folder map and product persona
 | Upstream | 07 Launch | [`../07-launch/launch-plan.md`](../07-launch/launch-plan.md) (released scope; may be missing) |
 | Also cite | 03–05 | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md), [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) when the numbers came from a spike or a build |
 | This stage | 08 Measurement and iteration | [`iteration-report.md`](iteration-report.md) |
-| Feeds back | 01–04 | Update discovery, definition, design, or the delivery plan when assumptions change. Do not silently rewrite those files; record the new decision and the evidence. |
+| Feeds back | 01–04 | Record changed assumptions and recommended decisions here. Update discovery, definition, design, or the delivery plan only in a later task that names that stage. Do not silently rewrite those files. |
 
 This stage closes the loop. Negative results stay in the report so the same work is not repeated.
 
@@ -53,7 +53,7 @@ Create or maintain `iteration-report.md`. Compare real outcomes with the product
 - Do not equate activity or output volume with user value.
 - Segment results when aggregates hide meaningful differences.
 - Connect recommendations to evidence and expected metric movement.
-- Feed changed assumptions back into earlier lifecycle documents.
+- Record changed assumptions in this report. Update earlier lifecycle documents only in a later task that names that stage.
 - Preserve negative results; they prevent repeated work.
 
 ## Exit criteria

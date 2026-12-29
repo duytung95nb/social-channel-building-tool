@@ -21,17 +21,25 @@ Traceability (cite the upstream ID; do not copy the same prose into every file):
 
 `CreateProductProcess.md` → `IdeationDiscovery.md` → `product-definition.md` → `mvp-local.md` (Phase 1) and `solution-design.md` (hosted enhancement) → `delivery-plan.md` + user stories → `implementation-notes.md` → `validation-report.md` → `launch-plan.md` → `iteration-report.md`
 
-When an upstream fact, decision, or ID changes, update every downstream file that cites it, or mark that file stale with the decision ID and a pointer. Do not silently rewrite history.
+When an upstream fact, decision, or ID changes, do not silently rewrite history. Record the change in the stage you are updating.
 
-The lifecycle is not strictly one-way. Validation, launch, or production evidence may require updates to discovery, definition, or design.
+The lifecycle is not strictly one-way. Validation, launch, or production evidence may require a later task that updates earlier documents. That later task still reviews and updates one stage at a time.
+
+### One stage at a time
+
+Review and update only one stage in a task. Identify the requested stage, read the upstream files that stage needs, then review and update that stage’s documents.
+
+Do not review or edit other stages in the same task. Do not propagate a change downstream, and do not stale-mark later files, unless the request asks to align all downstream stages.
+
+When the request asks to align all downstream stages, start from the stage that changed and update every later file that cites the changed fact, decision, or ID, or mark that file stale with the decision ID and a pointer.
 
 ### How to work a stage
 
 1. Identify the stage from the table. Adopt that folder’s agent persona.
 2. Read this file’s product personas, then the stage `AGENTS.md`.
-3. Read the upstream files listed in that stage’s **Lifecycle files** section.
-4. Update the primary document. Create it using the filename in the table if it is missing.
-5. Propagate material changes downstream, or flag those documents stale.
+3. Read the upstream files listed in that stage’s **Lifecycle files** section. Reading upstream is for writing this stage; it is not permission to edit those files.
+4. Review and update this stage’s primary document and the other files listed for this stage. Create the primary document using the filename in the table if it is missing.
+5. Stop at this stage. Align later stages only when the request asks to align all downstream stages.
 6. Do not mark a stage complete while its exit criteria remain unresolved. Record the open question and the next owner or action.
 
 Stable IDs to preserve across files: problems `P1`–`P6`; goals `G`, non-goals `NG`, metrics `M`; jobs `JTBD`; requirements `FR` / `NFR`; acceptance `AC`; product decisions `D`; design `SD` / `DG`; open design `OD`; validation spikes `VAL`; milestones `MS`; work items `WB`; stories `US`; delivery points `DP`.
@@ -79,4 +87,5 @@ Phase 1 delivery currently follows `mvp-local.md`, not the hosted `solution-desi
 - Separate verified facts from assumptions, proposals, and open questions.
 - Base claims on repository evidence or explicit user input.
 - Keep documents concise and useful to the next agent.
+- Review and update one stage at a time, unless the request asks to align all downstream stages.
 - Never place secrets, API keys, or personal data in these files.
