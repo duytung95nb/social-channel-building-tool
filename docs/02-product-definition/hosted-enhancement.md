@@ -77,7 +77,7 @@ These requirements already exist. The desktop MVP implements the local, own-reco
 
 | ID | Enhancement reading | Trace |
 | --- | --- | --- |
-| FR-02 | Both operators can view every product record. The default product on a brief is one this operator created, unless the brief selects another operator’s record. The other operator cannot edit a record they did not create. | D-16, D-28 |
+| FR-02 | Both operators can view every product record. Catalog products are packaged goods (D-52). The default product on a brief is one this operator created, unless the brief selects another operator’s record. The other operator cannot edit a record they did not create. | D-16, D-28, D-52 |
 | FR-03 | Same visibility, default, and edit rule as FR-02, for a character. | D-16, D-28 |
 | FR-04 | Both operators can view every style. The other operator cannot edit a style they did not create. A brief may select the other operator’s style. | D-16, D-23, D-28 |
 | FR-12 | The finished-asset folder is grouped by operator. In this enhancement the shared store holds those groups. The other operator does not receive the job. | D-14, D-18, D-28 |
@@ -168,7 +168,7 @@ Canonical acceptance text remains in [`product-definition.md`](product-definitio
 
 ### Open questions
 
-No enhancement-only open question is recorded. Q-11, Q-19, Q-20, and Q-25 remain with the MVP. Q-01, Q-05, and Q-10 remain with the Next phase.
+No enhancement-only open question is recorded. Q-11, Q-19, Q-20, and Q-25 are answered in the MVP definition (D-52–D-55). Q-01, Q-05, and Q-10 remain with the Next phase.
 
 ### Stage exit
 

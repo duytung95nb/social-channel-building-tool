@@ -53,6 +53,7 @@ If discovery evidence is too weak to support a requirement, flag the gap instead
 - Avoid choosing vendors or architecture unless the choice is itself a product constraint.
 - Mark assumptions and proposed metric targets clearly.
 - Resolve contradictions with earlier documents or record them as decisions.
+- Keep one canonical statement per fact. Functional requirements hold current behavior. Acceptance criteria are sign-off checks that cite those requirement IDs. Decisions record the choice, source, supersession, and affected IDs. Other sections cite IDs instead of restating the same prose.
 
 ## Exit criteria
 
