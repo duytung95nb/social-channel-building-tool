@@ -29,6 +29,7 @@ Create or maintain `launch-plan.md`. Coordinate a controlled release with clear 
 - [`../06-validation/validation-report.md`](../06-validation/validation-report.md) and its release conditions
 - [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md)
 - [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md)
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP)
 - [`macos-install-guide.md`](macos-install-guide.md)
 - Deployment process, environments, telemetry, support workflow, stakeholders, and distribution channels
 

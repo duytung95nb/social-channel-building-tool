@@ -7,7 +7,7 @@ Stage **08 of 08** — measurement and iteration. Folder map and product persona
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
 | Upstream | 01 Ideation and discovery | [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) (hypothesis and baselines) |
-| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (`M1`–`M19`, `G`, `NG`) |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP; `M`, `G`, `NG`). Week-volume metrics M1–M3 and M5 are in [`../02-product-definition/next-phase.md`](../02-product-definition/next-phase.md). |
 | Upstream | 06 Validation | [`../06-validation/validation-report.md`](../06-validation/validation-report.md) (baseline and residual risk) |
 | Upstream | 07 Launch | [`../07-launch/launch-plan.md`](../07-launch/launch-plan.md) (released scope; may be missing) |
 | Also cite | 03–05 | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md), [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) when the numbers came from a spike or a build |
@@ -29,7 +29,7 @@ Create or maintain `iteration-report.md`. Compare real outcomes with the product
 ## Inputs to inspect
 
 - [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) outcomes and assumptions
-- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) success metrics
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) desktop MVP success metrics
 - [`../06-validation/validation-report.md`](../06-validation/validation-report.md) baseline
 - [`../07-launch/launch-plan.md`](../07-launch/launch-plan.md) when a launch exists
 - Product analytics, operational metrics, incidents, costs, support themes, and qualitative user feedback

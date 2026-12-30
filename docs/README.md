@@ -5,7 +5,7 @@ This directory is the product's living record from discovery through iteration. 
 | Stage | Primary document | Purpose |
 | --- | --- | --- |
 | `01-ideation-discovery` | `IdeationDiscovery.md` | Establish the problem, users, evidence, and opportunity |
-| `02-product-definition` | `product-definition.md` | Define scope, outcomes, requirements, and constraints |
+| `02-product-definition` | `product-definition.md` | Define the desktop MVP scope, outcomes, requirements, and constraints. Sibling files hold hosted enhancement, Next, and Later. |
 | `03-solution-design` | `solution-design.md` | Describe the experience, system design, data, and trade-offs |
 | `04-delivery-planning` | `delivery-plan.md` | Break the solution into milestones, dependencies, and risks |
 | `05-implementation` | `implementation-notes.md` | Record implementation decisions and deviations from the design |

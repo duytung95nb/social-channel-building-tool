@@ -6,7 +6,7 @@ Stage **05 of 08** — implementation. Folder map and product personas: [`../AGE
 
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
-| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP) |
 | Upstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) |
 | Upstream | 04 Delivery planning | [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../04-delivery-planning/user-stories/README.md`](../04-delivery-planning/user-stories/README.md) |
 | This stage | 05 Implementation | [`implementation-notes.md`](implementation-notes.md) |
@@ -27,7 +27,7 @@ Create or maintain `implementation-notes.md` while building the product. Record 
 
 ## Inputs to inspect
 
-- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md)
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP)
 - [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) and [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md)
 - [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) and the story files under [`../04-delivery-planning/user-stories/`](../04-delivery-planning/user-stories/)
 - Current code, tests, configuration, migrations, and dependency documentation

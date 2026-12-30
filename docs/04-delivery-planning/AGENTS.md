@@ -6,7 +6,7 @@ Stage **04 of 08** — delivery planning. Folder map and product personas: [`../
 
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
-| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP) |
 | Upstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) (hosted; not a Phase 1 milestone) |
 | This stage | 04 Delivery planning | [`delivery-plan.md`](delivery-plan.md) (primary), [`user-stories/README.md`](user-stories/README.md), plus one `user-stories/US-NN-*.md` file per story |
 | Downstream | 05 Implementation | [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) |
@@ -28,7 +28,7 @@ When the plan is broken into user stories, keep those stories in `user-stories/`
 
 ## Inputs to inspect
 
-- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md)
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP)
 - [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) and [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md)
 - Repository structure, test setup, deployment path, team capacity, and external dependencies
 - [`user-stories/README.md`](user-stories/README.md) and the story files, when the task touches sequencing, status, or implementation scope

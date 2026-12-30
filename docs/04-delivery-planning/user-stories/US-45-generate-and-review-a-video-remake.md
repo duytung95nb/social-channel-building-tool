@@ -26,7 +26,7 @@ A source video remake produces replacement shots of at most 10 seconds in source
 
 ```text
 This is Next video remake work (US-45), not MVP. Read docs/04-delivery-planning/user-stories/README.md.
-Read D-35, D-36, FR-24, FR-50, FR-52, AC-26, C6.
+Read D-35, D-36, and FR-52 in docs/02-product-definition/product-definition.md. Read FR-24, FR-50, AC-26, and C6 in docs/02-product-definition/next-phase.md.
 Stop until Q-20 is recorded and FR-20–FR-25 are designed and built. Do not add video remake to the desktop MVP.
 
 Generate a video remake from an attached source clip. Replace character and product. Keep shots at most 10 seconds and in source order. Follow the video repair and assembly rules already designed for original video.

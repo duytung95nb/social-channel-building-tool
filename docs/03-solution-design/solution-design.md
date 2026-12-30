@@ -1,6 +1,6 @@
 # Solution design — static web app with AppSync
 
-Source: [`product-definition.md`](../02-product-definition/product-definition.md) (initial carousel release approved 2026-12-15), with evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
+Source: [`hosted-enhancement.md`](../02-product-definition/hosted-enhancement.md) (hosted enhancement after the desktop MVP), with shared requirement IDs in [`product-definition.md`](../02-product-definition/product-definition.md) and evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
 
 **Wording alignment (2026-12-30):** Language in the banners below follows the product-definition wording review. Role name **operator** stays. This hosted design body still uses earlier wording in many places and is not the Phase 1 design of record.
 
@@ -474,7 +474,7 @@ Inputs: about 8 slides per carousel (discovery timing sketch, not a product coun
 ## 9. Migration or compatibility considerations
 
 - **New operator.** The first Google sign-in creates the operator (D-25). A new operator enters products, characters, and styles through the library, uploads existing pack shots and face references once, and links a private GitHub repo in settings before the first accept. Operators arriving from the [desktop MVP](mvp-local.md#9-migration-or-compatibility-considerations) may already have local data; see [OD-24–OD-26](#open-decisions).
-- **SOP continuity (NG10, NFR-04).** The first prompt template is a faithful structured version of the SOP carousel message. Changing a template is a product change and is recorded in `product-definition.md` before it ships. Templates are versioned files, and each job records the version it used.
+- **SOP continuity (NG10, NFR-04).** The first prompt template is a faithful structured version of the SOP carousel message. Changing a template is a product change and is recorded in `product-definition.md` (MVP) or the matching phase document before it ships. Templates are versioned files, and each job records the version it used.
 - **Model retirement.** Model IDs are configuration, pinned to dated snapshots where the provider offers them. A model change is tested on fixture briefs before the config switch.
 - **Output store switch (OD-06).** Filing goes through an `OutputStore` interface with two implementations, `GitHubRepoStore` (default) and `R2Store` (`output/{operatorId}/…`). Repo rotation or a move to R2 is a configuration change. `job.output` records which store holds each piece.
 - **Forward compatibility with Next and Later:**

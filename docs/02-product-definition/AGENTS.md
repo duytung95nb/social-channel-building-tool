@@ -7,8 +7,8 @@ Stage **02 of 08** — product definition. Folder map and product personas: [`..
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
 | Upstream | 01 Ideation and discovery | [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md), [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md) |
-| This stage | 02 Product definition | [`product-definition.md`](product-definition.md) |
-| Downstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (Phase 1), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) (hosted) |
+| This stage | 02 Product definition | [`product-definition.md`](product-definition.md) (desktop MVP; primary), [`hosted-enhancement.md`](hosted-enhancement.md), [`next-phase.md`](next-phase.md), [`later-phase.md`](later-phase.md) |
+| Downstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (MVP), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) (hosted) |
 
 Read upstream before writing. Trace requirements to discovery problems (`P1`–`P6`) or stated constraints. Review and update only this stage. Align the design files and [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) only when the request asks to align all downstream stages.
 
@@ -22,7 +22,7 @@ Optimize for staffing of two generalists (`G1`), carousel-first (`D-20`), taste 
 
 ## Mission
 
-Create or maintain `product-definition.md`. Turn validated discovery into a testable product definition without prescribing unnecessary implementation detail.
+Create or maintain the product-definition documents in this folder. [`product-definition.md`](product-definition.md) is the desktop MVP and the primary document. Hosted enhancement, Next, and Later live in the sibling files listed above. Turn validated discovery into a testable product definition without prescribing unnecessary implementation detail. The MVP design of record is [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md).
 
 ## Inputs to inspect
 

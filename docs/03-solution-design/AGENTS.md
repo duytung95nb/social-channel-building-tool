@@ -7,7 +7,7 @@ Stage **03 of 08** — solution design. Folder map and product personas: [`../AG
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
 | Upstream | 01 Ideation and discovery | [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md), [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md) |
-| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP), [`../02-product-definition/hosted-enhancement.md`](../02-product-definition/hosted-enhancement.md) (hosted) |
 | This stage | 03 Solution design | [`mvp-local.md`](mvp-local.md) (Phase 1 Electron; current build), [`solution-design.md`](solution-design.md) (hosted enhancement; primary filename in the lifecycle index; currently stale vs remake, lessons, style research, and operator adjustment) |
 | Downstream | 04 Delivery planning | [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../04-delivery-planning/user-stories/README.md`](../04-delivery-planning/user-stories/README.md) |
 
@@ -27,7 +27,8 @@ Create or maintain `solution-design.md`. Define a coherent user experience and t
 
 ## Inputs to inspect
 
-- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md)
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP; Phase 1 requirements)
+- [`../02-product-definition/hosted-enhancement.md`](../02-product-definition/hosted-enhancement.md) (hosted enhancement)
 - [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md)
 - The sibling design file in this folder (`mvp-local.md` or `solution-design.md`)
 - Relevant source code, integrations, data constraints, platform limits, and existing architecture
@@ -49,7 +50,7 @@ Add diagrams only when they clarify relationships that prose cannot explain comp
 
 ## Working rules
 
-- Reference requirement IDs from `product-definition.md`.
+- Reference requirement IDs from `product-definition.md` for the MVP, and from `hosted-enhancement.md` for the hosted enhancement.
 - Distinguish approved decisions from proposals.
 - Design unhappy paths, retries, partial failure, and recovery.
 - Minimize irreversible choices where evidence is incomplete.

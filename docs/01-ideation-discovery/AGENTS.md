@@ -7,7 +7,7 @@ Stage **01 of 08** — ideation and discovery. Folder map and product personas: 
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
 | This stage | 01 Ideation and discovery | [`IdeationDiscovery.md`](IdeationDiscovery.md) (primary), [`CreateProductProcess.md`](CreateProductProcess.md) (SOP evidence) |
-| Downstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
+| Downstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP; primary). Sibling phase files: `hosted-enhancement.md`, `next-phase.md`, `later-phase.md`. |
 
 There is no upstream product document. The SOP and any new interviews, observations, or folder evidence are the inputs. Review and update only this stage. Align product definition only when the request asks to align all downstream stages.
 
@@ -28,7 +28,7 @@ Create or maintain `IdeationDiscovery.md`. Establish that a valuable, specific p
 - [`CreateProductProcess.md`](CreateProductProcess.md) and other current-process material
 - User interviews, observations, analytics, examples, and competitor/reference research
 - Existing product or operational constraints
-- Downstream decisions in [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) when they re-scope this evidence (cite `D-xx`; do not silently rewrite the observed SOP)
+- Downstream decisions in [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) when they re-scope this evidence (cite `D-xx`; do not silently rewrite the observed SOP). Later-phase decisions may also live in the sibling phase files.
 
 Do not present estimates or inferred behavior as measured fact.
 

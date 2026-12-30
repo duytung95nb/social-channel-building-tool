@@ -2,7 +2,7 @@
 
 Status: **Not ready to launch** (2026-12-30). Stage 07 exit is not met. Validation is **no-go** for the MS-1 gate, and R1 stays no-go. This draft records the intended rollout. It does not invent readiness, metrics, or a ship date.
 
-Sources: [`validation-report.md`](../06-validation/validation-report.md) (MS-1 draft, no-go), [`delivery-plan.md`](../04-delivery-planning/delivery-plan.md) (R1, unsigned installers, updater), [`mvp-local.md`](../03-solution-design/mvp-local.md) (packaging, update feed, identity, D-45–D-49), [`macos-install-guide.md`](macos-install-guide.md), [`product-definition.md`](../02-product-definition/product-definition.md).
+Sources: [`validation-report.md`](../06-validation/validation-report.md) (MS-1 draft, no-go), [`delivery-plan.md`](../04-delivery-planning/delivery-plan.md) (R1, unsigned installers, updater), [`mvp-local.md`](../03-solution-design/mvp-local.md) (packaging, update feed, identity, D-45–D-49), [`macos-install-guide.md`](macos-install-guide.md), [`product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP).
 
 **Wording alignment (2026-12-30):** Language follows the product-definition wording review. Role name **operator** stays. Production ends at the finished-asset folder.
 

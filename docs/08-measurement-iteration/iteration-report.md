@@ -6,7 +6,7 @@ Status: **Draft** (2026-12-24). This report covers the live VAL-03 and VAL-04 ru
 
 **Style research (D-45–D-49):** Product definition starts visual-style research from downloaded posts the operator attaches and stores one style prompt per attached post. US-51 now describes the downloaded-post spike. This report has no production measurement of that path. VAL-17 has not run.
 
-Sources: [product definition](../02-product-definition/product-definition.md) M13, M14, FR-31, NFR-02, C8, D-22; [mvp-local.md](../03-solution-design/mvp-local.md) VAL-03, VAL-04, SD-21; [delivery plan](../04-delivery-planning/delivery-plan.md) MS-0; [implementation notes](../05-implementation/implementation-notes.md); harness `spikes/ms0/run.ts`, `spikes/ms0/script.ts`, `spikes/ms0/render.ts`; `config/model-config.v1.json`.
+Sources: [product definition](../02-product-definition/product-definition.md) (desktop MVP) M13, M14, NFR-02, C8, D-22; [next-phase.md](../02-product-definition/next-phase.md) FR-31; [mvp-local.md](../03-solution-design/mvp-local.md) VAL-03, VAL-04, SD-21; [delivery plan](../04-delivery-planning/delivery-plan.md) MS-0; [implementation notes](../05-implementation/implementation-notes.md); harness `spikes/ms0/run.ts`, `spikes/ms0/script.ts`, `spikes/ms0/render.ts`; `config/model-config.v1.json`.
 
 Labels: **Fact** is observed in this repository or in recovered run metadata. **Unknown** is a number the run did not keep. **Derived** is arithmetic on recovered facts.
 

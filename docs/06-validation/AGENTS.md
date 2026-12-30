@@ -6,7 +6,7 @@ Stage **06 of 08** — validation. Folder map and product personas: [`../AGENTS.
 
 | | Stage | Files (from this folder) |
 | --- | --- | --- |
-| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (`AC`, `M`, `NFR`) |
+| Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP; `AC`, `M`, `NFR`) |
 | Upstream | 03 Solution design | [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) (`VAL`, `SD`), [`../03-solution-design/solution-design.md`](../03-solution-design/solution-design.md) |
 | Upstream | 04 Delivery planning | [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../04-delivery-planning/user-stories/README.md`](../04-delivery-planning/user-stories/README.md) |
 | Upstream | 05 Implementation | [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md) |
@@ -30,7 +30,7 @@ Create or maintain `validation-report.md`. Gather evidence that the product solv
 
 ## Inputs to inspect
 
-- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) success metrics, requirements, and acceptance criteria
+- [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) desktop MVP success metrics, requirements, and acceptance criteria
 - [`../03-solution-design/mvp-local.md`](../03-solution-design/mvp-local.md) validation spikes and design gates
 - [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md) and the relevant story files
 - [`../05-implementation/implementation-notes.md`](../05-implementation/implementation-notes.md)

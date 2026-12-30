@@ -9,7 +9,7 @@ This folder is the living product-development record. Stages run in order. Later
 | # | Folder | Primary document | Also keep current | Agent persona |
 | --- | --- | --- | --- | --- |
 | 01 | `01-ideation-discovery/` | `IdeationDiscovery.md` | `CreateProductProcess.md` (observed SOP) | Product researcher |
-| 02 | `02-product-definition/` | `product-definition.md` | — | Product manager |
+| 02 | `02-product-definition/` | `product-definition.md` (desktop MVP) | `hosted-enhancement.md`, `next-phase.md`, `later-phase.md` | Product manager |
 | 03 | `03-solution-design/` | `solution-design.md` | `mvp-local.md` (Phase 1 Electron; current build) | Product designer and systems architect |
 | 04 | `04-delivery-planning/` | `delivery-plan.md` | `user-stories/README.md` and `user-stories/US-*.md` | Delivery lead |
 | 05 | `05-implementation/` | `implementation-notes.md` | — | Implementing engineer |
@@ -19,7 +19,7 @@ This folder is the living product-development record. Stages run in order. Later
 
 Traceability (cite the upstream ID; do not copy the same prose into every file):
 
-`CreateProductProcess.md` → `IdeationDiscovery.md` → `product-definition.md` → `mvp-local.md` (Phase 1) and `solution-design.md` (hosted enhancement) → `delivery-plan.md` + user stories → `implementation-notes.md` → `validation-report.md` → `launch-plan.md` → `iteration-report.md`
+`CreateProductProcess.md` → `IdeationDiscovery.md` → `product-definition.md` (MVP) → `mvp-local.md` (MVP design) → `delivery-plan.md` + user stories → `implementation-notes.md` → `validation-report.md` → `launch-plan.md` → `iteration-report.md`. Hosted enhancement product definition is `hosted-enhancement.md`, designed in `solution-design.md`. Next and Later product definition are `next-phase.md` and `later-phase.md`.
 
 When an upstream fact, decision, or ID changes, do not silently rewrite history. Record the change in the stage you are updating.
 
@@ -71,7 +71,7 @@ Paths are from `docs/`.
 | Stage | Read and maintain |
 | --- | --- |
 | 01 | `01-ideation-discovery/IdeationDiscovery.md`, `01-ideation-discovery/CreateProductProcess.md` |
-| 02 | `02-product-definition/product-definition.md` |
+| 02 | `02-product-definition/product-definition.md` (MVP), `02-product-definition/hosted-enhancement.md`, `02-product-definition/next-phase.md`, `02-product-definition/later-phase.md` |
 | 03 | `03-solution-design/mvp-local.md` (Phase 1), `03-solution-design/solution-design.md` (hosted, currently stale vs remake / lessons / style research / operator adjustment) |
 | 04 | `04-delivery-planning/delivery-plan.md`, `04-delivery-planning/user-stories/README.md`, `04-delivery-planning/user-stories/US-*.md` |
 | 05 | `05-implementation/implementation-notes.md` |
