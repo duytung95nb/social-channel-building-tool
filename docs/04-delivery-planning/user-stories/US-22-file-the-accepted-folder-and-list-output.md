@@ -12,7 +12,7 @@
 | Depends on | US-21, US-09 |
 | Blocks | US-26, US-32, US-37, US-39 |
 | Gate | — |
-| Traces | FR-12, FR-13 storage, M10, SD-14, D-02, D-32, AC-01, AC-04, AC-10, AC-13 |
+| Traces | FR-12, FR-13 storage, M8, M10, SD-14, D-02, D-32, D-51, AC-01, AC-04, AC-10, AC-13 |
 
 ## Story
 
@@ -20,7 +20,7 @@ As an operator, I want **Chấp nhận** to write the slides, `caption.md`, and 
 
 ## Done when
 
-`acceptJob` runs only from **Needs review**, rechecks output writability, and calls `file` through a `LocalFolderStore` behind an `OutputStore` interface. The folder is `output/carousels/yyyy/mm/yyyymmdd-<jobShort>-<ascii-slug>/` with `01.jpg`…, `caption.md`, `meta.json`, and `output.status`. A complete folder on retry marks `filed` and does not write a second copy. Write failure leaves the job **Accepted** with `output.status = failed` and **Thử lưu lại**. **Đầu ra** lists filed pieces, previews them, zips them, and opens the folder. `meta.json` includes the fields in `mvp-local.md` §4 that this milestone can know; pattern and lesson lists may be empty until US-30. Tests: `meta.json` matches the snapshot, file step is idempotent, unwritable folder shows **Thử lưu lại**. One real default-path carousel is recorded on a test machine when a paid run is authorized.
+`acceptJob` runs only from **Needs review**, rechecks output writability, and calls `file` through a `LocalFolderStore` behind an `OutputStore` interface. The folder is `output/carousels/yyyy/mm/yyyymmdd-<jobShort>-<ascii-slug>/` with `01.jpg`…, `caption.md`, `meta.json`, and `output.status`. A complete folder on retry marks `filed` and does not write a second copy. Write failure leaves the job **Accepted** with `output.status = failed` and **Thử lưu lại**. **Đầu ra** lists filed pieces, previews them, zips them, and opens the folder. `meta.json` includes the fields in `mvp-local.md` §4 that this milestone can know; pattern and lesson lists may be empty until US-30. `meta.json` product and character match `job.snapshot` (M8, D-51). Tests: `meta.json` matches the snapshot, file step is idempotent, unwritable folder shows **Thử lưu lại**. One real default-path carousel is recorded on a test machine when a paid run is authorized.
 
 ## Coding prompt
 

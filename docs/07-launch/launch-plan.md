@@ -2,13 +2,13 @@
 
 Status: **Not ready to launch** (2026-12-30). Stage 07 exit is not met. Validation is **no-go** for the MS-1 gate, and R1 stays no-go. This draft records the intended rollout. It does not invent readiness, metrics, or a ship date.
 
-Sources: [`validation-report.md`](../06-validation/validation-report.md) (MS-1 draft, no-go), [`delivery-plan.md`](../04-delivery-planning/delivery-plan.md) (R1, unsigned installers, updater), [`mvp-local.md`](../03-solution-design/mvp-local.md) (packaging, update feed, identity, D-45–D-49), [`macos-install-guide.md`](macos-install-guide.md), [`product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP).
+Sources: [`validation-report.md`](../06-validation/validation-report.md) (MS-1 draft, no-go), [`delivery-plan.md`](../04-delivery-planning/delivery-plan.md) (R1, unsigned installers, updater), [`mvp-local.md`](../03-solution-design/mvp-local.md) (packaging, update feed, identity, D-45–D-55), [`macos-install-guide.md`](macos-install-guide.md), [`product-definition.md`](../02-product-definition/product-definition.md) (desktop MVP).
 
 **Wording alignment (2026-12-30):** Language follows the product-definition wording review. Role name **operator** stays. Production ends at the finished-asset folder.
 
 ## 1. Launch objective and scope
 
-R1 is desktop release `v1.0.0`: unsigned macOS Apple silicon, Windows x64, and Windows ARM64 installers on a public GitHub Release, with the source for that version. R1 is the local carousel studio, including carousel remake, visual-style research from downloaded posts the operator attaches, operator-managed criteria and lessons, remake topic fill from a carousel style-prompt write, and approval mode as the default run (D-36, D-45–D-49). The hosted enhancement is out of this launch.
+R1 is desktop release `v1.0.0`: unsigned macOS Apple silicon, Windows x64, and Windows ARM64 installers on a public GitHub Release, with the source for that version. R1 is the local carousel studio, including carousel remake, visual-style research from downloaded posts the operator attaches, operator-managed criteria and lessons, remake topic fill from a carousel style-prompt write, and approval mode as the default run (D-36, D-45–D-49). R1 also includes D-50 default criterion explanations, D-51 story-assigned brand placement, D-52 packaged-good catalog locks, D-53 remake with no rights-confirmation step, D-54 remake source from another channel, and D-55 uncapped style-research runs. The hosted enhancement is out of this launch.
 
 R1 has not been built. Draft release `v0.0.0` exists and is not a published release.
 

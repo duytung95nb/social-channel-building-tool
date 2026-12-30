@@ -12,7 +12,7 @@
 | Depends on | US-21, US-19 |
 | Blocks | US-31 |
 | Gate | — |
-| Traces | FR-10, FR-14, SD-18 |
+| Traces | FR-06, FR-10, FR-14, SD-18, D-51, SD-41 |
 
 ## Story
 
@@ -20,7 +20,7 @@ As an operator, I want to mark specific slides, give a reason, and regenerate on
 
 ## Done when
 
-**Tạo lại** requires a reason and accepts an optional note. `regenerateJob` takes `slideIndexes`, `reason`, `note`, and `expectedVersion`. It writes `regenerationCommands` in the same transaction, runs `rewrite-prompts` then render for the marked slides only, and uses the job snapshot. Unmarked slides do not change. The job goes **Regenerating** then **Needs review**. A new version file is stored. Tests: unmarked slide bytes unchanged, command row present, stale version conflicts.
+**Tạo lại** requires a reason and accepts an optional note. `regenerateJob` takes `slideIndexes`, `reason`, `note`, and `expectedVersion`. It writes `regenerationCommands` in the same transaction, runs `rewrite-prompts` then render for the marked slides only, and uses the job snapshot. A marked slide the story still assigns the featured product or character to receives the matching lock images (D-51, SD-41). Unmarked slides do not change. The job goes **Regenerating** then **Needs review**. A new version file is stored. Tests: unmarked slide bytes unchanged, command row present, stale version conflicts.
 
 ## Coding prompt
 
@@ -28,7 +28,7 @@ As an operator, I want to mark specific slides, give a reason, and regenerate on
 Apply the standing constraints in docs/04-delivery-planning/user-stories/README.md (US-24).
 Read regenerateJob, the regenerate run, and SD-18.
 
-From the contact sheet, multi-select slides and submit Tạo lại with a required reason and optional note. Main process writes regenerationCommands and the state change in one transaction, then rewrite-prompts and render for those indexes only, using the job snapshot and job.models.rewritePrompts. Do not rerender unmarked slides. Fake the provider and assert unmarked files are untouched.
+From the contact sheet, multi-select slides and submit Tạo lại with a required reason and optional note. Main process writes regenerationCommands and the state change in one transaction, then rewrite-prompts and render for those indexes only, using the job snapshot and job.models.rewritePrompts. A marked slide the story assigns the featured product or character to still receives the matching lock images (D-51). Do not rerender unmarked slides. Fake the provider and assert unmarked files are untouched.
 ```
 
 ## Coding plan

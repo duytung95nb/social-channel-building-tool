@@ -12,7 +12,7 @@
 | Depends on | US-44, US-22 |
 | Blocks | US-38 |
 | Gate | — |
-| Traces | FR-51, FR-52, FR-53, AC-25, D-18, D-36, SD-30 |
+| Traces | FR-51, FR-52, FR-53, AC-25, D-18, D-36, D-54, SD-30, SD-43 |
 
 ## Story
 
@@ -20,7 +20,7 @@ As an operator, I want an accepted carousel remake filed in my output as a new p
 
 ## Done when
 
-Accept writes a new piece in this computer’s output folder. `meta.json` records product, character, format, creator, `remake: true`, and the source link when one was given. The accepted files are the new slides, not the source media. Tests: accepted carousel remake lists the pair and remake flag; source files are absent from the accepted piece.
+Accept writes a new piece in this computer’s output folder. `meta.json` records product, character, format, creator, `remake: true`, and the source link when one was given. The accepted files are the new slides, not the source media, including source slides that came from another social channel (D-54). Tests: accepted carousel remake lists the pair and remake flag; source files are absent from the accepted piece.
 
 ## Coding prompt
 

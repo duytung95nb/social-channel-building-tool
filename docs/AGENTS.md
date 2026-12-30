@@ -72,7 +72,7 @@ Paths are from `docs/`.
 | --- | --- |
 | 01 | `01-ideation-discovery/IdeationDiscovery.md`, `01-ideation-discovery/CreateProductProcess.md` |
 | 02 | `02-product-definition/product-definition.md` (MVP), `02-product-definition/hosted-enhancement.md`, `02-product-definition/next-phase.md`, `02-product-definition/later-phase.md` |
-| 03 | `03-solution-design/mvp-local.md` (Phase 1), `03-solution-design/solution-design.md` (hosted, currently stale vs remake / lessons / style research / operator adjustment) |
+| 03 | `03-solution-design/mvp-local.md` (Phase 1), `03-solution-design/solution-design.md` (hosted, currently stale vs remake / lessons / style research / operator adjustment / D-50–D-55) |
 | 04 | `04-delivery-planning/delivery-plan.md`, `04-delivery-planning/user-stories/README.md`, `04-delivery-planning/user-stories/US-*.md` |
 | 05 | `05-implementation/implementation-notes.md` |
 | 06 | `06-validation/validation-report.md` |

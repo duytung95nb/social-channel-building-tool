@@ -6,6 +6,8 @@ Status: **Draft** (2026-12-17). Scope is milestone MS-1, the packaged walking sk
 
 **Style research and operator adjustment (D-45–D-49):** Product definition starts visual-style research from downloaded posts the operator attaches and stores one style prompt per attached post (AC-28). The operator can add, remove, and update criteria (AC-29) and lessons they created (AC-30). A carousel style-prompt write fills the remake topic (AC-31). Approval mode is the default run (AC-32). VAL-17 in `mvp-local.md` now records the attach-downloaded-posts path. This MS-1 report has not run VAL-17, AC-28–AC-32, or any later-milestone journey. R1 stays no-go.
 
+**Closed MVP product questions (D-50–D-55, 2026-12-30):** Later acceptance must check D-50 default criterion explanations, D-51 story-assigned brand placement (AC-02, M8), D-52 packaged-good catalog lock (AC-14), D-53 remake brief with no rights-confirmation step, D-54 remake source from another channel (AC-25, VAL-16), and D-55 a four-post style-research run (AC-28, VAL-17). This MS-1 report has not run those checks. VAL-16 and VAL-17 have not run. R1 stays no-go.
+
 Sources: [user stories](../04-delivery-planning/user-stories/README.md) US-07–US-12, [delivery plan](../04-delivery-planning/delivery-plan.md) MS-1 gate and section 5, [mvp-local.md](../03-solution-design/mvp-local.md) VAL-11 and SD-13, [product-definition.md](../02-product-definition/product-definition.md) (desktop MVP) D-32 and AC-04, [implementation notes](../05-implementation/implementation-notes.md).
 
 Result words used below: **Pass**, **Fail**, **Not run**, **Inconclusive**. A passing automated test is evidence for the assertion it contains. It does not close a check that the test never exercised.
