@@ -12,7 +12,7 @@
 | Depends on | US-43, US-19, US-21 |
 | Blocks | US-46 |
 | Gate | OD-29, VAL-16 |
-| Traces | FR-49, FR-52, G7, AC-25, D-36, SD-30 |
+| Traces | FR-49, FR-52, FR-62, G7, AC-25, AC-31, D-36, D-48, D-49, SD-30, SD-38 |
 
 ## Story
 
@@ -20,7 +20,7 @@ As an operator, I want a carousel remake to produce new slides in the source ord
 
 ## Done when
 
-VAL-16 has a recorded result and OD-29 is closed in `mvp-local.md`. A three-slide source remake yields a three-slide contact sheet. Each generation receives that source slide and the brief’s product and character snapshot. After US-30, the remake script call receives prompt-step lessons and each remake render receives output-step lessons (D-37). The operator can accept, regenerate marked slides, or drop. Until the checker exists, the operator rejects a remake that still shows the source pack or source face. Tests use fake provider responses. No prompt paste.
+VAL-16 has a recorded result and OD-29 is closed in `mvp-local.md`. A three-slide source remake yields a three-slide contact sheet. Each generation receives that source slide and the brief’s product and character snapshot. The remake script uses the brief topic, including a topic filled under FR-62 when a style prompt was written from that carousel. After US-30, the remake script call receives prompt-step lessons and each remake render receives output-step lessons (D-37). Default run mode is approval: the remake waits after the script until the operator approves it (D-49). The operator can accept, regenerate marked slides, or drop. Until the checker exists, the operator rejects a remake that still shows the source pack or source face. Tests use fake provider responses. No prompt paste.
 
 ## Coding prompt
 
@@ -29,7 +29,7 @@ This is MVP carousel remake work (US-44). Read docs/04-delivery-planning/user-st
 Read D-36, FR-49, FR-52, AC-25.
 Stop until OD-29 is recorded from VAL-16. Do not change Done Phase 1 stories.
 
-Generate a carousel remake from the US-43 brief. Follow source slide count and order. Send the matching source slide plus the brief’s locks, within the 16-image limit. Present the contact sheet with accept, regenerate, and drop. Fake Anthropic and OpenAI in automated tests.
+Generate a carousel remake from the US-43 brief. Follow source slide count and order. Use the brief topic, including a topic filled under FR-62. Send the matching source slide plus the brief’s locks, within the 16-image limit. Default run mode is approval. Present the contact sheet with accept, regenerate, and drop. Fake Anthropic and OpenAI in automated tests.
 ```
 
 ## Coding plan

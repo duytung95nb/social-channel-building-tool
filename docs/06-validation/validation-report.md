@@ -2,7 +2,9 @@
 
 Status: **Draft** (2026-12-17). Scope is milestone MS-1, the packaged walking skeleton. This report does not recommend `v1.0.0`. Stage 06 exit stays open until the later milestones record their journeys.
 
-**Stale for style research (D-45, 2026-12-29):** Product definition now starts style research from downloaded posts the operator attaches and stores one style prompt per attached post (AC-28). VAL-17 in `mvp-local.md` is stale for D-45 until it is revised. This MS-1 report has not run VAL-17.
+**Wording alignment (2026-12-30):** Language in this note follows the product-definition wording review. Role name **operator** stays.
+
+**Style research and operator adjustment (D-45–D-49):** Product definition starts visual-style research from downloaded posts the operator attaches and stores one style prompt per attached post (AC-28). The operator can add, remove, and update criteria (AC-29) and lessons they created (AC-30). A carousel style-prompt write fills the remake topic (AC-31). Approval mode is the default run (AC-32). VAL-17 in `mvp-local.md` now records the attach-downloaded-posts path. This MS-1 report has not run VAL-17, AC-28–AC-32, or any later-milestone journey. R1 stays no-go.
 
 Sources: [user stories](../04-delivery-planning/user-stories/README.md) US-07–US-12, [delivery plan](../04-delivery-planning/delivery-plan.md) MS-1 gate and section 5, [mvp-local.md](../03-solution-design/mvp-local.md) VAL-11 and SD-13, [product-definition.md](../02-product-definition/product-definition.md) D-32 and AC-04, [implementation notes](../05-implementation/implementation-notes.md).
 

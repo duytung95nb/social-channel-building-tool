@@ -1,10 +1,10 @@
 # User stories — Phase 1 Electron desktop MVP
 
-**Stale for style research (D-45, 2026-12-29):** Product definition now starts style research from downloaded posts the operator attaches and stores one style prompt per attached post. US-48, US-49, US-51, and US-52 still describe channel packs. Done stories US-47, US-53, and US-54 keep their historical wording. See D-45 in [`product-definition.md`](../../02-product-definition/product-definition.md).
+**Wording alignment (2026-12-30):** Language follows the product-definition wording review. Role name **operator** stays. Done stories US-47, US-53, and US-54 keep their historical wording. Not-started and Ready stories that contradicted D-45–D-49 were rewritten for the current path.
 
-Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-9, work items WB-01–WB-08 and WB-10–WB-94), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). Style-research stories US-47–US-54 are MVP (D-38, D-39, D-41, D-42, D-43, SD-32, SD-33, SD-34, Q-21). US-47 recorded the first SD-32 design. US-53 records the D-42 attach-pack revision. US-54 records the D-43 per-post prompt revision. US-51 and US-52 are the MS-0 style-research spike.
+Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-9, work items WB-01–WB-08 and WB-10–WB-94), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). The operator can add, update, and remove lessons they created (D-47). Style-research stories US-47–US-54 are MVP (D-43, D-45, SD-35, Q-21). US-47 recorded the first SD-32 design. US-53 records the D-42 attach-pack revision as history. US-54 records the D-43 per-post prompt revision. US-51 and US-52 are the MS-0 style-research spike on the downloaded-post path. Approval mode is the default run (D-49).
 
-Status of this index: **Draft** (2026-12-29). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together. Done stories are not rewritten when later scope is added; alignment uses a new story.
+Status of this index: **Draft** (2026-12-30). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together. Done stories are not rewritten when later scope is added; alignment uses a new story.
 
 **Assumption:** order numbers are the backlog for one engineer (DP-05 unresolved). MS-5 stays after MS-4. If ED-1 (studio keys) is blocked, start at US-07 once US-02 exists, and rejoin this order at US-04 when keys and fixtures arrive.
 
@@ -20,7 +20,7 @@ Status of this index: **Draft** (2026-12-29). Each story is one file in this fol
 
 Every coding prompt includes these by reference. They are Phase 1 rules.
 
-- Build the local carousel studio, including carousel remake (D-36, SD-30) and style research from operator-attached channel packs (D-38, D-42, D-43, SD-32, SD-33, SD-34). Leave the hosted enhancement, Google sign-in, shared catalog, shared queue, video, video remake, visual checker, TikTok posting, and code signing out.
+- Build the local carousel studio, including carousel remake (D-36, SD-30), remake topic fill from a carousel style-prompt write (D-48, SD-38), style research from downloaded posts the operator attaches (D-43, D-45, SD-35), operator-managed criteria and lessons (D-46, D-47), and approval mode as the default run (D-49, SD-39). Leave the hosted enhancement, Google sign-in, shared catalog, shared queue, video, video remake, visual checker, TikTok posting, and code signing out.
 - The app opens no TCP port. `contextIsolation` stays on, `nodeIntegration` stays off, and the preload exposes only the operations named for that story.
 - User-facing copy is Vietnamese, from one UTF-8 resource file. Briefs accept Vietnamese text.
 - API keys, lock images, and image bytes never enter git, logs, or the renderer. The renderer sees `last4` only.
@@ -32,7 +32,7 @@ Every coding prompt includes these by reference. They are Phase 1 rules.
 
 ## Status counts
 
-Counted from the story files on 2026-12-29.
+Counted from the story files on 2026-12-30.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Counted from the story files on 2026-12-29.
 | 3 | [US-03](US-03-prompt-template-v1-and-model-config.md) | Prompt template v1 and model config | MS-0 | Done | Required | US-02 |
 | 4 | [US-05](US-05-fixture-briefs-and-lock-images.md) | Fixture briefs and lock images | MS-0 | Done | Required for fixture text only | US-02 |
 | 5 | [US-04](US-04-script-and-render-spike.md) | Script and render spike | MS-0 | Done | Required, throwaway | US-01, US-02, US-03; US-05 before the paid image batch |
-| 6 | [US-51](US-51-style-research-attach-pack-spike.md) | Style-research attach-pack spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-47, US-53, US-54 |
+| 6 | [US-51](US-51-style-research-downloaded-post-spike.md) | Style-research downloaded-post spike | MS-0 | Ready | Required, throwaway | US-01, US-02, US-47, US-53, US-54 |
 | 7 | [US-06](US-06-record-the-spike-and-lock-defaults.md) | Record the spike and lock defaults | MS-0 | Ready | None | US-04, US-05, operator review |
 | 8 | [US-52](US-52-record-the-style-research-spike.md) | Record the style-research spike | MS-0 | Not started | None | US-51 |
 | 9 | [US-07](US-07-electron-shell-with-a-frozen-identity.md) | Electron shell with a frozen identity | MS-1 | Done | Required | US-02 |
@@ -70,7 +70,7 @@ Counted from the story files on 2026-12-29.
 | 22 | [US-19](US-19-generate-script-and-slides-on-the-default-path.md) | Generate script and slides on the default path | MS-3 | Not started | Required, new main-process code | US-17, US-18, US-20, US-03, US-06 |
 | 23 | [US-21](US-21-contact-sheet-accept-or-drop.md) | Contact sheet: accept or drop | MS-3 | Not started | Required | US-19 |
 | 24 | [US-22](US-22-file-the-accepted-folder-and-list-output.md) | File the accepted folder and list output | MS-3 | Not started | Required | US-21, US-09 |
-| 25 | [US-23](US-23-optional-script-approval.md) | Optional script approval | MS-4 | Not started | Required | US-19 |
+| 25 | [US-23](US-23-approval-mode-and-automatic-mode.md) | Approval mode and automatic mode | MS-4 | Not started | Required | US-19 |
 | 26 | [US-24](US-24-regenerate-marked-slides.md) | Regenerate marked slides | MS-4 | Not started | Required | US-21, US-19 |
 | 27 | [US-25](US-25-retry-failures-per-component.md) | Retry failures per component | MS-4 | Not started | Required | US-19, US-21 |
 | 28 | [US-26](US-26-resume-after-kill-sleep-and-wake.md) | Resume after kill, sleep, and wake | MS-4 | Not started | Required | US-19, US-22 |
@@ -95,13 +95,13 @@ Counted from the story files on 2026-12-29.
 | 47 | [US-45](US-45-generate-and-review-a-video-remake.md) | Generate and review a video remake | Next | Not started | Required | US-43 |
 | 48 | [US-46](US-46-file-an-accepted-remake.md) | File an accepted remake | MS-8 | Not started | Required | US-44, US-22 |
 | 49 | [US-47](US-47-record-the-style-research-design.md) | Record the style-research design | MS-9 | Done | None | — |
-| 50 | [US-48](US-48-name-and-approve-style-channels.md) | Name and approve style channels | MS-9 | Not started | Required | US-47, US-53, US-54, US-16, US-52 |
-| 51 | [US-49](US-49-attach-viral-posts-and-store-post-styles.md) | Attach viral posts and store post styles | MS-9 | Not started | Required | US-48, US-13, US-20, US-52, US-54 |
+| 50 | [US-48](US-48-attach-downloaded-posts-and-start-style-research.md) | Attach downloaded posts and start style research | MS-9 | Not started | Required | US-47, US-53, US-54, US-16, US-52 |
+| 51 | [US-49](US-49-write-and-store-post-style-prompts.md) | Write and store post style prompts | MS-9 | Not started | Required | US-48, US-13, US-20, US-52, US-54 |
 | 52 | [US-50](US-50-select-a-post-style-on-a-brief.md) | Select a post style on a brief | MS-9 | Not started | Required | US-49, US-17 |
 | 53 | [US-53](US-53-record-the-attach-pack-style-research-design.md) | Record the attach-pack style-research design | MS-9 | Done | None | US-47 |
 | 54 | [US-54](US-54-record-the-per-post-style-prompt-design.md) | Record the per-post style-prompt design | MS-9 | Done | None | US-53 |
 
-US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the attach-pack prompt write is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25. US-47–US-54 are the style-research stories for the MVP (D-38, D-42, D-43). US-47 is Done: SD-32 is in `mvp-local.md`. US-53 is Done: D-42 and SD-33 record the attach-pack path. US-54 is Done: D-43 and SD-34 record one style prompt per kept post. US-51 is Ready. US-48 waits on US-16 and US-52. US-49 waits on US-52 and on app VAL-17. US-38 now waits for US-46 and US-50.
+US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the downloaded-post prompt write is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25. US-47–US-54 are the style-research stories for the MVP (D-43, D-45). US-47 is Done: SD-32 is in `mvp-local.md` as history. US-53 is Done: D-42 and SD-33 recorded the attach-pack path as history. US-54 is Done: D-43 recorded one style prompt per kept post. US-51 is Ready on the D-45 downloaded-post path. US-48 waits on US-16 and US-52. US-49 waits on US-52 and on app VAL-17. US-38 now waits for US-46 and US-50.
 
 ## Dependency graph
 
@@ -115,7 +115,7 @@ flowchart TD
     US03["US-03 Template · Done"]
     US05["US-05 Fixtures · Done"]
     US04["US-04 Spike calls · Done"]
-    US51["US-51 Attach-pack spike · Ready"]
+    US51["US-51 Downloaded-post spike · Ready"]
     US06["US-06 Record defaults · Ready"]
     US52["US-52 Record research spike · Not started"]
   end
@@ -142,7 +142,7 @@ flowchart TD
     US22["US-22 File output · Not started"]
   end
   subgraph ms4 [MS-4]
-    US23["US-23 Script approval · Not started"]
+    US23["US-23 Approval and automatic mode · Not started"]
     US24["US-24 Regenerate · Not started"]
     US25["US-25 Retry · Not started"]
     US26["US-26 Resume · Not started"]
@@ -178,8 +178,8 @@ flowchart TD
     US47["US-47 Style-research design · Done"]
     US53["US-53 Attach-pack design · Done"]
     US54["US-54 Per-post prompt design · Done"]
-    US48["US-48 Name and approve channels · Not started"]
-    US49["US-49 Store post styles · Not started"]
+    US48["US-48 Attach downloaded posts · Not started"]
+    US49["US-49 Store post style prompts · Not started"]
     US50["US-50 Select post style · Not started"]
   end
   subgraph nextVideoRemake [Next]
@@ -328,6 +328,6 @@ Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 →
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spent provider money was US-04. The next paid MS-0 story is US-51, and it uses `claude-haiku-5-5`.
 
-Carousel remake is in the MVP (D-36, SD-30). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-45 stays Next. Style research from operator-attached channel packs is in the MVP (D-38, D-42, D-43, SD-32, SD-33, SD-34). US-47 recorded the first design. US-53 recorded the attach-pack revision. US-54 recorded the per-post prompt revision. US-51 and US-52 spike the fixture attach path and the low-cost prompt write in MS-0. US-48 names and approves channels. US-49 and US-50 implement attach, one prompt per kept post, and brief selection.
+Carousel remake is in the MVP (D-36, SD-30). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-43 also fills the remake topic when a style prompt was written from that carousel (D-48). US-45 stays Next. Visual-style research from downloaded posts the operator attaches is in the MVP (D-43, D-45, SD-35). US-47 recorded the first design. US-53 recorded the attach-pack revision as history. US-54 recorded the per-post prompt revision. US-51 and US-52 spike the fixture downloaded-post path and the low-cost prompt write in MS-0. US-48 attaches downloaded posts. US-49 writes and stores one prompt per attached post, including criteria adjustment, remake topic fill, and approval waits. US-50 selects a stored post style on a brief. US-19 waits for default script approval. US-23 adds send-back and automatic mode. US-29 includes lesson add, update, and remove.
 
-US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` are still absent. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Ready: US-01, US-02, US-47, US-53, and US-54 are Done. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done. US-52 stays Not started because US-51 is not Done. US-48 stays Not started because US-16 and US-52 are not Done. US-53 is Done: D-42 and SD-33 are recorded. US-54 is Done: D-43 and SD-34 are recorded.
+US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` are still absent. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Ready: US-01, US-02, US-47, US-53, and US-54 are Done. US-51 must run the D-45 downloaded-post path, not the old channel-pack path. US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 is not Done. US-52 stays Not started because US-51 is not Done. US-48 stays Not started because US-16 and US-52 are not Done. US-53 is Done: D-42 and SD-33 are recorded. US-54 is Done: D-43 and SD-34 are recorded.

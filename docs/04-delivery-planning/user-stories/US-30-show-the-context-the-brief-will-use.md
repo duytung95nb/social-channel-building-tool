@@ -12,7 +12,7 @@
 | Depends on | US-29, US-17 |
 | Blocks | US-32 |
 | Gate | OD-18 before implementing overflow. |
-| Traces | FR-19, FR-44, SD-24, SD-31, M15, M18, D-37, AC-09 setup, AC-11, AC-12 and AC-27 own-record halves |
+| Traces | FR-19, FR-44, SD-24, SD-31, SD-37, M15, M18, D-37, D-47, AC-09 setup, AC-11, AC-12, AC-27, and AC-30 own-record halves |
 
 ## Story
 
@@ -20,7 +20,7 @@ As an operator, I want the brief to show "sẽ được dùng" as the patterns a
 
 ## Done when
 
-The OD-18 SD entry is implemented. The resolver is pure: this profile's pinned records first (up to 3), then newest unpinned, inside the token budget. Saved lessons are selected by default. The brief list and `job.snapshot` are produced from that one result. The script and rewrite-prompts calls receive only snapshot lessons with `step = prompt`. The render call receives only snapshot lessons with `step = output`. Empty remains allowed. Tests cover pins first, newest-first, the overflow cases named in the SD entry, default selection, and the step split, including preview equals snapshot and each provider call equals that step's subset.
+The OD-18 SD entry is implemented. The resolver is pure: this profile's pinned records first (up to 3), then newest unpinned, inside the token budget. Saved lessons are selected by default. A lesson removed under US-29 is absent from that default set. The brief list and `job.snapshot` are produced from that one result. The script and rewrite-prompts calls receive only snapshot lessons with `step = prompt`. The render call receives only snapshot lessons with `step = output`. Empty remains allowed. Tests cover pins first, newest-first, the overflow cases named in the SD entry, default selection, a removed lesson absent from the default set, and the step split, including preview equals snapshot and each provider call equals that step's subset.
 
 ## Coding prompt
 

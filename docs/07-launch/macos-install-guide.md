@@ -1,6 +1,6 @@
 # macOS Install & Update Guide (Apple Silicon)
 
-This guide explains how to install, open, and update unsigned Phase 1 builds of **Carousel Studio** on macOS (`SD-25`, `DP-02`, `TR-10`).
+This guide explains how to install, open, and update unsigned Phase 1 builds of **Carousel Studio** on macOS (`SD-25`, `DP-02`, `TR-10`). Production ends at the finished-asset folder on this computer. Approval mode is the default run once generation exists (D-49). This guide does not claim that R1 is ready to launch.
 
 ## Supported Macs
 

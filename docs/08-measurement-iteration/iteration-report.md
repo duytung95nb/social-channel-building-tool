@@ -2,7 +2,9 @@
 
 Status: **Draft** (2026-12-24). This report covers the live VAL-03 and VAL-04 runs of [US-04](../04-delivery-planning/user-stories/US-04-script-and-render-spike.md). It is not a production measurement of the Electron app. Stage 08 exit stays open.
 
-**Stale for style research (D-45, 2026-12-29):** Product definition now starts style research from downloaded posts the operator attaches and stores one style prompt per attached post. US-51 still describes the channel-pack spike. This report has no production measurement of that path.
+**Wording alignment (2026-12-30):** Language in this note follows the product-definition wording review. Role name **operator** stays.
+
+**Style research (D-45–D-49):** Product definition starts visual-style research from downloaded posts the operator attaches and stores one style prompt per attached post. US-51 now describes the downloaded-post spike. This report has no production measurement of that path. VAL-17 has not run.
 
 Sources: [product definition](../02-product-definition/product-definition.md) M13, M14, FR-31, NFR-02, C8, D-22; [mvp-local.md](../03-solution-design/mvp-local.md) VAL-03, VAL-04, SD-21; [delivery plan](../04-delivery-planning/delivery-plan.md) MS-0; [implementation notes](../05-implementation/implementation-notes.md); harness `spikes/ms0/run.ts`, `spikes/ms0/script.ts`, `spikes/ms0/render.ts`; `config/model-config.v1.json`.
 
@@ -103,7 +105,7 @@ No operator timed these runs. Trân and Trúc have not yet recorded VAL-04 conta
 
 ## 8. Recommended decisions
 
-**Continue** MS-0 into US-06 and US-51, with these conditions. US-51 is now the attach-pack style-research spike (D-42, D-43, SD-33, SD-34); it uses fixture attached posts, writes one prompt per kept post, and does not call a network API.
+**Continue** MS-0 into US-06 and US-51, with these conditions. US-51 is now the downloaded-post style-research spike (D-43, D-45, SD-35); it uses fixture attached posts, writes one prompt per attached post, and does not call a network API. US-51 has not run.
 
 1. US-06 operator review uses the tracked `spikes/ms0/sample-execution/output/` contact sheets. Do not rerun the 72-slide `quality: high` batch.
 2. Copy per-brief VAL-03 `latencyMs` and per-slide VAL-04 `byteSize` from those sample files into the validation record. Treat reused-slide `latencyMs` 0 as reuse, not as a measured generate time.

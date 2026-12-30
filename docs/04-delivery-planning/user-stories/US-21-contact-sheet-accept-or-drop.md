@@ -36,4 +36,4 @@ Build the contact sheet for a job in Needs review. Keyboard selection, visible f
 1. Render slide images through the app protocol.
 2. Implement `dropJob` with the reason list and the version predicate.
 3. Check keyboard path and contrast on the packaged window.
-4. Leave regenerate and script approval to MS-4.
+4. Leave regenerate and script send-back to MS-4. US-19 already waits for default script approval before this contact sheet.

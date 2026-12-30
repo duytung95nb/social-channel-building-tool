@@ -8,7 +8,7 @@ Stage **03 of 08** — solution design. Folder map and product personas: [`../AG
 | --- | --- | --- |
 | Upstream | 01 Ideation and discovery | [`../01-ideation-discovery/IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md), [`../01-ideation-discovery/CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md) |
 | Upstream | 02 Product definition | [`../02-product-definition/product-definition.md`](../02-product-definition/product-definition.md) |
-| This stage | 03 Solution design | [`mvp-local.md`](mvp-local.md) (Phase 1 Electron; current build), [`solution-design.md`](solution-design.md) (hosted enhancement; primary filename in the lifecycle index) |
+| This stage | 03 Solution design | [`mvp-local.md`](mvp-local.md) (Phase 1 Electron; current build), [`solution-design.md`](solution-design.md) (hosted enhancement; primary filename in the lifecycle index; currently stale vs remake, lessons, style research, and operator adjustment) |
 | Downstream | 04 Delivery planning | [`../04-delivery-planning/delivery-plan.md`](../04-delivery-planning/delivery-plan.md), [`../04-delivery-planning/user-stories/README.md`](../04-delivery-planning/user-stories/README.md) |
 
 Phase 1 delivery follows `mvp-local.md`. Keep `solution-design.md` for the hosted enhancement. Do not merge the two. Reference requirement IDs (`FR`, `NFR`, `AC`, `D`) from product definition. Review and update only this stage. Align the delivery plan and stories that trace to a changed `SD` / `OD` / `VAL` id only when the request asks to align all downstream stages.

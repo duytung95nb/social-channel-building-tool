@@ -2,11 +2,15 @@
 
 Source: [`product-definition.md`](../02-product-definition/product-definition.md) (initial carousel release approved 2026-12-15), with evidence from [`IdeationDiscovery.md`](../01-ideation-discovery/IdeationDiscovery.md) and [`CreateProductProcess.md`](../01-ideation-discovery/CreateProductProcess.md).
 
+**Wording alignment (2026-12-30):** Language in the banners below follows the product-definition wording review. Role name **operator** stays. This hosted design body still uses earlier wording in many places and is not the Phase 1 design of record.
+
 **Stale for remake (D-36, 2026-12-27):** The desktop MVP includes carousel remake (FR-48, FR-49, FR-51–FR-53, SD-30 in [`mvp-local.md`](mvp-local.md)). This hosted design has not been updated for that path. Video remake stays Next.
 
-**Stale for lesson context (D-37, 2026-12-27):** Lessons are selected by default, each lesson names the generate-prompt phase or the generate-final-output phase, and each AI provider receives the selected lessons for its step (FR-43, FR-44, AC-27). This hosted design still stores no lesson step and still sends lessons only into the script step.
+**Stale for lesson context (D-37, 2026-12-27; revised by D-47, 2026-12-30):** Lessons are selected by default, each lesson names the generate-prompt phase or the generate-final-output phase, and each AI provider receives the selected lessons for its step (FR-43, FR-44, AC-27). The operator can add, update, and remove lessons they created (D-47, AC-30). This hosted design still stores no lesson step, still sends lessons only into the script step, and still has no lesson-remove path.
 
-**Stale for style research (D-45, 2026-12-29; Q-21 places it in the MVP):** The desktop MVP includes style research from downloaded posts the operator attaches (FR-54, FR-57–FR-61, AC-28, D-45). Each attached post stores its own style prompt (D-43). This hosted design has no style-research flow, post attach, stored post style prompt, or Q-22 brief selection. [`mvp-local.md`](mvp-local.md) is also stale for D-45 until Flow G is revised.
+**Stale for style research (D-45, 2026-12-29; Q-21 places it in the MVP):** The desktop MVP includes visual-style research from downloaded posts the operator attaches (FR-54, FR-57–FR-61, AC-28, D-45). Each attached post stores its own style prompt (D-43). This hosted design has no style-research flow, post attach, stored post style prompt, or Q-22 brief selection. Phase 1 design of record is [`mvp-local.md`](mvp-local.md) Flow G and SD-35.
+
+**Stale for operator adjustment (D-46–D-49, 2026-12-30):** The operator can add, remove, and update style-research criteria (D-46, FR-59, AC-29). Writing a style prompt from an input carousel fills the remake brief topic (D-48, FR-62, AC-31). Approval mode is the default run; automatic mode runs from the input post to a reviewable deliverable (D-49, FR-63, AC-32). This hosted design still uses an opt-in script-approval flag, default off (D-08 before D-49). Phase 1 design of record is [`mvp-local.md`](mvp-local.md) SD-36–SD-39.
 
 Status: **draft**. This is the hosted enhancement after the [Electron MVP](mvp-local.md) (D-28). It covers the full initial release (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09, AC-01–AC-14). Next and Later requirements only shape the stored data and extension points (section 9).
 
@@ -556,6 +560,6 @@ Exit is **not met**.
 
 Met: every in-scope requirement (FR-01–FR-19, FR-43–FR-46, NFR-01–NFR-09) has a design path, including D-25 (any Google account), D-26 (30-day in-app retention shown in the UI), D-27 (Generating script and Generating slides), and D-29 (single studio Anthropic and OpenAI API keys entered manually at setup). Interfaces, data, and the state machine are defined. The API is AppSync (SD-02). Alternatives are evaluated. Each technical risk has a mitigation and a spike.
 
-Unmet: VAL-01, VAL-03, VAL-04, VAL-06, and VAL-07 have not run. OD-01 through OD-05 and OD-07 are resolved; VAL-04 checks quality on the chosen defaults. [OD-24–OD-27](#open-decisions) remain open for import and shared context.
+Unmet: VAL-01, VAL-03, VAL-04, VAL-06, and VAL-07 have not run. OD-01 through OD-05 and OD-07 are resolved; VAL-04 checks quality on the chosen defaults. [OD-24–OD-27](#open-decisions) remain open for import and shared context. This hosted design is also stale for D-36, D-37, D-45, and D-46–D-49. Phase 1 follows [`mvp-local.md`](mvp-local.md). A later hosted revision must add remake, step-scoped lessons, lesson remove, style research from attached downloaded posts, criteria adjustment, remake topic fill, and approval-mode default before this file can be treated as current for those decisions.
 
 Next owner: Engineering (unassigned) for VAL-01–VAL-09; Trân and Trúc for VAL-04 review. Delivery planning has no primary document yet. It can sequence the spikes first, then the slices: Google sign-in and settings → library → brief and pipeline → contact sheet → filing.

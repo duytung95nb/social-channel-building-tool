@@ -12,15 +12,15 @@
 | Depends on | US-25 |
 | Blocks | US-38 |
 | Gate | OD-17 limits, including the dispatch cap and shared backoff. Starting values from US-06 are not a substitute if they were only a measurement plan. |
-| Traces | FR-11, NFR-02, D-22, AC-06, VAL-06 |
+| Traces | FR-11, FR-63, NFR-02, D-22, D-49, AC-06, VAL-06 |
 
 ## Story
 
-As an operator, I want eight carousel jobs generating at the same time, so starting the eighth does not stop the first and all eight can reach a contact sheet.
+As an operator, I want eight carousel jobs generating at the same time, so starting the eighth does not stop the first. In automatic mode all eight reach a contact sheet. In the default approval mode all eight reach script approval.
 
 ## Done when
 
-A process-wide dispatcher runs up to eight jobs, applies the per-job render cap and the shared 429 backoff from the OD-17 entry, and is configuration rather than a hard-coded guess. Fake-provider tests run eight jobs. VAL-06, with real calls and a run report, is recorded when the account owner confirms the quota (ED-5). AC-06's local half passes on one machine.
+A process-wide dispatcher runs up to eight jobs, applies the per-job render cap and the shared 429 backoff from the OD-17 entry, and is configuration rather than a hard-coded guess. Fake-provider tests run eight jobs. In automatic mode all eight reach a contact sheet. In the default approval mode all eight reach script approval. VAL-06, with real calls and a run report, is recorded when the account owner confirms the quota (ED-5). AC-06's local half passes on one machine.
 
 ## Coding prompt
 
