@@ -29,7 +29,8 @@
   "sweConstraints": [
     "Apply the standing constraints in docs/04-delivery-planning/user-stories/README.md.",
     "Record a deviation from mvp-local.md in docs/05-implementation/implementation-notes.md. Claim only behavior that tests have shown.",
-    "Automated tests use fake Anthropic and OpenAI responses. Never call a paid provider."
+    "Automated tests use fake Anthropic and OpenAI responses. Never call a paid provider.",
+    "After implementation, run the unit tests and do not finish until they pass."
   ],
   "finalizeInstructions": "Follow docs/04-delivery-planning/AGENTS.md. Set {{storyId}} to Done in {{storyFile}}. In the same change update the backlog row, the status counts, the Mermaid node label and its class assignment in docs/04-delivery-planning/user-stories/README.md. Set any story whose dependencies are now all Done to Ready where its gates are closed, and update its row and node too. Update docs/05-implementation/implementation-notes.md (status, mapping, verification performed, remaining work) using only evidence from the QE report and test runs.",
   "forbiddenContent": [
