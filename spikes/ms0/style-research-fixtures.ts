@@ -3,6 +3,13 @@ import { join } from 'node:path'
 import sharp from 'sharp'
 import type { AttachCandidate, PostKind } from './style-research-attach.ts'
 import { spikeDir } from './paths.ts'
+import {
+  imageMediaTypeForFilename,
+  muxMjpegVideo,
+  takeStillFramesFromVideo,
+  type ImageMediaType,
+  type StillFrame,
+} from './style-research-video.ts'
 
 export const styleResearchFixturesPath = join(spikeDir, 'fixtures/style-research/posts.json')
 
@@ -11,16 +18,15 @@ export type StyleResearchFixturePost = {
   kind: PostKind
   caption: string
   frames: string[]
+  video?: string
 }
 
-export type LoadedStyleFrame = {
-  filename: string
-  mediaType: 'image/jpeg'
-  bytes: Buffer
-}
+export type LoadedStyleFrame = StillFrame
 
 export type LoadedStylePost = StyleResearchFixturePost & {
   loadedFrames: LoadedStyleFrame[]
+  videoBytes?: Buffer
+  usedStillFrames: boolean
 }
 
 export function readStyleResearchFixtures(
@@ -40,7 +46,12 @@ export function fixtureAttachCandidates(
     id: post.id,
     kind: post.kind,
     caption: post.caption,
-    files: post.frames.map((filename) => ({ filename, mediaType: 'image/jpeg' })),
+    files: post.video
+      ? [{ filename: post.video }]
+      : post.frames.map((filename) => ({
+          filename,
+          mediaType: imageMediaTypeForFilename(filename),
+        })),
   }))
 }
 
@@ -52,10 +63,17 @@ export async function generateFixtureFrame(filename: string, seed: number): Prom
       <rect x="24" y="24" width="208" height="208" fill="none" stroke="white" stroke-width="6"/>
       <circle cx="${80 + (seed % 60)}" cy="${90 + (seed % 50)}" r="36" fill="rgb(${hue},90,70)"/>
       <rect x="48" y="168" width="160" height="48" fill="rgb(240,240,230)"/>
-      <text x="58" y="198" font-size="18" fill="black">${filename.replace(/\.jpg$/, '')}</text>
+      <text x="58" y="198" font-size="18" fill="black">${filename.replace(/\.[^.]+$/, '')}</text>
     </svg>`
-  const bytes = await sharp(Buffer.from(svg)).jpeg().toBuffer()
-  return { filename, mediaType: 'image/jpeg', bytes }
+  const mediaType: ImageMediaType = imageMediaTypeForFilename(filename) ?? 'image/jpeg'
+  const image = sharp(Buffer.from(svg))
+  const bytes =
+    mediaType === 'image/png'
+      ? await image.png().toBuffer()
+      : mediaType === 'image/webp'
+        ? await image.webp().toBuffer()
+        : await image.jpeg().toBuffer()
+  return { filename, mediaType, bytes }
 }
 
 export async function loadFixturePosts(
@@ -63,11 +81,29 @@ export async function loadFixturePosts(
 ): Promise<LoadedStylePost[]> {
   const loaded: LoadedStylePost[] = []
   for (const [postIndex, post] of posts.entries()) {
-    const loadedFrames: LoadedStyleFrame[] = []
+    const sourceFrames: LoadedStyleFrame[] = []
     for (const [frameIndex, filename] of post.frames.entries()) {
-      loadedFrames.push(await generateFixtureFrame(filename, postIndex * 10 + frameIndex))
+      sourceFrames.push(await generateFixtureFrame(filename, postIndex * 10 + frameIndex))
     }
-    loaded.push({ ...post, loadedFrames })
+    if (post.video) {
+      const container = post.video.toLowerCase().endsWith('.mov') ? 'mov' : 'mp4'
+      const videoBytes = await muxMjpegVideo(
+        sourceFrames.map((frame) => frame.bytes),
+        container,
+      )
+      loaded.push({
+        ...post,
+        videoBytes,
+        loadedFrames: takeStillFramesFromVideo({ filename: post.video, bytes: videoBytes }),
+        usedStillFrames: true,
+      })
+      continue
+    }
+    loaded.push({
+      ...post,
+      loadedFrames: sourceFrames,
+      usedStillFrames: false,
+    })
   }
   return loaded
 }

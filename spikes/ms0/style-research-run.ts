@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { readProviderKeys, type ProviderKeys } from './env.ts'
 import type { FetchLike } from './http.ts'
@@ -12,6 +12,7 @@ import {
 } from './style-research-fixtures.ts'
 import { criterionWordCounts, STYLE_PROMPT_MODEL } from './style-prompt-json.ts'
 import { StylePromptCallError, writeStylePrompt } from './style-prompt.ts'
+import { isVideoFilename } from './style-research-video.ts'
 
 export type StylePromptWriteRecord = {
   postId: string
@@ -21,7 +22,9 @@ export type StylePromptWriteRecord = {
   attempts: number
   latencyMs: number
   status: 'written' | 'failed'
+  usedStillFrames: boolean
   error?: string
+  rawExcerpt?: string
   wordCounts?: Record<string, number>
 }
 
@@ -37,12 +40,18 @@ function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`)
 }
 
-function framesForPost(post: AttachedPost, loaded: LoadedStylePost[]): LoadedStylePost['loadedFrames'] {
+function loadedPost(post: AttachedPost, loaded: LoadedStylePost[]): LoadedStylePost {
   const match = loaded.find((item) => item.id === post.id)
   if (!match) {
     throw new Error(`No fixture frames loaded for attached post ${post.id}.`)
   }
-  return match.loadedFrames
+  return match
+}
+
+function usedStillFramesFor(post: AttachedPost, loaded?: LoadedStylePost): boolean {
+  if (post.kind !== 'clip') return false
+  if (loaded?.usedStillFrames) return true
+  return post.heldAsVideo || post.files.some((file) => isVideoFilename(file.filename))
 }
 
 export async function runStyleResearch(options: {
@@ -63,6 +72,7 @@ export async function runStyleResearch(options: {
       kind: post.kind,
       caption: post.caption,
       files: post.files.map((file) => file.filename),
+      heldAsVideo: post.heldAsVideo,
       url: post.url ?? null,
     })),
   })
@@ -86,11 +96,14 @@ export async function runStyleResearch(options: {
   for (const post of attached) {
     const postDir = join(destination, 'posts', post.id)
     mkdirSync(postDir, { recursive: true })
+    const loadedMatch = loaded.find((item) => item.id === post.id)
+    const usedStillFrames = usedStillFramesFor(post, loadedMatch)
     try {
+      const match = loadedPost(post, loaded)
       const result = await writeStylePrompt({
         apiKey: keys.anthropicApiKey,
         post,
-        frames: framesForPost(post, loaded),
+        frames: match.loadedFrames,
         fetchImpl: options.fetchImpl,
       })
       writeJson(join(postDir, 'prompt.json'), result.prompt)
@@ -102,12 +115,14 @@ export async function runStyleResearch(options: {
         attempts: result.attempts,
         latencyMs: result.latencyMs,
         status: 'written',
+        usedStillFrames,
         wordCounts: criterionWordCounts(result.prompt),
       }
       writeJson(join(postDir, 'run.json'), write)
       writes.push(write)
     } catch (error) {
       const callError = error instanceof StylePromptCallError ? error : undefined
+      rmSync(join(postDir, 'prompt.json'), { force: true })
       const write: StylePromptWriteRecord = {
         postId: post.id,
         kind: post.kind,
@@ -116,7 +131,9 @@ export async function runStyleResearch(options: {
         attempts: callError?.attempts ?? 1,
         latencyMs: callError?.latencyMs ?? 0,
         status: 'failed',
+        usedStillFrames,
         error: error instanceof Error ? error.message : String(error),
+        rawExcerpt: callError?.raw ? callError.raw.slice(0, 1000) : undefined,
       }
       writeJson(join(postDir, 'run.json'), write)
       writes.push(write)

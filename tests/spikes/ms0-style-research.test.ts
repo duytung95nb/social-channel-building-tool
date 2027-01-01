@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -6,6 +6,7 @@ import type { FetchLike } from '../../spikes/ms0/http.ts'
 import { attachDownloadedPosts } from '../../spikes/ms0/style-research-attach.ts'
 import {
   fixtureAttachCandidates,
+  generateFixtureFrame,
   loadFixturePosts,
   readStyleResearchFixtures,
 } from '../../spikes/ms0/style-research-fixtures.ts'
@@ -17,6 +18,10 @@ import {
   parseStylePromptJson,
   STYLE_PROMPT_MODEL,
 } from '../../spikes/ms0/style-prompt-json.ts'
+import {
+  muxMjpegVideo,
+  takeStillFramesFromVideo,
+} from '../../spikes/ms0/style-research-video.ts'
 
 const root = join(import.meta.dirname, '../..')
 const FAKE_ANTHROPIC = 'test-anthropic-key-not-a-real-secret'
@@ -71,6 +76,45 @@ describe('US-51 attach downloaded posts', () => {
     expect(three).toHaveLength(3)
     expect(four).toHaveLength(4)
     expect(four.map((post) => post.kind)).toEqual(['clip', 'carousel', 'clip', 'carousel'])
+    expect(four[0]?.heldAsVideo).toBe(true)
+    expect(four[0]?.files.map((file) => file.filename)).toEqual(['clip-phone-pour.mp4'])
+  })
+
+  it('accepts png, jpeg, and webp slides or frames, and mp4, mov, or webm clips', () => {
+    const attached = attachDownloadedPosts([
+      {
+        id: 'carousel-png',
+        kind: 'carousel',
+        caption: 'png slides',
+        files: [{ filename: 'slide-01.png' }, { filename: 'slide-02.jpeg' }, { filename: 'slide-03.webp' }],
+      },
+      { id: 'clip-jpg', kind: 'clip', caption: 'jpeg frame', files: [{ filename: 'frame.jpg' }] },
+      { id: 'clip-mp4', kind: 'clip', caption: 'mp4 clip', files: [{ filename: 'clip.mp4' }] },
+      { id: 'clip-mov', kind: 'clip', caption: 'mov clip', files: [{ filename: 'clip.mov' }] },
+      { id: 'clip-webm', kind: 'clip', caption: 'webm clip', files: [{ filename: 'clip.webm' }] },
+    ])
+    expect(attached.map((post) => post.id)).toEqual([
+      'carousel-png',
+      'clip-jpg',
+      'clip-mp4',
+      'clip-mov',
+      'clip-webm',
+    ])
+    expect(attached[0]?.files.map((file) => file.mediaType)).toEqual([
+      'image/png',
+      'image/jpeg',
+      'image/webp',
+    ])
+    expect(attached.slice(2).every((post) => post.heldAsVideo)).toBe(true)
+  })
+
+  it('attaches nothing from an unsupported file or a carousel video', () => {
+    expect(
+      attachDownloadedPosts([
+        { id: 'gif', kind: 'clip', files: [{ filename: 'clip.gif' }] },
+        { id: 'carousel-video', kind: 'carousel', files: [{ filename: 'slides.mp4' }] },
+      ]),
+    ).toEqual([])
   })
 
   it('attaches files even when a URL is also present, and still does not fetch', () => {
@@ -88,6 +132,50 @@ describe('US-51 attach downloaded posts', () => {
   })
 })
 
+describe('US-51 local still frames', () => {
+  it('takes jpeg still frames from a local mp4 or mov clip without ffmpeg', async () => {
+    const first = await generateFixtureFrame('clip-01.jpg', 1)
+    const second = await generateFixtureFrame('clip-02.png', 2)
+    for (const container of ['mp4', 'mov'] as const) {
+      const video = await muxMjpegVideo([first.bytes, second.bytes], container)
+      const frames = takeStillFramesFromVideo({
+        filename: `clip-phone-pour.${container}`,
+        bytes: video,
+      })
+      expect(frames).toHaveLength(2)
+      expect(frames.every((frame) => frame.mediaType === 'image/jpeg')).toBe(true)
+      expect(frames[0]?.bytes.subarray(0, 2).equals(Buffer.from([0xff, 0xd8]))).toBe(true)
+    }
+  })
+
+  it('loads a fixture video clip as still frames, not as a native video file', async () => {
+    const loaded = await loadFixturePosts()
+    const clip = loaded.find((post) => post.id === 'clip-phone-pour')
+    expect(clip?.usedStillFrames).toBe(true)
+    expect(clip?.videoBytes?.byteLength).toBeGreaterThan(0)
+    expect(clip?.loadedFrames.length).toBeGreaterThan(0)
+    expect(clip?.loadedFrames.every((frame) => frame.mediaType.startsWith('image/'))).toBe(true)
+    expect(clip?.loadedFrames.some((frame) => frame.filename.endsWith('.mp4'))).toBe(false)
+  })
+
+  it('does not take still frames from a webm payload that has no JPEG frames', () => {
+    expect(() =>
+      takeStillFramesFromVideo({
+        filename: 'clip.webm',
+        bytes: Buffer.from('webm-not-a-real-container-without-jpeg-frames'),
+      }),
+    ).toThrow('Could not take still frames from clip.webm.')
+  })
+
+  it('documents attach of webm and still frames from generated Motion JPEG mp4 and mov fixtures', () => {
+    const readme = readFileSync(join(root, 'spikes/ms0/README.md'), 'utf8')
+    expect(readme).toMatch(/webm/)
+    expect(readme).toMatch(/Motion JPEG/)
+    expect(readme).toMatch(/`mp4` and `mov`/)
+    expect(readme).not.toMatch(/`mp4`, `mov`, or `webm` file; the harness takes still frames locally/)
+  })
+})
+
 describe('US-51 style-prompt JSON guard', () => {
   it('accepts seven default criteria at 200 to 300 words', () => {
     const parsed = parseStylePromptJson(JSON.stringify(validPrompt(200)))
@@ -97,6 +185,16 @@ describe('US-51 style-prompt JSON guard', () => {
       expect(countWords(parsed.prompt.criteria['Camera & POV'])).toBe(200)
     }
     expect(parseStylePromptJson(JSON.stringify(validPrompt(300))).ok).toBe(true)
+  })
+
+  it('accepts criteria returned as a named list', () => {
+    const listed = {
+      criteria: DEFAULT_CRITERIA.map((criterion) => ({
+        name: criterion.name,
+        text: words(220),
+      })),
+    }
+    expect(parseStylePromptJson(JSON.stringify(listed)).ok).toBe(true)
   })
 
   it('rejects a missing criterion and a section outside 200 to 300 words', () => {
@@ -164,6 +262,10 @@ describe('US-51 style-prompt call with fake Anthropic', () => {
       const text = JSON.stringify(body.messages)
       expect(text).toContain(attached[index]?.id)
       expect(text).toContain(attached[index]?.caption)
+      expect(text).toContain('"type":"image"')
+      expect(text).not.toContain('video/mp4')
+      expect(text).not.toContain('video/quicktime')
+      expect(text).not.toContain('video/webm')
       for (const criterion of DEFAULT_CRITERIA) {
         expect(text).toContain(criterion.name)
         expect(text).toContain(criterion.explanation)
@@ -172,6 +274,8 @@ describe('US-51 style-prompt call with fake Anthropic', () => {
         expect(text).not.toContain(other.caption)
       }
     }
+    expect(record.writes.find((write) => write.postId === 'clip-phone-pour')?.usedStillFrames).toBe(true)
+    expect(record.writes.find((write) => write.postId === 'clip-product-only')?.usedStillFrames).toBe(false)
   })
 
   it('writes four prompts for four attached posts and does not reject the run', async () => {
@@ -302,6 +406,9 @@ describe('US-51 style-prompt call with fake Anthropic', () => {
         content: [{ type: 'tool_use', name: 'style_prompt', input: validPrompt(12) }],
       })
     const destinationRoot = mkdtempSync(join(tmpdir(), 'us51-fail-'))
+    const staleDir = join(destinationRoot, 'val-17/failed-post/posts/clip-phone-pour')
+    mkdirSync(staleDir, { recursive: true })
+    writeFileSync(join(staleDir, 'prompt.json'), '{"stale":true}\n')
     const record = await runStyleResearch({
       runId: 'failed-post',
       candidates: fixtureAttachCandidates(fixtures).slice(0, 1),
@@ -315,6 +422,7 @@ describe('US-51 style-prompt call with fake Anthropic', () => {
     expect(record.writes[0]?.status).toBe('failed')
     expect(record.writes[0]?.repaired).toBe(true)
     expect(record.writes[0]?.attempts).toBe(2)
+    expect(record.writes[0]?.usedStillFrames).toBe(true)
     expect(record.writes[0]?.latencyMs).toBeGreaterThanOrEqual(0)
     const runJson = JSON.parse(
       readFileSync(join(destinationRoot, 'val-17/failed-post/posts/clip-phone-pour/run.json'), 'utf8'),
@@ -322,6 +430,9 @@ describe('US-51 style-prompt call with fake Anthropic', () => {
     expect(runJson.status).toBe('failed')
     expect(runJson.repaired).toBe(true)
     expect(runJson.attempts).toBe(2)
+    expect(
+      readdirSync(join(destinationRoot, 'val-17/failed-post/posts/clip-phone-pour')),
+    ).not.toContain('prompt.json')
   })
 })
 
@@ -360,7 +471,10 @@ describe('US-51 harness boundaries', () => {
       expect(text).not.toContain('claude-sonnet-5-5')
       expect(text).not.toContain('claude-opus-5-6')
       expect(text).not.toContain('claude-fable-5-2')
+      expect(text).not.toMatch(/from ['"]ffmpeg|fluent-ffmpeg|ffmpeg-static/)
     }
+    const manifest = readFileSync(join(root, 'package.json'), 'utf8')
+    expect(manifest).not.toMatch(/ffmpeg/)
   })
 
   it('does not change model-config.v1.json and keeps app source from importing the harness', () => {

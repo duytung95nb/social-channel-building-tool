@@ -68,6 +68,9 @@ type AnthropicCall = {
 }
 
 function imageBlock(frame: LoadedStyleFrame): Record<string, unknown> {
+  if (!frame.mediaType.startsWith('image/')) {
+    throw new Error('Style-prompt calls send still frames, not a native video file.')
+  }
   return {
     type: 'image',
     source: {
@@ -102,7 +105,7 @@ export function extractStylePayload(response: AnthropicResponse): string {
   const content = response.content ?? []
   const tool = content.find((block) => block.type === 'tool_use' && block.name === STYLE_TOOL_NAME)
   if (tool && tool.type === 'tool_use') {
-    return JSON.stringify(tool.input)
+    return typeof tool.input === 'string' ? tool.input : JSON.stringify(tool.input)
   }
   const texts = content
     .filter((block): block is { type: 'text'; text: string } => block.type === 'text' && typeof block.text === 'string')

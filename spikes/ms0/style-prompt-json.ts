@@ -92,21 +92,53 @@ export function parseStylePromptJson(raw: string): StylePromptValidation {
   return validateStylePrompt(parsed)
 }
 
-export function validateStylePrompt(value: unknown): StylePromptValidation {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
-    return { ok: false, error: 'Style-prompt JSON must be an object with criteria.' }
+function criterionText(value: unknown): string | undefined {
+  if (typeof value === 'string' && value.trim().length > 0) return value
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    const record = value as Record<string, unknown>
+    for (const key of ['text', 'body', 'content', 'prompt']) {
+      const nested = record[key]
+      if (typeof nested === 'string' && nested.trim().length > 0) return nested
+    }
+  }
+  return undefined
+}
+
+function criteriaSource(value: unknown): Record<string, unknown> | undefined {
+  if (value === null || typeof value !== 'object') return undefined
+  if (Array.isArray(value)) {
+    const mapped: Record<string, unknown> = {}
+    for (const item of value) {
+      if (item === null || typeof item !== 'object' || Array.isArray(item)) continue
+      const record = item as Record<string, unknown>
+      const name = typeof record.name === 'string' ? record.name : typeof record.criterion === 'string' ? record.criterion : ''
+      if (!name) continue
+      mapped[name] = criterionText(record) ?? record
+    }
+    return mapped
   }
   const record = value as Record<string, unknown>
-  const source =
-    record.criteria !== undefined && typeof record.criteria === 'object' && record.criteria !== null
-      ? (record.criteria as Record<string, unknown>)
-      : record
+  if (record.criteria !== undefined) return criteriaSource(record.criteria)
+  for (const key of ['stylePrompt', 'style_prompt', 'prompt']) {
+    if (record[key] !== undefined) {
+      const nested = criteriaSource(record[key])
+      if (nested) return nested
+    }
+  }
+  return record
+}
+
+export function validateStylePrompt(value: unknown): StylePromptValidation {
+  const source = criteriaSource(value)
+  if (!source) {
+    return { ok: false, error: 'Style-prompt JSON must be an object with criteria.' }
+  }
 
   const criteria = {} as Record<DefaultCriterionName, string>
   const errors: string[] = []
   for (const criterion of DEFAULT_CRITERIA) {
-    const text = source[criterion.name]
-    if (typeof text !== 'string' || text.trim().length === 0) {
+    const text = criterionText(source[criterion.name])
+    if (!text) {
       errors.push(`Style prompt is missing criterion ${criterion.name}.`)
       continue
     }
@@ -134,7 +166,8 @@ export function repairUserMessage(validationError: string): string {
     'The previous reply failed validation.',
     `Validation error: ${validationError}`,
     'Return only structured JSON with criteria.',
-    'Use the seven default criterion names as keys.',
+    'Return an object with key criteria.',
+    'Use these exact criterion names as keys: Camera & POV, Human & behavior, Scene & physics, Capture style, Product interaction, Variation & continuity, Native editing.',
     'Each criterion must be 200 to 300 words and follow that criterion’s D-50 explanation.',
     'Aim for about 250 words in every criterion. Count the words before you return.',
   ].join('\n')
