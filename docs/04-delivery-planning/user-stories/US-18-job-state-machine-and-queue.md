@@ -20,7 +20,7 @@ As an operator, I want a queue of my jobs whose state changes only from the lega
 
 ## Done when
 
-The `jobs` table matches the identity columns and JSON fields in `mvp-local.md` §4. Transitions follow the state table there. **Briefed** is stored and shown only if run start fails. Every change is a conditional update on `(id, ownerId, version)` and a mismatch returns a conflict. **Hàng đợi** lists this profile’s jobs. Style-research runs join that queue in US-48 (FR-54). `job-progress` events carry `jobId`, `state`, and `updatedAt`; the window refetches. Tests cover an illegal transition and a stale version.
+The `jobs` table matches the identity columns and JSON fields in `mvp-local.md` §4. Transitions follow the state table there. **Briefed** is stored and shown only if run start fails. Every change is a conditional update on `(id, ownerId, version)` and a mismatch returns a conflict. **Hàng đợi** lists this profile’s jobs. Style-research runs join that queue in US-48 (FR-54). A later extracting run joins that same queue in US-60. `job-progress` events carry `jobId`, `state`, and `updatedAt`; the window refetches. Tests cover an illegal transition and a stale version.
 
 ## Coding prompt
 

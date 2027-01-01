@@ -6,9 +6,11 @@
 
 **Solution-design alignment (2026-12-31):** Not-done stories now follow the 2026-12-31 `mvp-local.md` pass. The original-brief slide-count guard stays 2–20 (SD-45). Style-research dispatch follows the Anthropic API rate limit and sits outside the eight carousel-job cap (SD-46). A failed style-research run can be retried or dropped after confirmation with an optional reason (SD-47). Drop or retry of a research run that is still writing or waiting for approval remains OD-33 and is a gate on US-49. Mapping now also names D-06 pair choice, D-13 catalog breadth, FR-18 patterns, FR-54 queue placement, FR-46 style-research calls, NFR-01 Vietnamese remake topic, and AC-06 in both run modes. Done stories stay unchanged. No new story id was required: US-18, US-27, US-38, US-43, US-44, US-48, and US-49 carry the new design.
 
-Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-9, work items WB-01–WB-08 and WB-10–WB-94), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md) (desktop MVP). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30, SD-43). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). The operator can add approved patterns (FR-18) and can add, update, and remove lessons they created (D-47). Style-research stories US-47–US-54 are MVP (D-43, D-45, SD-35, Q-21). US-47 recorded the first SD-32 design. US-53 records the D-42 attach-pack revision as history. US-54 records the D-43 per-post prompt revision. US-51 and US-52 are the MS-0 style-research spike on the downloaded-post path. Approval mode is the default run (D-49). Default criteria use the D-50 explanations (SD-40). A run has no maximum post count (D-55, SD-44). An original script outside 2–20 slides is malformed (SD-45). A style-research run sits outside the eight carousel-job cap (SD-46). A failed research run can be retried or dropped (SD-47).
+**Solution-design alignment (2027-01-01):** Not-done stories now follow the 2027-01-01 `mvp-local.md` pass. Style research keeps hand attach (SD-35) and adds a second route: open TikTok in a studio window, add listed posts, and extract them (D-56–D-58, Flow H, SD-48–SD-51). Clip still frames use Chromium, with no bundled `ffmpeg` (SD-51). Extracted slides are not remake source until Q-27 is answered. No story was deleted: the attach path stays. New stories US-55–US-60 cover the TikTok route. US-55 records the design already written in `mvp-local.md`. US-56 is Blocked: `mvp-local.md` still treats Q-26 as open, the TikTok account is unnamed, and D-60 versus SD-49 still disagree on sign-in lifetime. [`product-definition.md`](../../02-product-definition/product-definition.md) records D-59 as the Q-26 risk answer and D-60 as sign-in only until quit. This index follows `mvp-local.md` until those two files agree. Done stories stay unchanged.
 
-Status of this index: **Draft** (2026-12-31). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together. Done stories are not rewritten when later scope is added; alignment uses a new story.
+Sources: [delivery plan](../delivery-plan.md) (milestones MS-0–MS-10, work items WB-01–WB-08, WB-10–WB-94, and WB-95–WB-100), [mvp-local.md](../../03-solution-design/mvp-local.md), [product-definition.md](../../02-product-definition/product-definition.md) (desktop MVP). Carousel remake stories US-42–US-44 and US-46 are MVP (D-36, SD-30, SD-43). US-45 video remake stays Next. Lessons are selected by default and sent to the matching generation step (D-37, SD-31). The operator can add approved patterns (FR-18) and can add, update, and remove lessons they created (D-47). Style-research stories US-47–US-54 are MVP (D-43, D-45, SD-35, Q-21). US-47 recorded the first SD-32 design. US-53 records the D-42 attach-pack revision as history. US-54 records the D-43 per-post prompt revision. US-51 and US-52 are the MS-0 style-research spike on the downloaded-post path. Approval mode is the default run (D-49). Default criteria use the D-50 explanations (SD-40). A run has no maximum post count (D-55, SD-44). An original script outside 2–20 slides is malformed (SD-45). A style-research run sits outside the eight carousel-job cap (SD-46). A failed research run can be retried or dropped (SD-47). TikTok collection stories US-55–US-60 are the second style-research route (D-56, SD-48–SD-51). US-55 recorded the 2027-01-01 design. US-56 and US-57 are the VAL-18 spike. Hand attach stays.
+
+Status of this index: **Draft** (2027-01-01). Each story is one file in this folder. Stories add no scope. If a story disagrees with the delivery plan or `mvp-local.md`, those documents win until both are updated together. Done stories are not rewritten when later scope is added; alignment uses a new story.
 
 **Assumption:** order numbers are the backlog for one engineer (DP-05 unresolved). MS-5 stays after MS-4. If ED-1 (studio keys) is blocked, start at US-07 once US-02 exists, and rejoin this order at US-04 when keys and fixtures arrive.
 
@@ -24,27 +26,27 @@ Status of this index: **Draft** (2026-12-31). Each story is one file in this fol
 
 Every coding prompt includes these by reference. They are Phase 1 rules.
 
-- Build the local carousel studio, including carousel remake (D-36, SD-30, SD-43), remake topic fill from a carousel style-prompt write (D-48, SD-38, NFR-01), style research from downloaded posts the operator attaches (D-43, D-45, SD-35, SD-40, SD-44), operator-managed criteria and lessons (D-46, D-47, FR-18), approval mode as the default run (D-49, SD-39), packaged-good catalog locks including packaged products outside hair-care (D-13, D-52, SD-42), any named product–character pair (D-06), story-assigned brand placement (D-51, SD-41), the original-brief 2–20 slide guard (SD-45), style-research dispatch outside the eight carousel-job cap (SD-46), and failed-run retry or drop (SD-47). Leave the hosted enhancement, Google sign-in, shared catalog, shared queue, video, video remake, visual checker, TikTok posting, and code signing out. Do not invent an answer for OD-33.
+- Build the local carousel studio, including carousel remake (D-36, SD-30, SD-43), remake topic fill from a carousel style-prompt write (D-48, SD-38, NFR-01), style research from downloaded posts the operator attaches (D-43, D-45, SD-35, SD-40, SD-44), clip still frames by Chromium (SD-51), operator-managed criteria and lessons (D-46, D-47, FR-18), approval mode as the default run (D-49, SD-39), packaged-good catalog locks including packaged products outside hair-care (D-13, D-52, SD-42), any named product–character pair (D-06), story-assigned brand placement (D-51, SD-41), the original-brief 2–20 slide guard (SD-45), style-research dispatch outside the eight carousel-job cap (SD-46), and failed-run retry or drop (SD-47). TikTok collection (D-56, SD-48–SD-50) is built only in US-56–US-60 after those stories’ gates close. Leave the hosted enhancement, Google sign-in, shared catalog, shared queue, video, video remake, visual checker, TikTok posting, Douyin or RedNote collection, and code signing out. Do not invent an answer for OD-33, OD-34, Q-26, Q-27, or the D-60 versus SD-49 sign-in lifetime.
 - The app opens no TCP port. `contextIsolation` stays on, `nodeIntegration` stays off, and the preload exposes only the operations named for that story.
 - User-facing copy is Vietnamese, from one UTF-8 resource file. Briefs accept Vietnamese text.
-- API keys, lock images, and image bytes never enter git, logs, or the renderer. The renderer sees `last4` only.
+- API keys, lock images, image bytes, and TikTok session values never enter git, logs, or the renderer. The renderer sees `last4` only. TikTok’s view has no preload bridge.
 - An open decision (OD-xx) named on the story is a gate. Record the answer as an SD entry in `mvp-local.md` before the code that depends on it merges.
 - Record a deviation from `mvp-local.md` in `docs/05-implementation/implementation-notes.md` when the story merges. Claim only behavior that tests have shown.
-- Automated tests use fake Anthropic and OpenAI responses. Style-research tests use fixture attached posts. Real paid calls happen only in VAL-03, VAL-04, VAL-06, VAL-16, VAL-17, and the acceptance runs.
+- Automated tests use fake Anthropic and OpenAI responses. Style-research tests use fixture attached posts. Extraction tests use saved fixture pages. Real paid calls happen only in VAL-03, VAL-04, VAL-06, VAL-16, VAL-17, and the acceptance runs. VAL-18 contacts TikTok only after its gates close, and only with the named account.
 - New MS-0 spike calls use a low-cost model to save spend: `claude-haiku-5-5` for language, and `gpt-image-2.6-sunburst` at `quality: low` only if an image plumbing check is required. Do not rerun the US-04 `quality: high` VAL-04 batch. App defaults stay SD-21 until US-06 records DP-03.
 - The MS-0 harness is throwaway. The app build must not import or package `spikes/ms0/` (**proposal** path from the delivery plan).
 
 ## Status counts
 
-Counted from the story files on 2026-12-31.
+Counted from the story files on 2027-01-01.
 
 | Status | Count | Graph class |
 | --- | --- | --- |
-| Not started | 31 | `notStarted` |
+| Not started | 35 | `notStarted` |
 | Ready | 7 | `ready` |
 | In progress | 0 | `inProgress` |
-| Blocked | 1 | `blocked` |
-| Done | 15 | `done` |
+| Blocked | 2 | `blocked` |
+| Done | 16 | `done` |
 
 ## Ordered backlog
 
@@ -90,8 +92,8 @@ Counted from the story files on 2026-12-31.
 | 38 | [US-34](US-34-update-without-losing-a-checkpoint-or-a-pending-job.md) | Update without losing a checkpoint or a pending job | MS-6 | Not started | Required | US-33, US-26 |
 | 39 | [US-37](US-37-delete-a-finished-local-job.md) | Delete a finished local job | MS-6 | Not started | Required | US-22 |
 | 40 | [US-39](US-39-read-local-metrics-from-tables-and-meta-json.md) | Read local metrics from tables and `meta.json` | MS-7 | Not started | Required | US-20, US-22 |
-| 41 | [US-40](US-40-security-pass-on-the-release-build.md) | Security pass on the release build | MS-7 | Not started | None unless the pass finds a defect | US-12, US-13, US-10, US-49 |
-| 42 | [US-38](US-38-operator-acceptance-on-both-computers.md) | Operator acceptance on both computers | MS-7 | Not started | None | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37, US-46, US-50 |
+| 41 | [US-40](US-40-security-pass-on-the-release-build.md) | Security pass on the release build | MS-7 | Not started | None unless the pass finds a defect | US-12, US-13, US-10, US-49, US-60 |
+| 42 | [US-38](US-38-operator-acceptance-on-both-computers.md) | Operator acceptance on both computers | MS-7 | Not started | None | US-22, US-23, US-24, US-25, US-26, US-27, US-28, US-31, US-32, US-34, US-35, US-36, US-37, US-46, US-50, US-60 |
 | 43 | [US-41](US-41-sign-off-documents-and-v1-0-0.md) | Sign-off documents and `v1.0.0` | MS-7 | Not started | None | US-38, US-39, US-40 |
 | 44 | [US-42](US-42-record-the-remake-design.md) | Record the remake design | MS-8 | Done | None | — |
 | 45 | [US-43](US-43-attach-source-media-to-a-remake-brief.md) | Attach source media to a remake brief | MS-8 | Not started | Required | US-42, US-17 |
@@ -104,8 +106,14 @@ Counted from the story files on 2026-12-31.
 | 52 | [US-50](US-50-select-a-post-style-on-a-brief.md) | Select a post style on a brief | MS-9 | Not started | Required | US-49, US-17 |
 | 53 | [US-53](US-53-record-the-attach-pack-style-research-design.md) | Record the attach-pack style-research design | MS-9 | Done | None | US-47 |
 | 54 | [US-54](US-54-record-the-per-post-style-prompt-design.md) | Record the per-post style-prompt design | MS-9 | Done | None | US-53 |
+| 55 | [US-55](US-55-record-the-tiktok-research-window-design.md) | Record the TikTok research-window design | MS-10 | Done | None | — |
+| 56 | [US-56](US-56-tiktok-collection-spike.md) | TikTok collection spike | MS-10 | Blocked | Required, throwaway | US-55, US-02 |
+| 57 | [US-57](US-57-record-the-tiktok-collection-spike.md) | Record the TikTok collection spike | MS-10 | Not started | None | US-56 |
+| 58 | [US-58](US-58-open-tiktok-and-keep-the-sign-in.md) | Open TikTok and keep the sign-in | MS-10 | Not started | Required | US-57, US-12, US-11 |
+| 59 | [US-59](US-59-add-posts-to-the-research-list.md) | Add posts to the research list | MS-10 | Not started | Required | US-58, US-48 |
+| 60 | [US-60](US-60-extract-listed-tiktok-posts.md) | Extract listed TikTok posts | MS-10 | Not started | Required | US-59, US-49, US-13 |
 
-US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the downloaded-post prompt write is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, D-53, D-54, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25 in [`next-phase.md`](../../02-product-definition/next-phase.md). Q-20 is closed as D-54. US-47–US-54 are the style-research stories for the MVP (D-43, D-45, D-50, D-55). US-47 is Done: SD-32 is in `mvp-local.md` as history. US-53 is Done: D-42 and SD-33 recorded the attach-pack path as history. US-54 is Done: D-43 recorded one style prompt per kept post. US-51 is Ready on the D-45 downloaded-post path, including D-50 explanations and a four-post run. US-48 waits on US-16, US-18, and US-52 so the run can appear on **Hàng đợi**. US-49 waits on US-52 and on app VAL-17. US-49 also stops at OD-33 before drop or retry of a research run that is still writing or waiting. US-38 now waits for US-46 and US-50. US-40 waits for US-49 so the preload review includes style-research operations.
+US-05 is order 4 and US-04 is order 5 because the image batch needs fixtures. US-51 is order 6 so the downloaded-post prompt write is spiked while US-06 waits on operator review. US-18 and US-20 sit before US-17 so submit, state, and usage land as one generate path. US-31 sits after US-23 and US-24 because composing a lesson needs stored commands. With two engineers (DP-05), US-29 and US-30 may start once US-17 and US-15 are done, and US-31 waits for US-24. US-42–US-44 and US-46 are the carousel remake stories for the MVP (D-36, D-53, D-54, MS-8). US-42 is Done: SD-30 is in `mvp-local.md`. US-44 waits on OD-29 / VAL-16. US-45 video remake stays Next and waits for FR-20–FR-25 in [`next-phase.md`](../../02-product-definition/next-phase.md). Q-20 is closed as D-54. US-47–US-54 are the style-research stories for the MVP (D-43, D-45, D-50, D-55). US-47 is Done: SD-32 is in `mvp-local.md` as history. US-53 is Done: D-42 and SD-33 recorded the attach-pack path as history. US-54 is Done: D-43 recorded one style prompt per kept post. US-51 is Ready on the D-45 downloaded-post path, including D-50 explanations and a four-post run. US-48 waits on US-16, US-18, and US-52 so the run can appear on **Hàng đợi**. US-49 waits on US-52 and on app VAL-17. US-49 also stops at OD-33 before drop or retry of a research run that is still writing or waiting. US-55–US-60 are the TikTok collection stories (D-56, MS-10). US-55 is Done: SD-48–SD-51 are in `mvp-local.md`. US-56 is Blocked on Q-26 as `mvp-local.md` still records it, on the unnamed TikTok account, and on D-60 versus SD-49. US-58 waits on US-57, OD-34, and the FR-65 lifetime then recorded in `mvp-local.md`. US-59 waits on US-48 so the research screen exists. US-60 waits on US-49 so a finished extract can continue into prompt write. US-38 now waits for US-46, US-50, and US-60. US-40 waits for US-49 and US-60 so the preload review includes style-research and TikTok operations.
 
 ## Dependency graph
 
@@ -186,12 +194,21 @@ flowchart TD
     US49["US-49 Store post style prompts · Not started"]
     US50["US-50 Select post style · Not started"]
   end
+  subgraph ms10 [MS-10]
+    US55["US-55 TikTok design · Done"]
+    US56["US-56 TikTok spike · Blocked"]
+    US57["US-57 Record TikTok spike · Not started"]
+    US58["US-58 Open TikTok · Not started"]
+    US59["US-59 Research list · Not started"]
+    US60["US-60 Extract posts · Not started"]
+  end
   subgraph nextVideoRemake [Next]
     US45["US-45 Video remake · Not started"]
   end
 
   US02 --> US03
   US02 --> US05
+  US02 --> US56
   US01 --> US04
   US02 --> US04
   US03 --> US04
@@ -273,6 +290,9 @@ flowchart TD
   US13 --> US40
   US10 --> US40
   US49 --> US40
+  US49 --> US60
+  US13 --> US60
+  US60 --> US40
   US22 --> US38
   US23 --> US38
   US24 --> US38
@@ -303,6 +323,7 @@ flowchart TD
   US49 --> US50
   US17 --> US50
   US50 --> US38
+  US60 --> US38
   US39 --> US41
   US40 --> US41
   US38 --> US41
@@ -316,10 +337,19 @@ flowchart TD
   US44 --> US46
   US22 --> US46
 
-  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41,US43,US44,US45,US46,US48,US49,US50,US52 notStarted
+  US55 --> US56
+  US56 --> US57
+  US57 --> US58
+  US12 --> US58
+  US11 --> US58
+  US58 --> US59
+  US48 --> US59
+  US59 --> US60
+
+  class US16,US17,US19,US21,US22,US23,US24,US25,US26,US27,US28,US29,US30,US32,US31,US36,US35,US34,US37,US39,US40,US38,US41,US43,US44,US45,US46,US48,US49,US50,US52,US57,US58,US59,US60 notStarted
   class US06,US14,US15,US18,US20,US33,US51 ready
-  class US13 blocked
-  class US01,US02,US03,US04,US05,US07,US08,US09,US10,US11,US12,US42,US47,US53,US54 done
+  class US13,US56 blocked
+  class US01,US02,US03,US04,US05,US07,US08,US09,US10,US11,US12,US42,US47,US53,US54,US55 done
 
   classDef notStarted fill:#f4f4f5,stroke:#52525b,color:#18181b
   classDef ready fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
@@ -328,12 +358,12 @@ flowchart TD
   classDef done fill:#dcfce7,stroke:#15803d,color:#14532d
 ```
 
-Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 → US-27, then US-34 → US-38 → US-41. US-07 → US-12 → US-13 joins that path at US-17. US-51 → US-52 joins the research path at US-48 and does not block MS-3. US-29 → US-30 may run beside US-23 → US-27 when DP-05 assigns a second engineer. US-31 still waits on US-24.
+Critical path through stories: US-01 → US-04 → US-06 → US-19 → US-25 → US-27, then US-34 → US-38 → US-41. US-07 → US-12 → US-13 joins that path at US-17. US-51 → US-52 joins the research path at US-48 and does not block MS-3. US-56 → US-60 joins acceptance at US-38 after the TikTok gates close, and does not block MS-3 or the attach path. US-29 → US-30 may run beside US-23 → US-27 when DP-05 assigns a second engineer. US-31 still waits on US-24.
 
 ## Notes
 
 With one engineer, MS-5 follows MS-4. This index does not close delivery-plan stage exit. DP-05 and ED-1 remain the blockers named there. OD-28 is resolved as SD-27 (public repository, public update feed). OD-16 is resolved as SD-29 (marketing industry standard for mobile). DP-02 is resolved: macOS Apple silicon (M1, arm64), Windows x64, and Windows ARM64. The first story an engineer can write code for, once a remote exists, is US-02. The first story that spent provider money was US-04. The next paid MS-0 story is US-51, and it uses `claude-haiku-5-5`.
 
-Carousel remake is in the MVP (D-36, SD-30, SD-43). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-43 also fills the remake topic in Vietnamese when a style prompt was written from that carousel (D-48, NFR-01), waits at that filled topic in approval mode, accepts source slides from another channel (D-54), and has no rights-confirmation step (D-53). A remake follows the source count, not the original-brief 2–20 guard (SD-45). US-45 stays Next. Visual-style research from downloaded posts the operator attaches is in the MVP (D-43, D-45, SD-35). US-47 recorded the first design. US-53 recorded the attach-pack revision as history. US-54 recorded the per-post prompt revision. US-51 and US-52 spike the fixture downloaded-post path and the low-cost prompt write in MS-0, using D-50 explanations and a four-post run (D-55). US-48 attaches downloaded posts with no maximum count and lists the run on **Hàng đợi**. US-49 writes and stores one prompt per attached post, including D-50 default explanations, criteria adjustment, Vietnamese remake topic fill, approval waits, SD-46 dispatch, and SD-47 failed-run retry or drop. US-49 stops at OD-33 before drop or retry of a run that is still writing or waiting. US-50 selects a stored post style on a brief. US-15 and US-16 require packaged-good pack shot, label, and size (D-52) and allow a packaged product that is not hair-care (D-13). US-17 allows any named pair (D-06). US-19 uses the original-brief 2–20 guard (SD-45). US-19 and US-21 place the featured product and character on the slides the story assigns them to (D-51). US-19 waits for default script approval. US-23 adds send-back and automatic mode. US-27 counts eight carousel jobs; a style-research run sits outside that cap (SD-46). US-29 includes pattern add (FR-18) and lesson add, update, and remove.
+Carousel remake is in the MVP (D-36, SD-30, SD-43). US-32 still carries only a pattern note and a source link on an original brief. US-42 recorded the remake design. US-43, US-44, and US-46 implement carousel remake without changing Done stories. US-43 also fills the remake topic in Vietnamese when a style prompt was written from that carousel (D-48, NFR-01), waits at that filled topic in approval mode, accepts source slides from another channel (D-54), and has no rights-confirmation step (D-53). Extracted style-research slides are not remake source until Q-27 is answered. A remake follows the source count, not the original-brief 2–20 guard (SD-45). US-45 stays Next. Visual-style research from downloaded posts the operator attaches is in the MVP (D-43, D-45, SD-35). US-47 recorded the first design. US-53 recorded the attach-pack revision as history. US-54 recorded the per-post prompt revision. US-51 and US-52 spike the fixture downloaded-post path and the low-cost prompt write in MS-0, using D-50 explanations and a four-post run (D-55). US-48 attaches downloaded posts with no maximum count and lists the run on **Hàng đợi**. US-49 writes and stores one prompt per attached post, including D-50 default explanations, criteria adjustment, Vietnamese remake topic fill, Chromium still frames (SD-51), approval waits, SD-46 dispatch, and SD-47 failed-run retry or drop. US-49 stops at OD-33 before drop or retry of a run that is still writing or waiting. US-50 selects a stored post style on a brief. TikTok collection is the second style-research route (D-56, SD-48–SD-51). US-55 recorded that design. US-56 and US-57 spike VAL-18 after the Q-26, account, and sign-in-lifetime gates close. US-58 opens TikTok in an isolated window. US-59 adds listed posts. US-60 extracts those posts into a style-research run. Hand attach stays. US-15 and US-16 require packaged-good pack shot, label, and size (D-52) and allow a packaged product that is not hair-care (D-13). US-17 allows any named pair (D-06). US-19 uses the original-brief 2–20 guard (SD-45). US-19 and US-21 place the featured product and character on the slides the story assigns them to (D-51). US-19 waits for default script approval. US-23 adds send-back and automatic mode. US-27 counts eight carousel jobs; a style-research run sits outside that cap (SD-46). US-29 includes pattern add (FR-18) and lesson add, update, and remove.
 
-US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` are still absent. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Ready: US-01, US-02, US-47, US-53, and US-54 are Done. US-51 must run the D-45 downloaded-post path, not the old channel-pack path. The spike uses the D-50 default explanations and does not reject a four-post run (D-55). US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13 and US-49 are not Done. US-52 stays Not started because US-51 is not Done. US-48 stays Not started because US-16, US-18, and US-52 are not Done. US-53 is Done: D-42 and SD-33 are recorded. US-54 is Done: D-43 and SD-34 are recorded.
+US-03 is Done: `prompts/carousel/script.vi.md` and `config/model-config.v1.json` exist; the operator accepted v1 as ok for now on 2026-12-23. US-01, US-02, US-05, US-07, US-08, US-11, US-10, US-09, and US-12 are Done. QE round 1 passed US-05 (verdict PASS, 17 criteria passed, 2 unverifiable, 0 defects). The two unverifiable criteria are operator lock photographs in `spikes/ms0/locks/` (ED-2) and CI green on macOS and Windows. US-04 is Done (2026-12-24): QE round 3 reported PASS (18 criteria, 0 defects, 1 unverifiable: CI green on macOS and Windows). Harness code merged in PR #6 (`8de408c`) and the follow-up in PR #7 (`88e986a`). Live VAL-03 wrote 20 script JSON files and live VAL-04 wrote 72 `1080x1920` JPEGs and 9 contact sheets. On 2026-12-29 those default-model artifacts are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/` and `spikes/ms0/locks/` are still absent. US-04 command wall clock is in [iteration-report.md](../../08-measurement-iteration/iteration-report.md). US-06 is Ready: operator review uses the sample-execution contact sheets and does not rerun the high-quality image batch. US-51 is Ready: US-01, US-02, US-47, US-53, and US-54 are Done. US-51 must run the D-45 downloaded-post path, not the old channel-pack path. The spike uses the D-50 default explanations and does not reject a four-post run (D-55). US-01 keys are configured via `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` environment variables (console details and shared-key confirmation for OD-15 remain to be recorded in validation notes). US-07 does not build or publish installers. QE round 3 passed US-12 (verdict PASS, 14 criteria passed, 2 unverifiable, 0 defects). US-14 is Ready: US-08, US-11, and US-03 are Done and its gate is closed. US-15 is Ready on US-08 and US-11. US-18 and US-20 are Ready on US-08. US-33 is Ready: US-12 is Done and its gate is closed. US-13 stays Blocked: US-12 is Done, and OD-15 is still open. US-16 stays Not started because US-15 is not Done. US-28 stays Not started because US-18 is not Done. US-29 stays Not started because US-15 is not Done. US-36 stays Not started because US-33 is not Done. US-40 stays Not started because US-13, US-49, and US-60 are not Done. US-52 stays Not started because US-51 is not Done. US-48 stays Not started because US-16, US-18, and US-52 are not Done. US-53 is Done: D-42 and SD-33 are recorded. US-54 is Done: D-43 and SD-34 are recorded. US-55 is Done: SD-48–SD-51 are recorded. US-56 is Blocked: US-55 and US-02 are Done, and Q-26 as `mvp-local.md` still records it, the unnamed TikTok account, and D-60 versus SD-49 still stop the spike. US-57 stays Not started because US-56 is not Done. US-58 stays Not started because US-57 is not Done. US-59 stays Not started because US-58 and US-48 are not Done. US-60 stays Not started because US-59, US-49, and US-13 are not Done. US-38 stays Not started because US-60 is not Done, unless `mvp-local.md` later drops the TikTok route.

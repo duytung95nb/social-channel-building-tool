@@ -20,7 +20,7 @@ As the product owner, I want the MS-0 style-research spike written down, so MS-9
 
 ## Done when
 
-`docs/06-validation/validation-report.md` records the US-51 harness result: the fixture attached posts used, one `claude-haiku-5-5` prompt write per attached post, whether each default criterion followed the D-50 explanation, and whether each default criterion landed in 200 to 300 words. Three attached posts record 3 prompt writes. Four attached posts record 4 prompt writes and are not rejected for post count (D-55). A run with no attached post records no prompt write. A URL alone attaches no post. A failed prompt write is a recorded fail, not a silent skip. App VAL-17, including brief selection, queue listing, SD-46 dispatch, and SD-47 failed-run retry or drop, stays MS-9 work. The SD-21 app defaults are unchanged by this spike model. OD-30 stays resolved as SD-35.
+`docs/06-validation/validation-report.md` records the US-51 harness result: the fixture attached posts used, one `claude-haiku-5-5` prompt write per attached post, whether each default criterion followed the D-50 explanation, and whether each default criterion landed in 200 to 300 words. Three attached posts record 3 prompt writes. Four attached posts record 4 prompt writes and are not rejected for post count (D-55). A run with no attached post records no prompt write. A URL alone attaches no post. A failed prompt write is a recorded fail, not a silent skip. App VAL-17, including brief selection, queue listing, SD-46 dispatch, and SD-47 failed-run retry or drop, stays MS-9 work. VAL-18 stays MS-10 work and is not this write-up. The SD-21 app defaults are unchanged by this spike model. OD-30 stays resolved as SD-35 for the attach route.
 
 ## Coding prompt
 
