@@ -1,0 +1,14 @@
+# Partial overlay of the skill crew/roster.yaml. Roles are optional.
+# Only model may be set. session, writes, report, and card stay on the skill roster.
+
+crew:
+  swe:
+    model: grok-4.7-high
+  qe:
+    model: grok-4.7-high
+  pr:
+    model: grok-4.7-low
+  ci:
+    model: grok-4.7-low
+  learn:
+    model: grok-4.7-high
