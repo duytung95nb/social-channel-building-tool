@@ -20,7 +20,7 @@ As an operator, I want a killed app, a closed lid, or a wake to continue from th
 
 ## Done when
 
-Launch and `powerMonitor` `resume` sweep unfinished generate, render, regenerate, and—per the OD-20 entry—pending or partial filing. `suspend` stops new paid dispatch. `powerSaveBlocker` (`prevent-app-suspension`) is held only while a run is active. The OD-14 rule for a lost response is the one already recorded. VAL-10: kill after the first slide file and its row exist; restart does not request that slide. VAL-14 is observed on both systems when test machines are available. Tests kill the pipeline at each checkpoint against the fake provider.
+Launch and `powerMonitor` `resume` sweep unfinished generate, render, regenerate, and—per the OD-20 entry—pending or partial filing. `suspend` stops new paid dispatch. `powerSaveBlocker` (`prevent-app-suspension`) is held only while a run is active. Style-research prompt-write resume is US-49. The OD-14 rule for a lost response is the one already recorded. VAL-10: kill after the first slide file and its row exist; restart does not request that slide. VAL-14 is observed on both systems when test machines are available. Tests kill the pipeline at each checkpoint against the fake provider.
 
 ## Coding prompt
 

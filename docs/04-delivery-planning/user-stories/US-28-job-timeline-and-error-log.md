@@ -20,7 +20,7 @@ As an operator, I want the job to show its runs and actions beside the matching 
 
 ## Done when
 
-The job page lists `runs[]`, `actions[]`, and matching `errorLogs`. **Nhật ký lỗi** filters by `jobId`, phase, and component. `openLogsFolder` opens `<userData>/logs/`. The view shows the sanitized message only. Strings are Vietnamese.
+The job page lists `runs[]`, `actions[]`, and matching `errorLogs`. **Nhật ký lỗi** filters by `jobId`, phase, and component. `openLogsFolder` opens `<userData>/logs/`. The view shows the sanitized message only. Strings are Vietnamese. Style-research errors use phase `style-research` when US-49 lands.
 
 ## Coding prompt
 

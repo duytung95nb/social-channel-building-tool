@@ -20,7 +20,7 @@ As an operator, I want to add, update, remove, archive, and pin my own patterns 
 
 ## Done when
 
-Pattern fields are hook, story shape, visual style, product moment, and optional source link. Lesson fields are note, reason, and required step (`prompt` or `output`). The note can record what was done correctly for that step. A save with no step is rejected. The operator can add, update, and remove lessons they created. A removed lesson is absent from later default briefs. Jobs already briefed keep the lesson snapshot they captured. No image upload exists on either. `pinRecord` allows at most 3 pins per table. Edit uses `expectedRevision` and `recordRevisions`. Archive works. A send-back or accept does not create a lesson. Tests: the fourth pin is rejected, a missing step is rejected, a removed lesson is absent from a later default brief, and no upload control exists.
+The operator can add an approved creative pattern (FR-18). Pattern fields are hook, story shape, visual style, product moment, and optional source link. Lesson fields are note, reason, and required step (`prompt` or `output`). The note can record what was done correctly for that step. A save with no step is rejected. The operator can add, update, and remove lessons they created. A removed lesson is absent from later default briefs. Jobs already briefed keep the lesson snapshot they captured. No image upload exists on either. `pinRecord` allows at most 3 pins per table. Edit uses `expectedRevision` and `recordRevisions`. Archive works. A send-back or accept does not create a lesson. Tests: the fourth pin is rejected, a missing step is rejected, a removed lesson is absent from a later default brief, and no upload control exists.
 
 ## Coding prompt
 

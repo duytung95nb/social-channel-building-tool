@@ -10,7 +10,7 @@
 | Work | WB-20 |
 | Coding | Required |
 | Depends on | US-12 |
-| Blocks | US-17 |
+| Blocks | US-17, US-49 |
 | Gate | OD-15. The design does not yet say how a React form can submit a key without the raw value lingering in the renderer. Implement the SD entry. Do not pick a technique in the pull request. |
 | Traces | FR-46, SD-12, SD-26, AC-13, NG13, VAL-11 |
 
@@ -20,7 +20,7 @@ As an operator on a fresh install, I want to enter the studio Anthropic key and 
 
 ## Done when
 
-`setCredential` verifies with a cheap provider read, requires `safeStorage.isEncryptionAvailable()`, writes `credentials.enc` with owner-only permissions, and stores `last4`, fingerprint, `verifiedAt`, and `status` in SQLite. `credential` returns `configured`, `last4`, `verifiedAt`, and `status` only. `deleteCredential` removes the blob and the metadata. There is no plaintext fallback. Missing either key shows a banner and disables **Brief mới**. VAL-11's key checks pass on the packaged app: no plaintext key in `studio.sqlite` or `credentials.enc`, bridge returns `last4` only. Tests: encryption unavailable refuses the write; a 401 marks `status = invalid`.
+`setCredential` verifies with a cheap provider read, requires `safeStorage.isEncryptionAvailable()`, writes `credentials.enc` with owner-only permissions, and stores `last4`, fingerprint, `verifiedAt`, and `status` in SQLite. `credential` returns `configured`, `last4`, `verifiedAt`, and `status` only. `deleteCredential` removes the blob and the metadata. There is no plaintext fallback. Missing either key shows a banner and disables **Brief mới**. Style-research attach can still happen later; a style-research prompt write waits until both keys are present (FR-46). That prompt-write block is US-49. VAL-11's key checks pass on the packaged app: no plaintext key in `studio.sqlite` or `credentials.enc`, bridge returns `last4` only. Tests: encryption unavailable refuses the write; a 401 marks `status = invalid`.
 
 ## Coding prompt
 

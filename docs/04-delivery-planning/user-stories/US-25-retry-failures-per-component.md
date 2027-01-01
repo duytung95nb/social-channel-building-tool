@@ -20,7 +20,7 @@ As an operator, I want a failed script or slide to retry on its own up to three 
 
 ## Done when
 
-The SD entry for OD-19 is implemented. Classification: 429, 5xx, and timeout retry with backoff and jitter; 401, 403, and policy refusal do not auto-retry. Cap is 3 per component. The component shows `Thử lại x/3`. Exhaustion or a non-retryable error sets **Failed** and a manual **Thử lại** on that component, plus **Thử lại tất cả mục lỗi**. `retryJob` and `retryOutput` exist. Finished slides stay visible. A filing error uses US-22's **Thử lưu lại** rather than moving the job off **Accepted**. Tests use scripted 429, 5xx, 401, timeout, and a double-click conflict. VAL-15's retry UI and log parts are recorded when this story and US-28 are both done.
+The SD entry for OD-19 is implemented. Classification: 429, 5xx, and timeout retry with backoff and jitter; 401, 403, and policy refusal do not auto-retry. Cap is 3 per carousel component. The component shows `Thử lại x/3`. Exhaustion or a non-retryable error sets **Failed** and a manual **Thử lại** on that component, plus **Thử lại tất cả mục lỗi**. `retryJob` and `retryOutput` exist. Finished slides stay visible. A filing error uses US-22's **Thử lưu lại** rather than moving the job off **Accepted**. Style-research failed-run retry and drop are US-49 (SD-47). Tests use scripted 429, 5xx, 401, timeout, and a double-click conflict. VAL-15's retry UI and log parts are recorded when this story and US-28 are both done.
 
 ## Coding prompt
 
@@ -30,7 +30,7 @@ Read the failure table, SD-20, and OD-19 in mvp-local.md.
 
 Stop until OD-19 is an SD entry, including one-of-two slides retried, regeneration entered from Failed, and a drop while other slides are in flight. Implement that entry.
 
-Classify errors. Auto-retry 429, 5xx, and timeout up to 3 per script, rewrite-prompts, each slide, and file, with jittered backoff. Do not auto-retry 401, 403, or policy refusal. Show Thử lại x/3 on the component. Then Failed with a manual retry for that component. Finished slide files are not requested again. Tests inject fake 429, 5xx, 401, timeout, and a stale version. Log each failure through US-10.
+Classify errors. Auto-retry 429, 5xx, and timeout up to 3 per script, rewrite-prompts, each slide, and file, with jittered backoff. Do not auto-retry 401, 403, or policy refusal. Show Thử lại x/3 on the component. Then Failed with a manual retry for that component. Finished slide files are not requested again. Leave style-research failed-run retry and drop to US-49. Tests inject fake 429, 5xx, 401, timeout, and a stale version. Log each failure through US-10.
 ```
 
 ## Coding plan
