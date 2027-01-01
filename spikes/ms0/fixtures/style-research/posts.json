@@ -1,0 +1,36 @@
+{
+  "posts": [
+    {
+      "id": "clip-phone-pour",
+      "kind": "clip",
+      "caption": "Morning pour of the repair serum, phone held at chest height.",
+      "frames": ["clip-phone-pour-01.jpg", "clip-phone-pour-02.jpg"]
+    },
+    {
+      "id": "carousel-label-steps",
+      "kind": "carousel",
+      "caption": "Three stills: pack, open cap, apply to hair.",
+      "frames": [
+        "carousel-label-steps-01.jpg",
+        "carousel-label-steps-02.jpg",
+        "carousel-label-steps-03.jpg"
+      ]
+    },
+    {
+      "id": "clip-product-only",
+      "kind": "clip",
+      "caption": "Locked-off product shot on a bathroom shelf. No person appears.",
+      "frames": ["clip-product-only-01.jpg"]
+    },
+    {
+      "id": "carousel-sunscreen-routine",
+      "kind": "carousel",
+      "caption": "Sunscreen pack, squeeze onto fingers, blend on cheek.",
+      "frames": [
+        "carousel-sunscreen-routine-01.jpg",
+        "carousel-sunscreen-routine-02.jpg",
+        "carousel-sunscreen-routine-03.jpg"
+      ]
+    }
+  ]
+}
