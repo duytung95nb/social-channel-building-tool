@@ -158,6 +158,8 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     'createUpload',
     'createRecord',
     'updateRecord',
+    'records',
+    'revisions',
   ])
   expect(payload.hasIpcRenderer).toBe(false)
   expect(payload.hasRequire).toBe(false)

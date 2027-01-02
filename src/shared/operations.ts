@@ -19,6 +19,8 @@ export const operationNames = [
   'createUpload',
   'createRecord',
   'updateRecord',
+  'records',
+  'revisions',
 ] as const
 
 export type OperationName = (typeof operationNames)[number]
@@ -181,6 +183,37 @@ export type UpdateRecordResult = {
   message?: string
 }
 
+export type RecordsParams = {
+  recordType: CatalogRecordType
+  includeArchived?: boolean
+}
+
+export type RecordsResult = {
+  ok: boolean
+  records?: CatalogRecord[]
+  message?: string
+}
+
+export type RevisionsParams = {
+  recordType: CatalogRecordType
+  recordId: string
+}
+
+export type RecordRevision = {
+  recordType: CatalogRecordType
+  recordId: string
+  revision: number
+  savedBy: string
+  savedAt: string
+  changes: unknown
+}
+
+export type RevisionsResult = {
+  ok: boolean
+  revisions?: RecordRevision[]
+  message?: string
+}
+
 export type OperationResults = {
   me: MeResult
   outputFolder: OutputFolderResult
@@ -193,6 +226,8 @@ export type OperationResults = {
   createUpload: CreateUploadResult
   createRecord: CreateRecordResult
   updateRecord: UpdateRecordResult
+  records: RecordsResult
+  revisions: RevisionsResult
 }
 
 export type StudioBridge = {
@@ -207,4 +242,6 @@ export type StudioBridge = {
   createUpload: (params: CreateUploadParams) => Promise<CreateUploadResult>
   createRecord: (params: CreateRecordParams) => Promise<CreateRecordResult>
   updateRecord: (params: UpdateRecordParams) => Promise<UpdateRecordResult>
+  records: (params: RecordsParams) => Promise<RecordsResult>
+  revisions: (params: RevisionsParams) => Promise<RevisionsResult>
 }

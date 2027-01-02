@@ -10,6 +10,7 @@ import type {
   OutputFolderResult,
   SettingsResult,
 } from '../../shared/operations'
+import { Library } from './Library'
 import './App.css'
 
 const emptyCredential: CredentialResult = {
@@ -181,6 +182,7 @@ export function App() {
   const [openaiDraft, setOpenaiDraft] = useState('')
   const [pending, setPending] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
+  const [showLibrary, setShowLibrary] = useState(false)
   const [modelDraft, setModelDraft] = useState<ModelConfig | null>(null)
   const [modelChoices, setModelChoices] = useState<ModelChoices | null>(null)
   const [modelMessage, setModelMessage] = useState<string | undefined>()
@@ -332,9 +334,15 @@ export function App() {
   ) : null
 
   return (
-    <main>
+    <main className={showLibrary && me?.profile ? 'wide' : undefined}>
       <h1>{title}</h1>
-      {showSettings && settings ? (
+      {showLibrary && me?.profile ? (
+        <Library
+          onBack={() => {
+            setShowLibrary(false)
+          }}
+        />
+      ) : showSettings && settings ? (
         <section>
           <h2>{t('settings.title')}</h2>
           <p>
@@ -435,6 +443,9 @@ export function App() {
               ) : null}
               <button type="button" disabled={!view?.briefEnabled}>
                 {t('credentials.briefNew')}
+              </button>
+              <button type="button" onClick={() => setShowLibrary(true)}>
+                {t('library.title')}
               </button>
               {credentialForm}
             </section>

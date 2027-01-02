@@ -7,6 +7,7 @@ export type FirstLaunchKey = keyof (typeof strings)['firstLaunch']
 export type SettingsKey = keyof (typeof strings)['settings']
 export type ModelSettingsKey = keyof (typeof strings)['modelSettings']
 export type CredentialsKey = keyof (typeof strings)['credentials']
+export type LibraryKey = keyof (typeof strings)['library']
 export type ErrorKey = keyof (typeof strings)['errors']
 
 export function t(
@@ -17,6 +18,7 @@ export function t(
     | `settings.${SettingsKey}`
     | `modelSettings.${ModelSettingsKey}`
     | `credentials.${CredentialsKey}`
+    | `library.${LibraryKey}`
     | `errors.${ErrorKey}`,
 ): string {
   const [section, subKey] = key.split('.') as [keyof typeof strings, string]

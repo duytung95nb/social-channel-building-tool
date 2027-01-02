@@ -18,6 +18,8 @@ import { updateModelSettingsFromArgs } from './model-settings'
 import {
   createRecordFromArgs,
   createUploadFromArgs,
+  listRecordsFromArgs,
+  listRevisionsFromArgs,
   updateRecordFromArgs,
 } from './catalog'
 import { publishVal11Probe } from './val11-probe'
@@ -131,6 +133,10 @@ function handleOperation(
       return createRecordFromArgs(args)
     case 'updateRecord':
       return updateRecordFromArgs(args)
+    case 'records':
+      return listRecordsFromArgs(args)
+    case 'revisions':
+      return listRevisionsFromArgs(args)
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)

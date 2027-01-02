@@ -80,6 +80,8 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
       'createUpload',
       'createRecord',
       'updateRecord',
+      'records',
+      'revisions',
     ])
 
     const pids = child.pid ? descendantPids(child.pid) : []
