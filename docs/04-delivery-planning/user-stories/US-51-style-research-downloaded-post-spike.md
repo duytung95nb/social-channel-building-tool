@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-51 |
 | Order | 6 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-07 |
