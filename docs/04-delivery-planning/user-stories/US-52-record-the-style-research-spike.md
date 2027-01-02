@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-52 |
 | Order | 8 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-08 |
