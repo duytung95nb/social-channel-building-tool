@@ -75,19 +75,40 @@ describe('per-step model settings', () => {
 
   it('writes the four fields on the profile and leaves an existing job row untouched', () => {
     createProfile('Trân')
-    getDb().exec(`
-      CREATE TABLE jobs (
-        id TEXT PRIMARY KEY,
-        models TEXT NOT NULL
-      )
-    `)
     const jobModels = JSON.stringify({
       script: 'claude-sonnet-5-5',
       rewritePrompts: 'claude-sonnet-5-5',
       image: 'gpt-image-2.6-sunburst',
       imageQuality: 'high',
     })
-    getDb().prepare('INSERT INTO jobs (id, models) VALUES (?, ?)').run('job-1', jobModels)
+    getDb()
+      .prepare(
+        `INSERT INTO jobs (
+           id, ownerId, format, state, version, idempotencyKey, acceptedAt, createdAt, updatedAt,
+           brief, snapshot, billing, promptTemplateVersion, models, script, slides, runs, actions, output
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .run(
+        'job-1',
+        'owner-1',
+        'carousel',
+        'briefed',
+        1,
+        'model-settings-job',
+        null,
+        '2027-01-02T00:00:00.000Z',
+        '2027-01-02T00:00:00.000Z',
+        '{}',
+        '{}',
+        '{}',
+        '',
+        jobModels,
+        '{}',
+        '[]',
+        '{}',
+        '[]',
+        '{}',
+      )
 
     const updated = updateModelSettings({
       script: 'claude-opus-5-5',

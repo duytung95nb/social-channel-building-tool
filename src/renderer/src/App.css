@@ -86,7 +86,8 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-.library {
+.library,
+.queue {
   max-width: none;
 }
 

@@ -22,6 +22,7 @@ import {
   listRevisionsFromArgs,
   updateRecordFromArgs,
 } from './catalog'
+import { listJobsFromArgs, readJobFromArgs, setJobProgressListener } from './jobs'
 import { publishVal11Probe } from './val11-probe'
 import {
   operationNames,
@@ -137,6 +138,10 @@ function handleOperation(
       return listRecordsFromArgs(args)
     case 'revisions':
       return listRevisionsFromArgs(args)
+    case 'jobs':
+      return listJobsFromArgs(args)
+    case 'job':
+      return readJobFromArgs(args)
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)
@@ -337,6 +342,11 @@ app.whenReady().then(() => {
 
   getDb() // Initialize and migrate database
   probeExistingProfile()
+  setJobProgressListener((event) => {
+    for (const win of BrowserWindow.getAllWindows()) {
+      win.webContents.send('job-progress', event)
+    }
+  })
   registerOperations()
   installContentSecurityPolicy()
   app.on('web-contents-created', (_event, contents) => {
