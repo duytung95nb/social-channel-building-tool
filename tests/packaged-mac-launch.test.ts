@@ -68,7 +68,15 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
       version: appVersion,
       sourceUrl: sourceUrlForVersion(appVersion),
     })
-    expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError', 'settings'])
+    expect(payload.bridgeKeys).toEqual([
+      'me',
+      'outputFolder',
+      'logRendererError',
+      'settings',
+      'setCredential',
+      'credential',
+      'deleteCredential',
+    ])
 
     const pids = child.pid ? descendantPids(child.pid) : []
     expect(pids.length).toBeGreaterThan(0)

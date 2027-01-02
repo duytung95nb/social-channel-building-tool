@@ -29,14 +29,14 @@ describe('Database', () => {
     }
   })
 
-  it('creates studio.sqlite and migrates to v2', () => {
+  it('creates studio.sqlite and migrates to v3', () => {
     const db = getDb()
     const dbPath = join(tempDir, 'studio.sqlite')
     expect(existsSync(dbPath), 'database file should exist').toBe(true)
 
     // Check schema_version
     const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(2)
+    expect(version.version).toBe(3)
 
     // Check profile table exists and has correct columns
     const columns = db.prepare('PRAGMA table_info(profile)').all() as any[]
@@ -56,6 +56,15 @@ describe('Database', () => {
     expect(logColumnNames).toContain('phase')
     expect(logColumnNames).toContain('component')
     expect(logColumnNames).toContain('message')
+
+    const credentialColumns = db.prepare('PRAGMA table_info(credentials)').all() as { name: string }[]
+    expect(credentialColumns.map((column) => column.name)).toEqual([
+      'provider',
+      'last4',
+      'fingerprint',
+      'verifiedAt',
+      'status',
+    ])
   })
 
   it('upgrades a version-1 database and keeps the profile row', () => {
@@ -79,7 +88,7 @@ describe('Database', () => {
 
     const db = getDb()
     const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(2)
+    expect(version.version).toBe(3)
 
     const profile = db.prepare('SELECT id FROM profile').get() as { id: string }
     expect(profile.id).toBe('profile-1')
@@ -106,7 +115,7 @@ describe('Database', () => {
     closeDb()
     const reopened = getDb()
     const again = reopened.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(again.version).toBe(2)
+    expect(again.version).toBe(3)
   })
 
   it('does not reapply v2 migration on second open', () => {
@@ -125,6 +134,50 @@ describe('Database', () => {
     expect(count.count).toBe(1)
 
     const version = db2.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(2)
+    expect(version.version).toBe(3)
+  })
+
+  it('upgrades a version-2 database and keeps the profile row', () => {
+    const dbPath = join(tempDir, 'studio.sqlite')
+    const seed = new Database(dbPath)
+    seed.exec(`
+      CREATE TABLE schema_version (version INTEGER PRIMARY KEY);
+      INSERT INTO schema_version (version) VALUES (2);
+      CREATE TABLE profile (
+        id TEXT PRIMARY KEY,
+        displayName TEXT NOT NULL,
+        outputFolder TEXT NOT NULL,
+        defaultStyleId TEXT NOT NULL,
+        modelConfig TEXT NOT NULL,
+        createdAt TEXT NOT NULL
+      );
+      INSERT INTO profile (id, displayName, outputFolder, defaultStyleId, modelConfig, createdAt)
+      VALUES ('profile-2', 'Test User', 'output/', '', '{}', '2026-12-17T00:00:00.000Z');
+      CREATE TABLE errorLogs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        at TEXT NOT NULL,
+        phase TEXT NOT NULL,
+        component TEXT NOT NULL,
+        jobId TEXT,
+        runId TEXT,
+        attempt INTEGER,
+        provider TEXT,
+        errorCode TEXT,
+        httpStatus INTEGER,
+        providerRequestId TEXT,
+        message TEXT NOT NULL,
+        detail TEXT,
+        retryable INTEGER
+      );
+    `)
+    seed.close()
+
+    const db = getDb()
+    const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
+    expect(version.version).toBe(3)
+    const profile = db.prepare('SELECT id FROM profile').get() as { id: string }
+    expect(profile.id).toBe('profile-2')
+    const columns = db.prepare('PRAGMA table_info(credentials)').all() as { name: string }[]
+    expect(columns.map((column) => column.name)).toContain('fingerprint')
   })
 })

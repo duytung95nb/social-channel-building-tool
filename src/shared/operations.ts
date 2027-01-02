@@ -1,4 +1,12 @@
-export const operationNames = ['me', 'outputFolder', 'logRendererError', 'settings'] as const
+export const operationNames = [
+  'me',
+  'outputFolder',
+  'logRendererError',
+  'settings',
+  'setCredential',
+  'credential',
+  'deleteCredential',
+] as const
 
 export type OperationName = (typeof operationNames)[number]
 
@@ -77,11 +85,39 @@ export type SettingsResult = {
   message?: string
 }
 
+export type CredentialProvider = 'anthropic' | 'openai'
+
+export type CredentialStatus = 'valid' | 'invalid'
+
+export type CredentialResult = {
+  configured: boolean
+  last4: string | null
+  verifiedAt: string | null
+  status: CredentialStatus | null
+  message?: string
+}
+
+export type SetCredentialParams = {
+  provider: CredentialProvider
+  key: string
+}
+
+export type CredentialParams = {
+  provider: CredentialProvider
+}
+
+export type DeleteCredentialParams = {
+  provider: CredentialProvider
+}
+
 export type OperationResults = {
   me: MeResult
   outputFolder: OutputFolderResult
   logRendererError: { success: true }
   settings: SettingsResult
+  setCredential: CredentialResult
+  credential: CredentialResult
+  deleteCredential: CredentialResult
 }
 
 export type StudioBridge = {
@@ -89,4 +125,7 @@ export type StudioBridge = {
   outputFolder: (params?: OutputFolderParams) => Promise<OutputFolderResult>
   logRendererError: (params: LogRendererErrorParams) => Promise<{ success: true }>
   settings: (params?: SettingsParams) => Promise<SettingsResult>
+  setCredential: (params: SetCredentialParams) => Promise<CredentialResult>
+  credential: (params: CredentialParams) => Promise<CredentialResult>
+  deleteCredential: (params: DeleteCredentialParams) => Promise<CredentialResult>
 }

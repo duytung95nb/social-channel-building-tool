@@ -10,6 +10,12 @@ import { probeExistingProfile, readMeFromArgs, readOutputFolderFromArgs } from '
 import { logError } from './logger'
 import { readSettingsFromArgs } from './settings'
 import {
+  deleteCredentialFromArgs,
+  readCredentialFromArgs,
+  setCredentialFromArgs,
+} from './credentials'
+import { publishVal11Probe } from './val11-probe'
+import {
   operationNames,
   type OperationName,
   type OperationResults,
@@ -105,6 +111,12 @@ function handleOperation(
     }
     case 'settings':
       return readSettingsFromArgs(args)
+    case 'setCredential':
+      return setCredentialFromArgs(args)
+    case 'credential':
+      return readCredentialFromArgs(args)
+    case 'deleteCredential':
+      return deleteCredentialFromArgs(args)
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)
@@ -198,6 +210,13 @@ function createWindow(devServer: URL | null): BrowserWindow {
   if (readyFile) {
     win.webContents.once('did-finish-load', () => {
       void publishReady(win, readyFile)
+    })
+  }
+
+  const val11File = process.env.CAROUSEL_STUDIO_VAL11_FILE
+  if (val11File) {
+    win.webContents.once('did-finish-load', () => {
+      void publishVal11Probe(win, val11File)
     })
   }
 
