@@ -15,6 +15,11 @@ import {
   setCredentialFromArgs,
 } from './credentials'
 import { updateModelSettingsFromArgs } from './model-settings'
+import {
+  createRecordFromArgs,
+  createUploadFromArgs,
+  updateRecordFromArgs,
+} from './catalog'
 import { publishVal11Probe } from './val11-probe'
 import {
   operationNames,
@@ -120,6 +125,12 @@ function handleOperation(
       return deleteCredentialFromArgs(args)
     case 'updateModelSettings':
       return updateModelSettingsFromArgs(args)
+    case 'createUpload':
+      return createUploadFromArgs(args)
+    case 'createRecord':
+      return createRecordFromArgs(args)
+    case 'updateRecord':
+      return updateRecordFromArgs(args)
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)
