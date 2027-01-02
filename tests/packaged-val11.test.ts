@@ -64,9 +64,12 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
       sqliteHasFixtureSecret?: boolean
       encHasFixtureSecret?: boolean
       bodyHasFixtureSecret?: boolean
-      anthropic?: { last4?: string; configured?: boolean }
-      openai?: { last4?: string; configured?: boolean }
+      anthropicFieldCleared?: boolean
+      openaiFieldCleared?: boolean
+      anthropic?: { last4?: string; configured?: boolean; status?: string }
+      openai?: { last4?: string; configured?: boolean; status?: string }
       anthropicKeys?: string[]
+      openaiKeys?: string[]
     }
     expect(payload.error).toBeUndefined()
     expect(payload.sqliteHasFixtureSecret, 'plaintext fixture secret found in studio.sqlite').toBe(
@@ -76,14 +79,19 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
       false,
     )
     expect(payload.bodyHasFixtureSecret, 'plaintext fixture secret found in the renderer').toBe(false)
+    expect(payload.anthropicFieldCleared).toBe(true)
+    expect(payload.openaiFieldCleared).toBe(true)
     expect(payload.anthropic).toMatchObject({
       configured: true,
       last4: anthropicSecret.slice(-4),
+      status: 'valid',
     })
     expect(payload.openai).toMatchObject({
       configured: true,
       last4: openaiSecret.slice(-4),
+      status: 'valid',
     })
     expect(payload.anthropicKeys).toEqual(['configured', 'last4', 'status', 'verifiedAt'])
+    expect(payload.openaiKeys).toEqual(['configured', 'last4', 'status', 'verifiedAt'])
   },
 )
