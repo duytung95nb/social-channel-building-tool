@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-29 |
 | Order | 31 |
-| Status | Not started |
+| Status | Ready |
 | Blocked by | — |
 | Milestone | MS-5 |
 | Work | WB-50 |
