@@ -5,13 +5,13 @@
 | ID | US-13 |
 | Order | 15 |
 | Status | Blocked |
-| Blocked by | OD-15 |
+| Blocked by | OD-15 key-entry path |
 | Milestone | MS-2 |
 | Work | WB-20 |
 | Coding | Required |
 | Depends on | US-12 |
 | Blocks | US-17, US-49, US-60 |
-| Gate | OD-15. The design does not yet say how a React form can submit a key without the raw value lingering in the renderer. Implement the SD entry. Do not pick a technique in the pull request. |
+| Gate | OD-15 key-entry path. SD-53 closed the shared-key demonstration half. The design still does not say how a React form can submit a key without the raw value lingering in the renderer. Implement the SD entry. Do not pick a technique in the pull request. |
 | Traces | FR-46, SD-12, SD-26, AC-13, NG13, VAL-11 |
 
 ## Story
@@ -28,7 +28,7 @@ As an operator on a fresh install, I want to enter the studio Anthropic key and 
 Apply the standing constraints in docs/04-delivery-planning/user-stories/README.md (US-13).
 Read SD-12, SD-26, the credential rows in mvp-local.md §4 and §5, and OD-15.
 
-Do not start until OD-15 is an SD entry. Implement that entry.
+Do not start until the OD-15 key-entry path is an SD entry. SD-53 already records that two offline profiles do not need to demonstrate the same studio keys. Implement the key-entry SD entry.
 
 Main process owns setCredential, credential, and deleteCredential. Verify the key with a cheap read, then encrypt with safeStorage into credentials.enc. If encryption is unavailable, refuse and log a sanitized error. Never write the key into SQLite or into a plaintext file. Renderer shows last4 and verification time. Disable Brief mới until both anthropic and openai credentials are configured and valid.
 

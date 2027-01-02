@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-06 |
 | Order | 7 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-0 |
 | Work | WB-06 |

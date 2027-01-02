@@ -1,6 +1,6 @@
 # Validation report
 
-Status: **Draft** (2026-12-17; US-51 harness result recorded 2027-01-02; US-52 write-up recorded 2027-01-02). Scope is milestone MS-1, the packaged walking skeleton, plus the MS-0 VAL-17 harness half from US-51 and the US-52 write-up of that harness. This report does not recommend `v1.0.0`. Stage 06 exit stays open until the later milestones record their journeys.
+Status: **Draft** (2026-12-17; US-51 harness result recorded 2027-01-02; US-52 write-up recorded 2027-01-02; US-06 VAL-03 and VAL-04 recorded 2027-01-02). Scope is milestone MS-1, the packaged walking skeleton, plus the MS-0 VAL-17 harness half from US-51 and the US-52 write-up of that harness, plus the MS-0 VAL-03 and VAL-04 write-up from US-06. This report does not recommend `v1.0.0`. Stage 06 exit stays open until the later milestones record their journeys.
 
 **Wording alignment (2026-12-30):** Language in this note follows the product-definition wording review. Role name **operator** stays.
 
@@ -8,7 +8,7 @@ Status: **Draft** (2026-12-17; US-51 harness result recorded 2027-01-02; US-52 w
 
 **Closed MVP product questions (D-50–D-55, 2026-12-30):** Later acceptance must check D-50 default criterion explanations, D-51 story-assigned brand placement (AC-02, M8), D-52 packaged-good catalog lock (AC-14), D-53 remake brief with no rights-confirmation step, D-54 remake source from another channel (AC-25, VAL-16), and D-55 a four-post style-research run (AC-28, VAL-17). The US-51 harness used the D-50 explanations and a four-post run. US-52 records whether those live replies followed the D-50 explanations. App checks for D-50–D-55, VAL-16, and app VAL-17 have not run. R1 stays no-go.
 
-Sources: [user stories](../04-delivery-planning/user-stories/README.md) US-07–US-12, US-51, and US-52, [delivery plan](../04-delivery-planning/delivery-plan.md) MS-1 gate, MS-0 VAL-17 harness, WB-08, and section 5, [mvp-local.md](../03-solution-design/mvp-local.md) VAL-11, VAL-17, VAL-18, SD-13, SD-35, SD-40, SD-44, and SD-51, [product-definition.md](../02-product-definition/product-definition.md) (desktop MVP) D-32, D-50, D-55, AC-04, and AC-28, [implementation notes](../05-implementation/implementation-notes.md).
+Sources: [user stories](../04-delivery-planning/user-stories/README.md) US-06–US-12, US-51, and US-52, [delivery plan](../04-delivery-planning/delivery-plan.md) MS-0 gate, MS-1 gate, MS-0 VAL-17 harness, WB-06, WB-08, DP-03, and section 5, [mvp-local.md](../03-solution-design/mvp-local.md) VAL-03, VAL-04, VAL-11, VAL-17, VAL-18, SD-13, SD-21, SD-22, SD-23, SD-29, SD-35, SD-40, SD-41, SD-44, SD-45, SD-51, SD-52, SD-53, and SD-54, [product-definition.md](../02-product-definition/product-definition.md) (desktop MVP) D-32, D-50, D-51, D-55, AC-04, AC-10, and AC-28, [implementation notes](../05-implementation/implementation-notes.md), tracked `spikes/ms0/sample-execution/output/`.
 
 Result words used below: **Pass**, **Fail**, **Not run**, **Inconclusive**. A passing automated test is evidence for the assertion it contains. It does not close a check that the test never exercised.
 
@@ -23,7 +23,7 @@ Result words used below: **Pass**, **Fail**, **Not run**, **Inconclusive**. A pa
 | Merge verification | `npm run typecheck` and `npm test` (`electron-vite build` then Vitest) both exited 0; 8 files, 32 tests passed, 2026-12-17 22:11 local. |
 | Prior evidence | `npm test` also passed 32 tests at `33a9516` on the same host on 2026-12-17 at 21:56 local; only documentation was uncommitted. |
 
-Out of this report: VAL-03, VAL-04, VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, VAL-15, the key half of VAL-11, app VAL-17, VAL-18, and MS-2 through MS-10 behavior. The US-51 harness result and the US-52 write-up below are the MS-0 half of VAL-17. They do not replace the MS-9 app run. VAL-18 stays MS-10.
+Out of this report: VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, VAL-15, the key half of VAL-11, app VAL-17, VAL-18, and MS-2 through MS-10 behavior. The US-06 write-up below records MS-0 VAL-03 and VAL-04 from the tracked sample-execution artifacts. MS-3 still reruns a VAL-03 subset through the app pipeline, and MS-7 still reruns VAL-04 on the release build. The US-51 harness result and the US-52 write-up below are the MS-0 half of VAL-17. They do not replace the MS-9 app run. VAL-18 stays MS-10.
 
 The MS-1 gate in the delivery plan is: both CI-built installers open on test machines, a port check shows no listener, and output-folder failure shows the D-32 message.
 
@@ -39,19 +39,21 @@ The MS-1 gate in the delivery plan is: both CI-built installers open on test mac
 | Do CI-built unsigned installers for macOS arm64, Windows x64, and Windows ARM64 open on matching machines, show version and source in **Cài đặt**, listen on no port, and show the D-32 message? | No workflow, packager, or draft release exists. | US-12 |
 | Does the MS-0 downloaded-post harness attach fixture clips and carousels and write one `claude-haiku-5-5` style prompt per attached post? | US-51 QE round 3, a 2027-01-02 fixture-test re-run, and a 2027-01-02 live `npm run spike:style-research` on this checkout. App VAL-17 is not this check. | US-51 |
 | Does the MS-0 write-up record that harness result, including D-50 following, 200–300 words, three-post, four-post, empty, URL-only, and a recorded fail? | Read of gitignored `spikes/ms0/output/val-17/` after the 2027-01-02 live run, plus the US-51 tests for isolation and a recorded fail. App VAL-17 stays MS-9. VAL-18 stays MS-10. | US-52 |
+| Do 20 fixture briefs return valid script JSON on the first attempt or after one repair? | Read of tracked `spikes/ms0/sample-execution/output/val-03/` on 2027-01-02. Each `script.json` was parsed with the harness validator. The high-quality image batch was not rerun. | US-06 |
+| Do Trân and Trúc accept the 9 default-model contact sheets, judging pack and face with D-51? | Operator review of tracked `spikes/ms0/sample-execution/output/val-04/` contact sheets on 2027-01-02, plus latency and JPEG size from `summary.json`. | US-06 |
 
-No operator sat with the app for this report. Trân and Trúc have no MS-1 session recorded.
+No operator sat with the app for this report. Trân and Trúc have no MS-1 session recorded. On 2027-01-02 they accepted the nine MS-0 VAL-04 contact sheets.
 
 ### US-03 — Prompt template v1
 
-Status: **Pass** for MS-0 file acceptance. NFR-04 on live scripts is still VAL-03 / VAL-04.
+Status: **Pass** for MS-0 file acceptance. NFR-04 on the MS-0 VAL-04 sheets is recorded under US-06. App NFR-04 stays later.
 
 | Check | Expected | Result |
 | --- | --- | --- |
 | Prompt file | `prompts/carousel/script.vi.md` exists with `promptTemplateVersion: v1` | Pass on this Mac. Automated text checks in `tests/config/model-config.test.ts` found the SOP duty phrases (story about the topic, per-slide content and image, consistent character and style, TikTok safe-zone). Windows CI run 51371740580 failed that file on `222afd5` because the checkout used CRLF; see DEF-MS0-01. |
 | Slide count / JSON schema | The creative instruction does not set a product slide count and is not a JSON schema | Pass. The 2–20 guard stays US-04. |
 | Model config | Versioned file with SD-21 defaults a job can snapshot | Pass: `config/model-config.v1.json`. |
-| Operator confirmation | Template still requires those SOP duties | **Pass (2026-12-23).** The operator on this repository accepted v1 as ok for now. VAL-04 contact-sheet judgement by Trân and Trúc is a later check, not a reopen of this file story. |
+| Operator confirmation | Template still requires those SOP duties | **Pass (2026-12-23).** The operator on this repository accepted v1 as ok for now. VAL-04 contact-sheet judgement by Trân and Trúc is recorded under US-06 and does not reopen this file story. |
 
 ## 3. Requirements and acceptance-criteria results
 
@@ -67,6 +69,8 @@ Status: **Pass** for MS-0 file acceptance. NFR-04 on live scripts is still VAL-0
 | VAL-11 | Packaged app, no listener, no bundled key, no plaintext key, bridge returns `last4` only | Inconclusive | The port assertion passed on this Mac in dev-built Electron (V-US07-5). The launch test found no `credentials.enc`. The rest of the VAL-11 exit is the packaged app and US-13. |
 | VAL-17 harness, SD-35, SD-40, SD-44, SD-51, D-50, D-55 | MS-0 fixture attach and one low-cost prompt write per attached post | Pass for attach, isolation, still frames, word counts, and recorded fail. Fail for frame-faithful D-50 description on 6 of 7 live writes. | US-51 and US-52. App VAL-17, including store, brief selection, queue listing, Chromium still frames, SD-46, and SD-47, stays MS-9 and is Not run. VAL-18 stays MS-10. |
 | AC-28 | Attach downloaded posts, including three-post and four-post runs, and store one prompt per post | Not run | App AC-28 stays MS-9. The harness wrote 3 and 4 prompts; it did not store them in the studio or list a queue. |
+| VAL-03, AC-10 script half | 20 fixture briefs, including a non-hair-care product, with valid JSON on the first attempt or after one repair | Pass | US-06. 19 briefs validated on the first attempt. `17-hair-heat` used one repair and then wrote valid JSON. |
+| VAL-04, D-51 | Contact sheets on 3 products × 3 characters reviewed by Trân and Trúc, with latency and JPEG size | Pass | US-06. Trân and Trúc accepted the 9 sample-execution contact sheets on 2027-01-02. DP-03 keeps the SD-21 defaults. |
 
 ## 4. User and usability findings
 
@@ -75,6 +79,8 @@ No usability session was run. The launch test read the window title and body as 
 The D-32 copy “Không thể ghi vào thư mục đầu ra” is specified in Flow A of `mvp-local.md` and is absent from `vi.json`. There is no finding yet on whether that sentence is readable, because the probe screen does not exist.
 
 The US-51 harness has no operator screen. Trân and Trúc have no style-research session recorded. The US-52 write-up is an engineer read of harness files, not an operator judgement of those prompts.
+
+On 2027-01-02 Trân and Trúc accepted the nine VAL-04 contact sheets. Review used D-51: the featured product and character must match the brief on the slides the story places them on. A slide whose story beat does not feature them is not required to show them. Gitignored `spikes/ms0/locks/` was absent from this checkout, so this write-up does not re-compare the sheets to the original lock photographs. The operator judgement is the VAL-04 exit.
 
 ## 5. Functional, integration, and regression results
 
@@ -211,6 +217,32 @@ Live write latencies on 2027-01-02, in milliseconds: three-post `clip-phone-pour
 
 The MS-0 harness half of VAL-17 is recorded. Attach, one prompt per post, still frames, word counts, empty and URL-only runs, and a recorded fail hold. Frame-faithful D-50 description does not hold on 6 of 7 live writes against these generated fixtures. App VAL-17 stays MS-9. VAL-18 stays MS-10. This result does not close MS-9 or R1.
 
+### US-06 — Record the spike and lock defaults
+
+Story status in the backlog: Done. Work: WB-06. Coding: None. Depends on US-04, US-05, and operator review. This section is the MS-0 write-up. It reads tracked `spikes/ms0/sample-execution/output/`. It does not rerun the 72-slide `quality: high` batch. `config/model-config.v1.json` stays `claude-sonnet-5-5` for script and rewrite, and `gpt-image-2.6-sunburst` at `imageQuality` `high`.
+
+The SWE/QE loop was not started for US-06. Preflight refuses Coding `None`.
+
+On 2027-01-02 this checkout held 20 VAL-03 folders and 9 VAL-04 folders under that sample-execution path. Gitignored `spikes/ms0/output/` and gitignored `spikes/ms0/locks/` were absent. A scan of the sample-execution JSON files found no API key.
+
+VAL-03 used `claude-sonnet-5-5`. VAL-04 used `gpt-image-2.6-sunburst` at `quality: high`, request size `1152x2048`, output `1080x1920` JPEG. The nine VAL-04 briefs are `01-sop-hair` (Mai, shampoo, SOP hair wording), `02-non-hair-care` (Mai, sunscreen), `03-hair-shampoo-linh`, `04-hair-shampoo-ha`, `05-hair-serum-mai`, `06-hair-serum-linh`, `07-hair-serum-ha`, `08-sunscreen-linh`, and `09-sunscreen-ha`. That is 3 products × 3 characters.
+
+| Check | Expected | Result |
+| --- | --- | --- |
+| V-US06-1 | VAL-03 records 20 briefs with valid JSON on the first attempt or after one repair. | Pass. On 2027-01-02 all 20 `script.json` files parsed and passed the harness validator: non-empty `caption`, 2–20 slides, each slide with non-empty `text`, `visual`, and `imagePrompt`. Slide counts were 6–9. `02-non-hair-care` is the non-hair-care brief. `01-sop-hair` uses the SOP hair-topic wording. |
+| V-US06-2 | First-attempt or one-repair outcome is recorded per brief. | Pass. 19 briefs record `attempts` 1 and `repaired` false. `17-hair-heat` records `attempts` 2, `repaired` true, `latencyMs` 95,216, and then valid JSON. No brief needed a second repair. |
+| V-US06-3 | Per-call VAL-03 `latencyMs` is in the sample `run.json` files. Command wall clock is in `iteration-report.md`. | Pass. Sample `latencyMs` values, in milliseconds: `01-sop-hair` 33,893; `02-non-hair-care` 42,637; `03-hair-shampoo-linh` 46,393; `04-hair-shampoo-ha` 41,147; `05-hair-serum-mai` 40,229; `06-hair-serum-linh` 36,113; `07-hair-serum-ha` 40,376; `08-sunscreen-linh` 32,146; `09-sunscreen-ha` 29,268; `10-hair-routine-morning` 44,413; `11-hair-nang-toc` 42,580; `12-hair-longhair` 22,287; `13-hair-cham-soc-toc` 27,254; `14-sunscreen-reapply` 30,708; `15-sunscreen-office` 27,960; `16-hair-after-swim` 41,273; `17-hair-heat` 95,216; `18-sunscreen-cloudy` 25,248; `19-hair-scalp` 43,407; `20-hair-ends` 45,935. Command wall clock remains VAL-03 `npm run spike:script` 789,038 ms. |
+| V-US06-4 | VAL-04 writes 9 contact sheets and 72 `1080x1920` JPEGs. | Pass. Each of the 9 brief folders has `contact-sheet.jpg` and one JPEG per script slide. `summary.json` lists 72 slides, all `width` 1080 and `height` 1920. JPEG `byteSize` ranges from 82,175 to 268,447, mean 183,052. |
+| V-US06-5 | Several reused VAL-04 slides still show `latencyMs` 0. | Pass. 21 slides record `latencyMs` 0: all 8 of `01-sop-hair`, all 8 of `03-hair-shampoo-linh`, and slides 1–5 of `04-hair-shampoo-ha`. The other 51 slides record 24,915–34,841 ms, mean 29,253. VAL-04 command wall clock remains 2,323,087 ms combined. |
+| V-US06-6 | Operator review of pack and face uses D-51. Trân and Trúc accept the contact sheets, or they reject them. | Pass. On 2027-01-02 Trân and Trúc accepted the 9 contact sheets. Review used D-51: the featured product and character must match the brief on the slides the story places them on. A slide whose story beat does not feature them is not required to show them. This write-up did not rerun the high-quality batch. |
+| V-US06-7 | DP-03 records keep defaults, change model or quality, or revisit image-rendered text (SD-22). | Pass. DP-03 keeps the current defaults. SD-21 stays `claude-sonnet-5-5` and `gpt-image-2.6-sunburst` at `quality: high`. SD-22 stays image-rendered Vietnamese text. `config/model-config.v1.json` is unchanged. |
+| V-US06-8 | OD-14, OD-15, OD-16, and OD-17 starting values are SD entries in `mvp-local.md`. | Pass for the answers recorded on 2027-01-02. OD-16 stays SD-29. OD-14 is SD-52: an uncertain paid outcome is a recorded fail, and the operator runs that component again. OD-15 shared-key demonstration is SD-53: two offline profiles do not need to demonstrate that they used the same studio keys. OD-17 starting values are SD-54: each machine caps itself at eight carousel jobs, with a per-job render cap of 4. The OD-15 first-run key-entry path remains open and still blocks US-13. |
+| V-US06-9 | MS-3 still reruns a VAL-03 subset through the app. MS-7 still reruns VAL-04 on the release build. | Pass as a scope record. This write-up is the MS-0 harness evidence. App VAL-03 and release-build VAL-04 have not run. |
+
+An engineer read of the nine contact sheets, separate from the operator judgement, found readable Vietnamese diacritics on the sheets, one consistent character within each sheet, and one consistent pack within each product family. Product-only and character-only slides appear where the story beat does not place the other. That read does not replace V-US06-6.
+
+MS-0 VAL-03 passed. Trân and Trúc accepted VAL-04. DP-03 keeps the SD-21 defaults. This result does not close MS-3, MS-7, or R1.
+
 ## 6. Non-functional results
 
 | Area | Result |
@@ -218,7 +250,7 @@ The MS-0 harness half of VAL-17 is recorded. Attach, one prompt per post, still 
 | Security | Pass for the local preload surface and the no-listener launch on this Mac (V-US07-2, V-US07-3, V-US07-5). The packaged VAL-11 review remains Not run. |
 | Privacy | Pass for the logger fixtures (V-US10-2). The launch test found no `credentials.enc`. No installer was scanned. The 2027-01-02 style-research spike read `ANTHROPIC_API_KEY` from the environment. A scan of gitignored `spikes/ms0/output/val-17/` found no API key. |
 | Accessibility | Inconclusive. MS-1 has no contact sheet. WCAG AA contrast is WB-34. The only visible string checked here is the product name. |
-| Performance | Not run. MS-1 sets no latency target. |
+| Performance | MS-1 sets no latency target. MS-0 VAL-03 and VAL-04 latencies are recorded under US-06. VAL-04 nonzero slide calls on the kept resume set were 24,915–34,841 ms. |
 | Reliability | Partial. Idempotent reopen passed (V-US08-3). The skipped-version refusal failed (V-US08-4). Sleep, wake, and kill recovery are MS-4. The US-51 harness records a failed prompt write instead of skipping it (V-US51-11, V-US52-11). |
 
 ## 7. Defects and severity
@@ -237,7 +269,7 @@ MS-1 does not collect M7, M8, M10, M11, M14, M15, or M16. Those queries are WB-7
 
 The SD-19 sink is present and the tests above wrote sanitized rows to `errorLogs` and to a dated JSONL file. `usageEvents` is US-20 and is absent. Instrumentation for the milestone's own logging check is in place on this tree. Production metrics are not.
 
-US-04 live-batch wall clock is recorded in [iteration-report.md](../08-measurement-iteration/iteration-report.md): VAL-03 `npm run spike:script` 789,038 ms; VAL-04 render commands 2,323,087 ms combined. On 2026-12-29 the default-model VAL-03 scripts and VAL-04 contact sheets are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/val-17/` is present after the 2027-01-02 live style-research run. VAL-03 and VAL-04 gitignored output remains absent. VAL-03 and VAL-04 quality evidence remains US-06 work and is still out of this MS-1 report. US-06 reviews those sample-execution sheets and does not rerun the `quality: high` batch. The 2027-01-02 `npm run spike:style-research` wall clock was 313,212 ms.
+US-04 live-batch wall clock is recorded in [iteration-report.md](../08-measurement-iteration/iteration-report.md): VAL-03 `npm run spike:script` 789,038 ms; VAL-04 render commands 2,323,087 ms combined. On 2026-12-29 the default-model VAL-03 scripts and VAL-04 contact sheets are in tracked `spikes/ms0/sample-execution/output/`. Gitignored `spikes/ms0/output/val-17/` is present after the 2027-01-02 live style-research run. VAL-03 and VAL-04 gitignored output remains absent. US-06 records VAL-03 and VAL-04 from the sample-execution artifacts and does not rerun the `quality: high` batch. Per-call VAL-03 `latencyMs` and VAL-04 JPEG size are in that US-06 section. The 2027-01-02 `npm run spike:style-research` wall clock was 313,212 ms.
 
 M19 is not measured. The US-51 harness wrote one prompt per attached fixture post on the 2027-01-02 live run. App style-research runs that store those prompts have not started. The harness does not write token usage or dollar cost.
 
@@ -253,6 +285,8 @@ M19 is not measured. The US-51 harness wrote one prompt per attached fixture pos
 | DEF-MS1-01 | An older build can accept a newer database without checking whether the schema is compatible. US-34 can inherit this gap. |
 | US-51 live output is gitignored | Gitignored `spikes/ms0/output/val-17/` is on this checkout after the 2027-01-02 live rerun. A later checkout can lose those files again. The write-up in US-52 is the tracked record. |
 | VAL-17 harness D-50 frame fidelity | Six of seven 2027-01-02 live writes described caption scenes the generated placeholder frames do not show (V-US52-5). MS-9 app VAL-17 still needs operator-readable posts and a check that each stored prompt describes that attached post. |
+| VAL-04 lock photographs absent | Gitignored `spikes/ms0/locks/` was absent on 2027-01-02. Operator VAL-04 judgement used the tracked contact sheets. This write-up cannot re-compare those sheets to the original lock files. MS-7 still reruns VAL-04 on the release build. |
+| OD-15 key-entry path | SD-53 closed the shared-key demonstration half. The first-run path that keeps the raw key out of the renderer remains OD-15 and still blocks US-13. |
 | Merge CI on `82027fb` | Push run [53240289896](https://github.com/duytung95nb/social-channel-building-tool/actions/runs/53240289896) passed macOS and Windows tests and both Windows package jobs. `package-mac-arm64` was cancelled. Later `main` run [53241962107](https://github.com/duytung95nb/social-channel-building-tool/actions/runs/53241962107) on `f893edb` passed tests and the three package jobs. |
 
 ## 10. Release recommendation and conditions
@@ -270,6 +304,6 @@ Conditions that have to be true before this report can move the milestone to go:
 3. US-12 V-US12-1 through V-US12-6 pass on a draft public release: macOS arm64, Windows x64, and Windows ARM64.
 4. The delivery plan's milestone definition of done is updated with that evidence, including CI on both systems.
 
-R1 stays no-go. VAL-03, VAL-04, VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, VAL-15, app VAL-17, and VAL-18 have no app evidence here, and the key half of VAL-11 has not run. The US-51 harness half of VAL-17 and the US-52 write-up are recorded above. That result does not close MS-9 or R1. App VAL-17 stays MS-9, including brief selection and queue listing. VAL-18 stays MS-10.
+R1 stays no-go. VAL-06, VAL-10, VAL-12, VAL-13, VAL-14, VAL-15, app VAL-17, and VAL-18 have no app evidence here, and the key half of VAL-11 has not run. MS-0 VAL-03 passed. Trân and Trúc accepted MS-0 VAL-04. DP-03 keeps the SD-21 defaults. MS-3 still reruns a VAL-03 subset through the app pipeline, and MS-7 still reruns VAL-04 on the release build. The US-51 harness half of VAL-17 and the US-52 write-up are recorded above. That result does not close MS-9 or R1. App VAL-17 stays MS-9, including brief selection and queue listing. VAL-18 stays MS-10.
 
-Next owner: engineering for US-09 and DEF-MS1-01; product owner for ED-3 and ED-4 before US-12; MS-9 for app VAL-17, including whether a stored prompt describes the attached post (V-US52-5).
+Next owner: engineering for US-09 and DEF-MS1-01; product owner for ED-3 and ED-4 before US-12; engineering for the remaining OD-15 key-entry path before US-13; MS-3 for the app VAL-03 subset after US-06; MS-9 for app VAL-17, including whether a stored prompt describes the attached post (V-US52-5).
