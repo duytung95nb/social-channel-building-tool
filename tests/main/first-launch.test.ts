@@ -127,7 +127,18 @@ describe('first launch profile and output probe', () => {
       displayName: 'Trân',
       outputFolder: 'output/',
       defaultStyleId: '',
-      modelConfig: '{}',
+      modelConfig: JSON.stringify({
+        script: 'claude-sonnet-5-5',
+        rewritePrompts: 'claude-sonnet-5-5',
+        image: 'gpt-image-2.6-sunburst',
+        imageQuality: 'high',
+      }),
+    })
+    expect(me.modelConfig).toEqual({
+      script: 'claude-sonnet-5-5',
+      rewritePrompts: 'claude-sonnet-5-5',
+      image: 'gpt-image-2.6-sunburst',
+      imageQuality: 'high',
     })
 
     const again = readMeFromArgs([{ displayName: 'Khác' }])

@@ -1,3 +1,5 @@
+import type { ModelChoices, ModelConfig } from './model-settings'
+
 export const operationNames = [
   'me',
   'outputFolder',
@@ -6,6 +8,7 @@ export const operationNames = [
   'setCredential',
   'credential',
   'deleteCredential',
+  'updateModelSettings',
 ] as const
 
 export type OperationName = (typeof operationNames)[number]
@@ -31,6 +34,16 @@ export type MeResult = {
   profile: ProfileSummary | null
   outputFolderSet: boolean
   retention: string
+  modelConfig: ModelConfig
+  modelChoices: ModelChoices
+  message?: string
+}
+
+export type UpdateModelSettingsParams = ModelConfig
+
+export type UpdateModelSettingsResult = {
+  modelConfig: ModelConfig
+  modelChoices: ModelChoices
   message?: string
 }
 
@@ -118,6 +131,7 @@ export type OperationResults = {
   setCredential: CredentialResult
   credential: CredentialResult
   deleteCredential: CredentialResult
+  updateModelSettings: UpdateModelSettingsResult
 }
 
 export type StudioBridge = {
@@ -128,4 +142,5 @@ export type StudioBridge = {
   setCredential: (params: SetCredentialParams) => Promise<CredentialResult>
   credential: (params: CredentialParams) => Promise<CredentialResult>
   deleteCredential: (params: DeleteCredentialParams) => Promise<CredentialResult>
+  updateModelSettings: (params: UpdateModelSettingsParams) => Promise<UpdateModelSettingsResult>
 }

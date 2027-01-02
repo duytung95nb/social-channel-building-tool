@@ -5,6 +5,7 @@ export type ShellKey = keyof (typeof strings)['shell']
 export type AppKey = keyof (typeof strings)['app']
 export type FirstLaunchKey = keyof (typeof strings)['firstLaunch']
 export type SettingsKey = keyof (typeof strings)['settings']
+export type ModelSettingsKey = keyof (typeof strings)['modelSettings']
 export type CredentialsKey = keyof (typeof strings)['credentials']
 export type ErrorKey = keyof (typeof strings)['errors']
 
@@ -14,6 +15,7 @@ export function t(
     | `app.${AppKey}`
     | `firstLaunch.${FirstLaunchKey}`
     | `settings.${SettingsKey}`
+    | `modelSettings.${ModelSettingsKey}`
     | `credentials.${CredentialsKey}`
     | `errors.${ErrorKey}`,
 ): string {

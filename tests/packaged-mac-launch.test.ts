@@ -76,6 +76,7 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
       'setCredential',
       'credential',
       'deleteCredential',
+      'updateModelSettings',
     ])
 
     const pids = child.pid ? descendantPids(child.pid) : []

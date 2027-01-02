@@ -10,6 +10,7 @@ import {
 } from '../shared/operations'
 import { logError } from './logger'
 import { outputDirectory, probeOutputDirectory, type ProbeResult } from './output-probe'
+import { currentModelChoices, currentModelConfig } from './model-settings'
 import { createProfile, getProfile } from './profile'
 
 let lastProbe: ProbeResult | null = null
@@ -80,6 +81,8 @@ export function readMe(displayName?: string): MeResult {
     profile,
     outputFolderSet: profile?.outputFolder === OUTPUT_FOLDER,
     retention: t('app.retention'),
+    modelConfig: currentModelConfig(),
+    modelChoices: currentModelChoices(),
     ...(message ? { message } : {}),
   }
 }

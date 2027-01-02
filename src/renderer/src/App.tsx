@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { keysReady, missingKeysBanner } from '../../shared/credentials-view'
 import { presentFirstLaunch } from '../../shared/first-launch-view'
 import { t } from '../../shared/i18n'
+import type { ModelChoices, ModelConfig } from '../../shared/model-settings'
 import type {
   CredentialProvider,
   CredentialResult,
@@ -16,6 +17,87 @@ const emptyCredential: CredentialResult = {
   last4: null,
   verifiedAt: null,
   status: null,
+}
+
+function qualityLabel(value: string): string {
+  if (value === 'low') return t('modelSettings.qualityLow')
+  if (value === 'medium') return t('modelSettings.qualityMedium')
+  if (value === 'high') return t('modelSettings.qualityHigh')
+  if (value === 'xhigh') return t('modelSettings.qualityXhigh')
+  if (value === 'max') return t('modelSettings.qualityMax')
+  if (value === 'auto') return t('modelSettings.qualityAuto')
+  return value
+}
+
+function ModelSettingsFields(props: {
+  draft: ModelConfig
+  choices: ModelChoices
+  message?: string
+  pending: boolean
+  onChange: (field: keyof ModelConfig, value: string) => void
+  onSave: () => void
+}) {
+  return (
+    <section>
+      <p>{t('modelSettings.hint')}</p>
+      <label htmlFor="model-script">{t('modelSettings.scriptLabel')}</label>
+      <select
+        id="model-script"
+        value={props.draft.script}
+        onChange={(event) => props.onChange('script', event.target.value)}
+      >
+        {props.choices.script.map((value) => (
+          <option key={value} value={value}>
+            {value}
+          </option>
+        ))}
+      </select>
+      <label htmlFor="model-rewrite">{t('modelSettings.rewritePromptsLabel')}</label>
+      <select
+        id="model-rewrite"
+        value={props.draft.rewritePrompts}
+        onChange={(event) => props.onChange('rewritePrompts', event.target.value)}
+      >
+        {props.choices.rewritePrompts.map((value) => (
+          <option key={value} value={value}>
+            {value}
+          </option>
+        ))}
+      </select>
+      <label htmlFor="model-image">{t('modelSettings.imageLabel')}</label>
+      <select
+        id="model-image"
+        value={props.draft.image}
+        onChange={(event) => props.onChange('image', event.target.value)}
+      >
+        {props.choices.image.map((value) => (
+          <option key={value} value={value}>
+            {value}
+          </option>
+        ))}
+      </select>
+      <label htmlFor="model-quality">{t('modelSettings.imageQualityLabel')}</label>
+      <select
+        id="model-quality"
+        value={props.draft.imageQuality}
+        onChange={(event) => props.onChange('imageQuality', event.target.value)}
+      >
+        {props.choices.imageQuality.map((value) => (
+          <option key={value} value={value}>
+            {qualityLabel(value)}
+          </option>
+        ))}
+      </select>
+      {props.message ? (
+        <p className="alert" role="alert">
+          {props.message}
+        </p>
+      ) : null}
+      <button type="button" onClick={props.onSave} disabled={props.pending}>
+        {t('modelSettings.save')}
+      </button>
+    </section>
+  )
 }
 
 function CredentialFields(props: {
@@ -99,6 +181,9 @@ export function App() {
   const [openaiDraft, setOpenaiDraft] = useState('')
   const [pending, setPending] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
+  const [modelDraft, setModelDraft] = useState<ModelConfig | null>(null)
+  const [modelChoices, setModelChoices] = useState<ModelChoices | null>(null)
+  const [modelMessage, setModelMessage] = useState<string | undefined>()
 
   async function refreshCredentials(): Promise<void> {
     const nextAnthropic = await window.studio.credential({ provider: 'anthropic' })
@@ -122,6 +207,8 @@ export function App() {
       setSettings(nextSettings)
       setAnthropic(nextAnthropic)
       setOpenai(nextOpenai)
+      setModelDraft(nextMe.modelConfig)
+      setModelChoices(nextMe.modelChoices)
     })
     return () => {
       cancelled = true
@@ -136,6 +223,8 @@ export function App() {
       const nextFolder = await window.studio.outputFolder()
       setMe(nextMe)
       setFolder(nextFolder)
+      setModelDraft(nextMe.modelConfig)
+      setModelChoices(nextMe.modelChoices)
       await refreshCredentials()
     } finally {
       setPending(false)
@@ -177,6 +266,21 @@ export function App() {
         setOpenaiDraft('')
         setOpenai(result)
       }
+    } finally {
+      setPending(false)
+    }
+  }
+
+  async function saveModelSettings(): Promise<void> {
+    if (pending || !modelDraft) return
+    setPending(true)
+    try {
+      const result = await window.studio.updateModelSettings(modelDraft)
+      setModelDraft(result.modelConfig)
+      setModelChoices(result.modelChoices)
+      setModelMessage(result.message)
+      const nextMe = await window.studio.me()
+      setMe(nextMe)
     } finally {
       setPending(false)
     }
@@ -248,6 +352,19 @@ export function App() {
             </p>
           ) : null}
           {credentialForm}
+          {me?.profile && modelDraft && modelChoices ? (
+            <ModelSettingsFields
+              draft={modelDraft}
+              choices={modelChoices}
+              message={modelMessage}
+              pending={pending}
+              onChange={(field, value) => {
+                setModelDraft({ ...modelDraft, [field]: value })
+                setModelMessage(undefined)
+              }}
+              onSave={() => void saveModelSettings()}
+            />
+          ) : null}
           <button type="button" onClick={() => setShowSettings(false)}>
             {t('settings.back')}
           </button>
