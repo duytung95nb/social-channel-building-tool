@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-14 |
 | Order | 16 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-2 |
 | Work | WB-21 |
