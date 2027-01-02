@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-15 |
 | Order | 17 |
-| Status | Ready |
+| Status | Done |
 | Blocked by | — |
 | Milestone | MS-2 |
 | Work | WB-22 |

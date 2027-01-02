@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | US-16 |
 | Order | 18 |
-| Status | Not started |
+| Status | Ready |
 | Blocked by | — |
 | Milestone | MS-2 |
 | Work | WB-23 |
