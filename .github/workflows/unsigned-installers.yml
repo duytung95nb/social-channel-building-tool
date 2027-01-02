@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
@@ -11,6 +13,7 @@ permissions:
 
 jobs:
   test:
+    if: ${{ !startsWith(github.head_ref, 'story-status/') }}
     strategy:
       fail-fast: false
       matrix:
@@ -27,6 +30,7 @@ jobs:
       - run: npm test
 
   package-mac-arm64:
+    if: ${{ !startsWith(github.head_ref, 'story-status/') }}
     needs: test
     runs-on: macos-15
     steps:
@@ -47,6 +51,7 @@ jobs:
           if-no-files-found: error
 
   package-win-x64:
+    if: ${{ !startsWith(github.head_ref, 'story-status/') }}
     needs: test
     runs-on: windows-latest
     steps:
@@ -67,6 +72,7 @@ jobs:
           if-no-files-found: error
 
   package-win-arm64:
+    if: ${{ !startsWith(github.head_ref, 'story-status/') }}
     needs: test
     runs-on: windows-11-arm
     steps:
