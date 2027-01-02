@@ -18,7 +18,7 @@ export type FirstLaunchPresentation = {
     message: string
     retention: string
   } | null
-  briefEnabled: false
+  briefEnabled: boolean
   provesLaterWrite: false
 }
 
@@ -27,6 +27,7 @@ export function presentFirstLaunch(input: {
   folder: OutputFolderResult
   nameMessage?: string
   retention: string
+  keysReady?: boolean
 }): FirstLaunchPresentation {
   const folderFailure =
     input.profile && input.folder.status === 'failed'
@@ -55,7 +56,7 @@ export function presentFirstLaunch(input: {
     needsRecheck,
     recheckLabel: needsRecheck ? t('firstLaunch.recheck') : null,
     checked,
-    briefEnabled: false,
+    briefEnabled: Boolean(input.profile) && input.keysReady === true,
     provesLaterWrite: false,
   }
 }

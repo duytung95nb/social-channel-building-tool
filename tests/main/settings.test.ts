@@ -87,6 +87,6 @@ describe('Cài đặt version and source', () => {
     expect(appSource).toContain('window.studio.settings()')
     expect(appSource).not.toContain('checkForUpdate')
     expect(appSource).not.toContain('Brief mới')
-    expect(appSource).not.toContain('setCredential')
+    expect(appSource).toContain('window.studio.setCredential')
   })
 })

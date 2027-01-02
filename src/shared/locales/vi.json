@@ -22,11 +22,30 @@
     "openSource": "Mở mã nguồn",
     "back": "Quay lại"
   },
+  "credentials": {
+    "anthropicLabel": "Khóa Anthropic",
+    "openaiLabel": "Khóa OpenAI",
+    "hint": "Dán hoặc nhập từng khóa studio. Sau khi lưu, chỉ còn bốn ký tự cuối.",
+    "save": "Lưu khóa",
+    "delete": "Xóa khóa",
+    "last4Label": "Bốn ký tự cuối",
+    "verifiedAtLabel": "Đã xác minh lúc",
+    "statusValid": "Hợp lệ",
+    "statusInvalid": "Không hợp lệ",
+    "missingBanner": "Cần cả khóa Anthropic và khóa OpenAI hợp lệ trước khi tạo brief mới.",
+    "openSettings": "Mở Cài đặt",
+    "briefNew": "Brief mới"
+  },
   "errors": {
     "traversal_denied": "Từ chối truy cập ngoài thư mục dữ liệu người dùng.",
     "path_outside_root": "Đường dẫn nằm ngoài thư mục gốc được phép.",
     "output_folder_unwritable": "Không thể ghi vào thư mục đầu ra",
     "output_folder_open_failed": "Không thể mở thư mục đầu ra",
-    "source_open_failed": "Không thể mở liên kết mã nguồn"
+    "source_open_failed": "Không thể mở liên kết mã nguồn",
+    "encryption_unavailable": "Không thể mã hóa khóa trên máy này.",
+    "credential_required": "Hãy nhập khóa API.",
+    "credential_provider": "Nhà cung cấp khóa không hợp lệ.",
+    "credential_invalid": "Khóa API không hợp lệ.",
+    "credential_verify_failed": "Không thể xác minh khóa API."
   }
 }

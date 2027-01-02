@@ -130,7 +130,15 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     version: appVersion,
     sourceUrl: sourceUrlForVersion(appVersion),
   })
-  expect(payload.bridgeKeys).toEqual(['me', 'outputFolder', 'logRendererError', 'settings'])
+  expect(payload.bridgeKeys).toEqual([
+    'me',
+    'outputFolder',
+    'logRendererError',
+    'settings',
+    'setCredential',
+    'credential',
+    'deleteCredential',
+  ])
   expect(payload.hasIpcRenderer).toBe(false)
   expect(payload.hasRequire).toBe(false)
   expect(payload.hasProcess).toBe(false)

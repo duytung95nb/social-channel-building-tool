@@ -70,3 +70,7 @@ button:disabled {
 .alert {
   color: #7f1d1d;
 }
+
+.alert button {
+  margin-left: 0.5rem;
+}

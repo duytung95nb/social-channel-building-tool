@@ -87,6 +87,31 @@ function migrate(database: Database.Database): void {
         database.prepare('UPDATE schema_version SET version = 2').run()
       }
     }
+
+    const afterV2 = database.prepare('SELECT version FROM schema_version').get() as
+      | { version: number }
+      | undefined
+    const versionAfterV2 = afterV2?.version ?? 0
+    if (versionAfterV2 < 3) {
+      database
+        .prepare(
+          `
+        CREATE TABLE credentials (
+          provider TEXT PRIMARY KEY,
+          last4 TEXT NOT NULL,
+          fingerprint TEXT NOT NULL,
+          verifiedAt TEXT,
+          status TEXT NOT NULL
+        )
+      `,
+        )
+        .run()
+      if (versionAfterV2 === 0) {
+        database.prepare('INSERT INTO schema_version (version) VALUES (3)').run()
+      } else {
+        database.prepare('UPDATE schema_version SET version = 3').run()
+      }
+    }
   })()
 }
 
