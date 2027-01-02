@@ -6,6 +6,8 @@ import type {
   CharacterSlot,
   ProductLock,
 } from './catalog'
+import type { JobProgressEvent } from './job-progress'
+import type { JobState } from './job-state'
 
 export const operationNames = [
   'me',
@@ -21,6 +23,8 @@ export const operationNames = [
   'updateRecord',
   'records',
   'revisions',
+  'jobs',
+  'job',
 ] as const
 
 export type OperationName = (typeof operationNames)[number]
@@ -214,6 +218,48 @@ export type RevisionsResult = {
   message?: string
 }
 
+export type JobSummary = {
+  id: string
+  ownerId: string
+  format: string
+  state: JobState
+  version: number
+  updatedAt: string
+  createdAt: string
+  runStartFailed: boolean
+}
+
+export type JobDetail = JobSummary & {
+  idempotencyKey: string
+  acceptedAt: string | null
+  brief: unknown
+  snapshot: unknown
+  billing: unknown
+  promptTemplateVersion: string
+  models: unknown
+  script: unknown
+  slides: unknown
+  runs: unknown
+  actions: unknown
+  output: unknown
+}
+
+export type JobsResult = {
+  ok: boolean
+  jobs?: JobSummary[]
+  message?: string
+}
+
+export type JobParams = {
+  id: string
+}
+
+export type JobResult = {
+  ok: boolean
+  job?: JobDetail
+  message?: string
+}
+
 export type OperationResults = {
   me: MeResult
   outputFolder: OutputFolderResult
@@ -228,6 +274,8 @@ export type OperationResults = {
   updateRecord: UpdateRecordResult
   records: RecordsResult
   revisions: RevisionsResult
+  jobs: JobsResult
+  job: JobResult
 }
 
 export type StudioBridge = {
@@ -244,4 +292,7 @@ export type StudioBridge = {
   updateRecord: (params: UpdateRecordParams) => Promise<UpdateRecordResult>
   records: (params: RecordsParams) => Promise<RecordsResult>
   revisions: (params: RevisionsParams) => Promise<RevisionsResult>
+  jobs: () => Promise<JobsResult>
+  job: (params: JobParams) => Promise<JobResult>
+  onJobProgress: (listener: (event: JobProgressEvent) => void) => () => void
 }

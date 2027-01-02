@@ -8,6 +8,8 @@ export type SettingsKey = keyof (typeof strings)['settings']
 export type ModelSettingsKey = keyof (typeof strings)['modelSettings']
 export type CredentialsKey = keyof (typeof strings)['credentials']
 export type LibraryKey = keyof (typeof strings)['library']
+export type QueueKey = keyof (typeof strings)['queue']
+export type JobStateKey = keyof (typeof strings)['jobStates']
 export type ErrorKey = keyof (typeof strings)['errors']
 
 export function t(
@@ -19,6 +21,8 @@ export function t(
     | `modelSettings.${ModelSettingsKey}`
     | `credentials.${CredentialsKey}`
     | `library.${LibraryKey}`
+    | `queue.${QueueKey}`
+    | `jobStates.${JobStateKey}`
     | `errors.${ErrorKey}`,
 ): string {
   const [section, subKey] = key.split('.') as [keyof typeof strings, string]

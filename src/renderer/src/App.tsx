@@ -11,6 +11,7 @@ import type {
   SettingsResult,
 } from '../../shared/operations'
 import { Library } from './Library'
+import { Queue } from './Queue'
 import './App.css'
 
 const emptyCredential: CredentialResult = {
@@ -183,6 +184,7 @@ export function App() {
   const [pending, setPending] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [showLibrary, setShowLibrary] = useState(false)
+  const [showQueue, setShowQueue] = useState(false)
   const [modelDraft, setModelDraft] = useState<ModelConfig | null>(null)
   const [modelChoices, setModelChoices] = useState<ModelChoices | null>(null)
   const [modelMessage, setModelMessage] = useState<string | undefined>()
@@ -334,9 +336,15 @@ export function App() {
   ) : null
 
   return (
-    <main className={showLibrary && me?.profile ? 'wide' : undefined}>
+    <main className={(showLibrary || showQueue) && me?.profile ? 'wide' : undefined}>
       <h1>{title}</h1>
-      {showLibrary && me?.profile ? (
+      {showQueue && me?.profile ? (
+        <Queue
+          onBack={() => {
+            setShowQueue(false)
+          }}
+        />
+      ) : showLibrary && me?.profile ? (
         <Library
           onBack={() => {
             setShowLibrary(false)
@@ -443,6 +451,9 @@ export function App() {
               ) : null}
               <button type="button" disabled={!view?.briefEnabled}>
                 {t('credentials.briefNew')}
+              </button>
+              <button type="button" onClick={() => setShowQueue(true)}>
+                {t('queue.title')}
               </button>
               <button type="button" onClick={() => setShowLibrary(true)}>
                 {t('library.title')}

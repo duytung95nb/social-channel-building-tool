@@ -199,6 +199,53 @@ function migrate(database: Database.Database): void {
         database.prepare('UPDATE schema_version SET version = 4').run()
       }
     }
+
+    const afterV4 = database.prepare('SELECT version FROM schema_version').get() as
+      | { version: number }
+      | undefined
+    const versionAfterV4 = afterV4?.version ?? 0
+    if (versionAfterV4 < 5) {
+      database
+        .prepare(
+          `
+        CREATE TABLE jobs (
+          id TEXT PRIMARY KEY,
+          ownerId TEXT NOT NULL,
+          format TEXT NOT NULL,
+          state TEXT NOT NULL,
+          version INTEGER NOT NULL,
+          idempotencyKey TEXT NOT NULL,
+          acceptedAt TEXT,
+          createdAt TEXT NOT NULL,
+          updatedAt TEXT NOT NULL,
+          brief TEXT NOT NULL,
+          snapshot TEXT NOT NULL,
+          billing TEXT NOT NULL,
+          promptTemplateVersion TEXT NOT NULL,
+          models TEXT NOT NULL,
+          script TEXT NOT NULL,
+          slides TEXT NOT NULL,
+          runs TEXT NOT NULL,
+          actions TEXT NOT NULL,
+          output TEXT NOT NULL
+        )
+      `,
+        )
+        .run()
+      database
+        .prepare('CREATE INDEX idx_jobs_ownerId_state_updatedAt ON jobs(ownerId, state, updatedAt)')
+        .run()
+      database
+        .prepare(
+          'CREATE UNIQUE INDEX idx_jobs_ownerId_idempotencyKey ON jobs(ownerId, idempotencyKey)',
+        )
+        .run()
+      if (versionAfterV4 === 0) {
+        database.prepare('INSERT INTO schema_version (version) VALUES (5)').run()
+      } else {
+        database.prepare('UPDATE schema_version SET version = 5').run()
+      }
+    }
   })()
 }
 

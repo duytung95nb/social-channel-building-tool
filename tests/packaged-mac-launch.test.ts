@@ -82,6 +82,9 @@ it.skipIf(platform() !== 'darwin' || arch() !== 'arm64' || !existsSync(packagedB
       'updateRecord',
       'records',
       'revisions',
+      'jobs',
+      'job',
+      'onJobProgress',
     ])
 
     const pids = child.pid ? descendantPids(child.pid) : []

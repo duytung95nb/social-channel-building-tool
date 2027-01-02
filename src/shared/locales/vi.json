@@ -85,6 +85,24 @@
     "archivedSaved": "Đã lưu trữ bản ghi.",
     "conflictReload": "Bản ghi đã được tải lại. Hãy xem lại rồi lưu."
   },
+  "queue": {
+    "title": "Hàng đợi",
+    "empty": "Chưa có job.",
+    "back": "Quay lại",
+    "updatedAtLabel": "Cập nhật lúc",
+    "stateLabel": "Trạng thái"
+  },
+  "jobStates": {
+    "briefed": "Đã nhận brief",
+    "generating_script": "Đang viết kịch bản",
+    "awaiting_script_approval": "Chờ duyệt kịch bản",
+    "generating_slides": "Đang tạo slide",
+    "needs_review": "Cần xem lại",
+    "regenerating": "Đang tạo lại",
+    "failed": "Thất bại",
+    "accepted": "Đã chấp nhận",
+    "dropped": "Đã bỏ"
+  },
   "errors": {
     "traversal_denied": "Từ chối truy cập ngoài thư mục dữ liệu người dùng.",
     "path_outside_root": "Đường dẫn nằm ngoài thư mục gốc được phép.",
@@ -118,6 +136,11 @@
     "catalog_revision_conflict": "Bản ghi đã được lưu ở nơi khác. Hãy tải lại.",
     "catalog_not_owner": "Chỉ người tạo mới sửa được bản ghi này.",
     "catalog_post_style_later": "Phong cách từ bài đăng được lưu ở bước nghiên cứu.",
-    "catalog_save_failed": "Không thể lưu bản ghi danh mục."
+    "catalog_save_failed": "Không thể lưu bản ghi danh mục.",
+    "job_profile_required": "Hãy lưu tên hiển thị trước khi xem hàng đợi.",
+    "job_missing": "Không tìm thấy job.",
+    "job_conflict": "Job đã được cập nhật ở nơi khác. Hãy tải lại.",
+    "job_illegal_transition": "Không thể chuyển job sang trạng thái đó.",
+    "job_save_failed": "Không thể lưu job."
   }
 }

@@ -45,6 +45,8 @@ describe('frozen identity and preload allow-list', () => {
       'updateRecord',
       'records',
       'revisions',
+      'jobs',
+      'job',
     ])
   })
 
@@ -56,7 +58,13 @@ describe('frozen identity and preload allow-list', () => {
     expect(source).toContain('__carouselPreloadIsolated')
     expect(source).not.toMatch(/\bexport\b/)
     expect(source).toMatch(/import\s*\{[^}]*\bipcRenderer\b[^}]*\}\s*from\s*['"]electron['"]/)
-    expect(source.match(/ipcRenderer\.\w+/g)).toEqual(['ipcRenderer.invoke'])
+    expect(source.match(/ipcRenderer\.\w+/g)).toEqual([
+      'ipcRenderer.invoke',
+      'ipcRenderer.on',
+      'ipcRenderer.removeListener',
+    ])
+    expect(source).toContain('onJobProgress')
+    expect(source).toContain("'job-progress'")
   })
 
   it('imports the operation module from main, preload, and the renderer', () => {
