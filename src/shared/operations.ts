@@ -1,4 +1,11 @@
 import type { ModelChoices, ModelConfig } from './model-settings'
+import type {
+  CatalogImageRef,
+  CatalogRecord,
+  CatalogRecordType,
+  CharacterSlot,
+  ProductLock,
+} from './catalog'
 
 export const operationNames = [
   'me',
@@ -9,6 +16,9 @@ export const operationNames = [
   'credential',
   'deleteCredential',
   'updateModelSettings',
+  'createUpload',
+  'createRecord',
+  'updateRecord',
 ] as const
 
 export type OperationName = (typeof operationNames)[number]
@@ -123,6 +133,54 @@ export type DeleteCredentialParams = {
   provider: CredentialProvider
 }
 
+export type CreateUploadParams = {
+  recordType: CatalogRecordType
+  recordId: string
+}
+
+export type CreateUploadResult = {
+  key?: string
+  sha256?: string
+  ext?: string
+  url?: string
+  message?: string
+}
+
+export type CreateRecordParams = {
+  recordType: CatalogRecordType
+  id?: string
+  createdBy?: string
+  name?: string
+  productType?: string
+  packagedGood?: boolean
+  lock?: ProductLock
+  face?: CharacterSlot
+  hair?: CharacterSlot
+  wardrobe?: CharacterSlot
+  description?: string
+  referenceImages?: CatalogImageRef[]
+  kind?: 'manual' | 'post'
+}
+
+export type CreateRecordResult = {
+  ok: boolean
+  record?: CatalogRecord
+  message?: string
+}
+
+export type UpdateRecordParams = CreateRecordParams & {
+  id: string
+  expectedRevision?: number
+  archived?: boolean
+}
+
+export type UpdateRecordResult = {
+  ok: boolean
+  record?: CatalogRecord
+  conflict?: boolean
+  message?: string
+}
+
 export type OperationResults = {
   me: MeResult
   outputFolder: OutputFolderResult
@@ -132,6 +190,9 @@ export type OperationResults = {
   credential: CredentialResult
   deleteCredential: CredentialResult
   updateModelSettings: UpdateModelSettingsResult
+  createUpload: CreateUploadResult
+  createRecord: CreateRecordResult
+  updateRecord: UpdateRecordResult
 }
 
 export type StudioBridge = {
@@ -143,4 +204,7 @@ export type StudioBridge = {
   credential: (params: CredentialParams) => Promise<CredentialResult>
   deleteCredential: (params: DeleteCredentialParams) => Promise<CredentialResult>
   updateModelSettings: (params: UpdateModelSettingsParams) => Promise<UpdateModelSettingsResult>
+  createUpload: (params: CreateUploadParams) => Promise<CreateUploadResult>
+  createRecord: (params: CreateRecordParams) => Promise<CreateRecordResult>
+  updateRecord: (params: UpdateRecordParams) => Promise<UpdateRecordResult>
 }

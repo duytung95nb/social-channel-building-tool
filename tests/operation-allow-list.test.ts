@@ -40,6 +40,9 @@ describe('frozen identity and preload allow-list', () => {
       'credential',
       'deleteCredential',
       'updateModelSettings',
+      'createUpload',
+      'createRecord',
+      'updateRecord',
     ])
   })
 

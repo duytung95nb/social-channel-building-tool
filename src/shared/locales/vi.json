@@ -62,6 +62,27 @@
     "credential_invalid": "Khóa API không hợp lệ.",
     "credential_verify_failed": "Không thể xác minh khóa API.",
     "model_settings_invalid": "Mô hình hoặc chất lượng ảnh không hợp lệ.",
-    "model_settings_profile_required": "Hãy lưu tên hiển thị trước khi đổi mô hình."
+    "model_settings_profile_required": "Hãy lưu tên hiển thị trước khi đổi mô hình.",
+    "catalog_profile_required": "Hãy lưu tên hiển thị trước khi lưu danh mục.",
+    "catalog_upload_invalid": "Tệp ảnh danh mục không hợp lệ.",
+    "catalog_upload_cancelled": "Chưa chọn ảnh.",
+    "catalog_upload_too_large": "Ảnh vượt quá giới hạn 10 MB.",
+    "catalog_upload_type": "Chỉ nhận ảnh PNG, JPEG hoặc WebP.",
+    "catalog_upload_failed": "Không thể lưu ảnh danh mục.",
+    "catalog_record_invalid": "Bản ghi danh mục không hợp lệ.",
+    "catalog_record_exists": "Bản ghi này đã tồn tại.",
+    "catalog_record_missing": "Không tìm thấy bản ghi danh mục.",
+    "catalog_name_required": "Hãy nhập tên.",
+    "catalog_product_type_required": "Hãy nhập loại sản phẩm.",
+    "catalog_product_lock": "Sản phẩm đóng gói cần ảnh bao bì, ảnh nhãn và kích thước.",
+    "catalog_not_packaged": "Chỉ lưu sản phẩm đóng gói.",
+    "catalog_character_lock": "Nhân vật cần ảnh khuôn mặt, tóc và trang phục.",
+    "catalog_style_description_required": "Hãy nhập mô tả phong cách.",
+    "catalog_image_missing": "Ảnh chưa được lưu trên máy. Bản ghi chưa được lưu.",
+    "catalog_revision_required": "Cần phiên bản hiện tại để lưu.",
+    "catalog_revision_conflict": "Bản ghi đã được lưu ở nơi khác. Hãy tải lại.",
+    "catalog_not_owner": "Chỉ người tạo mới sửa được bản ghi này.",
+    "catalog_post_style_later": "Phong cách từ bài đăng được lưu ở bước nghiên cứu.",
+    "catalog_save_failed": "Không thể lưu bản ghi danh mục."
   }
 }

@@ -29,14 +29,14 @@ describe('Database', () => {
     }
   })
 
-  it('creates studio.sqlite and migrates to v3', () => {
+  it('creates studio.sqlite and migrates to v4', () => {
     const db = getDb()
     const dbPath = join(tempDir, 'studio.sqlite')
     expect(existsSync(dbPath), 'database file should exist').toBe(true)
 
     // Check schema_version
     const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(3)
+    expect(version.version).toBe(4)
 
     // Check profile table exists and has correct columns
     const columns = db.prepare('PRAGMA table_info(profile)').all() as any[]
@@ -65,6 +65,21 @@ describe('Database', () => {
       'verifiedAt',
       'status',
     ])
+
+    const productColumns = db.prepare('PRAGMA table_info(products)').all() as { name: string }[]
+    expect(productColumns.map((column) => column.name)).toEqual([
+      'id',
+      'createdBy',
+      'name',
+      'productType',
+      'lock',
+      'archived',
+      'revision',
+      'updatedAt',
+      'updatedBy',
+    ])
+    const revisionColumns = db.prepare('PRAGMA table_info(recordRevisions)').all() as { name: string }[]
+    expect(revisionColumns.map((column) => column.name)).toContain('revision')
   })
 
   it('upgrades a version-1 database and keeps the profile row', () => {
@@ -88,7 +103,7 @@ describe('Database', () => {
 
     const db = getDb()
     const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(3)
+    expect(version.version).toBe(4)
 
     const profile = db.prepare('SELECT id FROM profile').get() as { id: string }
     expect(profile.id).toBe('profile-1')
@@ -115,7 +130,7 @@ describe('Database', () => {
     closeDb()
     const reopened = getDb()
     const again = reopened.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(again.version).toBe(3)
+    expect(again.version).toBe(4)
   })
 
   it('does not reapply v2 migration on second open', () => {
@@ -134,7 +149,7 @@ describe('Database', () => {
     expect(count.count).toBe(1)
 
     const version = db2.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(3)
+    expect(version.version).toBe(4)
   })
 
   it('upgrades a version-2 database and keeps the profile row', () => {
@@ -174,7 +189,7 @@ describe('Database', () => {
 
     const db = getDb()
     const version = db.prepare('SELECT version FROM schema_version').get() as { version: number }
-    expect(version.version).toBe(3)
+    expect(version.version).toBe(4)
     const profile = db.prepare('SELECT id FROM profile').get() as { id: string }
     expect(profile.id).toBe('profile-2')
     const columns = db.prepare('PRAGMA table_info(credentials)').all() as { name: string }[]

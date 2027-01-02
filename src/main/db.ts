@@ -112,6 +112,93 @@ function migrate(database: Database.Database): void {
         database.prepare('UPDATE schema_version SET version = 3').run()
       }
     }
+
+    const afterV3 = database.prepare('SELECT version FROM schema_version').get() as
+      | { version: number }
+      | undefined
+    const versionAfterV3 = afterV3?.version ?? 0
+    if (versionAfterV3 < 4) {
+      database
+        .prepare(
+          `
+        CREATE TABLE products (
+          id TEXT PRIMARY KEY,
+          createdBy TEXT NOT NULL,
+          name TEXT NOT NULL,
+          productType TEXT NOT NULL,
+          lock TEXT NOT NULL,
+          archived INTEGER NOT NULL,
+          revision INTEGER NOT NULL,
+          updatedAt TEXT NOT NULL,
+          updatedBy TEXT NOT NULL
+        )
+      `,
+        )
+        .run()
+      database
+        .prepare(
+          `
+        CREATE TABLE characters (
+          id TEXT PRIMARY KEY,
+          createdBy TEXT NOT NULL,
+          name TEXT NOT NULL,
+          face TEXT NOT NULL,
+          hair TEXT NOT NULL,
+          wardrobe TEXT NOT NULL,
+          archived INTEGER NOT NULL,
+          revision INTEGER NOT NULL,
+          updatedAt TEXT NOT NULL,
+          updatedBy TEXT NOT NULL
+        )
+      `,
+        )
+        .run()
+      database
+        .prepare(
+          `
+        CREATE TABLE styles (
+          id TEXT PRIMARY KEY,
+          createdBy TEXT NOT NULL,
+          name TEXT NOT NULL,
+          description TEXT NOT NULL,
+          referenceImages TEXT NOT NULL,
+          archived INTEGER NOT NULL,
+          revision INTEGER NOT NULL,
+          kind TEXT NOT NULL,
+          post TEXT,
+          criteria TEXT,
+          promptSections TEXT,
+          topic TEXT,
+          updatedAt TEXT NOT NULL,
+          updatedBy TEXT NOT NULL
+        )
+      `,
+        )
+        .run()
+      database
+        .prepare(
+          `
+        CREATE TABLE recordRevisions (
+          recordType TEXT NOT NULL,
+          recordId TEXT NOT NULL,
+          revision INTEGER NOT NULL,
+          savedBy TEXT NOT NULL,
+          savedAt TEXT NOT NULL,
+          changes TEXT NOT NULL,
+          PRIMARY KEY (recordType, recordId, revision)
+        )
+      `,
+        )
+        .run()
+      database
+        .prepare('CREATE INDEX idx_recordRevisions_recordId_revision ON recordRevisions(recordId, revision)')
+        .run()
+      if (versionAfterV3 === 0) {
+        database.prepare('INSERT INTO schema_version (version) VALUES (4)').run()
+      } else {
+        database.prepare('UPDATE schema_version SET version = 4').run()
+      }
+    }
   })()
 }
 
