@@ -22,6 +22,11 @@ import type {
   CreateRecordResult,
   CreateUploadParams,
   CreateUploadResult,
+  RecordRevision,
+  RecordsParams,
+  RecordsResult,
+  RevisionsParams,
+  RevisionsResult,
   UpdateRecordParams,
   UpdateRecordResult,
 } from '../shared/operations'
@@ -119,6 +124,26 @@ function failUpdate(
     ...(extra?.conflict ? { conflict: true } : {}),
     ...(extra?.record ? { record: extra.record } : {}),
   }
+}
+
+function failRecords(message: string, detail?: unknown): RecordsResult {
+  logError({
+    phase: 'catalog',
+    component: 'records',
+    message,
+    detail,
+  })
+  return { ok: false, message }
+}
+
+function failRevisions(message: string, detail?: unknown): RevisionsResult {
+  logError({
+    phase: 'catalog',
+    component: 'revisions',
+    message,
+    detail,
+  })
+  return { ok: false, message }
 }
 
 function sha256Hex(bytes: Buffer): string {
@@ -699,4 +724,82 @@ export function createRecordFromArgs(args: unknown[]): CreateRecordResult {
 
 export function updateRecordFromArgs(args: unknown[]): UpdateRecordResult {
   return updateRecord(args[0] as UpdateRecordParams | undefined)
+}
+
+function listRecordIds(recordType: CatalogRecordType, createdBy: string): string[] {
+  const table = recordType === 'products' ? 'products' : recordType === 'characters' ? 'characters' : 'styles'
+  const rows = getDb()
+    .prepare(`SELECT id FROM ${table} WHERE createdBy = ? ORDER BY name COLLATE NOCASE`)
+    .all(createdBy) as { id: string }[]
+  return rows.map((row) => row.id)
+}
+
+export function listRecords(params: unknown): RecordsResult {
+  const profile = requireProfile()
+  if ('message' in profile) return failRecords(profile.message)
+
+  const input = (params ?? {}) as RecordsParams
+  if (!isCatalogRecordType(input.recordType)) {
+    return failRecords(t('errors.catalog_record_invalid'))
+  }
+
+  const includeArchived = input.includeArchived === true
+  const records = listRecordIds(input.recordType, profile.id)
+    .map((id) => readCatalogRecord(input.recordType, id))
+    .filter((record): record is CatalogRecord => record !== null)
+    .filter((record) => includeArchived || !record.archived)
+    .filter((record) => input.recordType !== 'styles' || record.kind !== 'post')
+
+  return { ok: true, records }
+}
+
+type RevisionRow = {
+  recordType: string
+  recordId: string
+  revision: number
+  savedBy: string
+  savedAt: string
+  changes: string
+}
+
+export function listRevisions(params: unknown): RevisionsResult {
+  const profile = requireProfile()
+  if ('message' in profile) return failRevisions(profile.message)
+
+  const input = (params ?? {}) as RevisionsParams
+  if (!isCatalogRecordType(input.recordType) || !isSafeRecordId(input.recordId)) {
+    return failRevisions(t('errors.catalog_record_invalid'))
+  }
+
+  const current = readCatalogRecord(input.recordType, input.recordId)
+  if (!current) return failRevisions(t('errors.catalog_record_missing'))
+  if (current.createdBy !== profile.id) return failRevisions(t('errors.catalog_not_owner'))
+
+  const rows = getDb()
+    .prepare(
+      `SELECT recordType, recordId, revision, savedBy, savedAt, changes
+       FROM recordRevisions
+       WHERE recordType = ? AND recordId = ?
+       ORDER BY revision`,
+    )
+    .all(input.recordType, input.recordId) as RevisionRow[]
+
+  const revisions: RecordRevision[] = rows.map((row) => ({
+    recordType: input.recordType,
+    recordId: row.recordId,
+    revision: row.revision,
+    savedBy: row.savedBy,
+    savedAt: row.savedAt,
+    changes: parseJson(row.changes, {}),
+  }))
+
+  return { ok: true, revisions }
+}
+
+export function listRecordsFromArgs(args: unknown[]): RecordsResult {
+  return listRecords(args[0] as RecordsParams | undefined)
+}
+
+export function listRevisionsFromArgs(args: unknown[]): RevisionsResult {
+  return listRevisions(args[0] as RevisionsParams | undefined)
 }
