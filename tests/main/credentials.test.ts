@@ -1,6 +1,7 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { platform, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -39,6 +40,19 @@ function fileContainsSecret(path: string, secret: string): boolean {
 
 function assertSecretAbsent(path: string, secret: string): void {
   expect(fileContainsSecret(path, secret), `plaintext fixture secret found in ${path}`).toBe(false)
+}
+
+function assertOwnerOnly(path: string): void {
+  if (platform() === 'win32') {
+    const acl = execFileSync('icacls', [path], { encoding: 'utf8' })
+    const account = execFileSync('whoami', { encoding: 'utf8' }).trim()
+    expect(acl.toLowerCase()).toContain(account.toLowerCase())
+    expect(acl).not.toMatch(/Everyone/i)
+    expect(acl).not.toMatch(/BUILTIN\\Users/i)
+    expect(acl).not.toMatch(/Authenticated Users/i)
+    return
+  }
+  expect(statSync(path).mode & 0o777).toBe(0o600)
 }
 
 describe('credential storage', () => {
@@ -120,7 +134,7 @@ describe('credential storage', () => {
     expect(existsSync(encPath)).toBe(true)
     assertSecretAbsent(sqlitePath, anthropicSecret)
     assertSecretAbsent(encPath, anthropicSecret)
-    expect(statSync(encPath).mode & 0o777).toBe(0o600)
+    assertOwnerOnly(encPath)
   })
 
   it('marks status invalid after a 401 and still keeps the secret off disk', async () => {

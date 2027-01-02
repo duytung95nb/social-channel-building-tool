@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   chmodSync,
@@ -7,6 +8,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs'
+import { platform } from 'node:os'
 import { join } from 'node:path'
 import { app, safeStorage } from 'electron'
 import { t } from '../shared/i18n'
@@ -104,6 +106,19 @@ function readStore(): EncryptedStore {
   return store
 }
 
+function restrictOwnerOnly(path: string): void {
+  if (platform() === 'win32') {
+    const account = execFileSync('whoami', { encoding: 'utf8', windowsHide: true }).trim()
+    execFileSync('icacls', [path, '/grant:r', `${account}:(F)`], {
+      encoding: 'utf8',
+      windowsHide: true,
+    })
+    execFileSync('icacls', [path, '/inheritance:r'], { encoding: 'utf8', windowsHide: true })
+    return
+  }
+  chmodSync(path, 0o600)
+}
+
 function writeStore(store: EncryptedStore): void {
   const path = credentialsPath()
   const remaining = PROVIDERS.filter((provider) => store[provider])
@@ -115,9 +130,9 @@ function writeStore(store: EncryptedStore): void {
   for (const provider of remaining) payload[provider] = store[provider]
   const temporary = `${path}.tmp`
   writeFileSync(temporary, JSON.stringify(payload), { encoding: 'utf8', mode: 0o600 })
-  chmodSync(temporary, 0o600)
+  restrictOwnerOnly(temporary)
   renameSync(temporary, path)
-  chmodSync(path, 0o600)
+  restrictOwnerOnly(path)
 }
 
 function encryptionUnavailable(provider: CredentialProvider): CredentialResult {
