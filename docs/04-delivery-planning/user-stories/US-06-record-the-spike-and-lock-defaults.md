@@ -12,7 +12,7 @@
 | Depends on | US-04, US-05, operator review |
 | Blocks | US-17, US-19 |
 | Gate | — |
-| Traces | VAL-03, VAL-04, OD-14, OD-15, OD-16, OD-17, DP-03, D-51 |
+| Traces | VAL-03, VAL-04, OD-14, OD-15, OD-16, OD-17, DP-03, D-51, SD-45 |
 
 ## Story
 

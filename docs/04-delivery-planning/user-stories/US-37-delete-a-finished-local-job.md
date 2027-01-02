@@ -20,7 +20,7 @@ As an operator, I want to delete a terminal job's drafts from this computer with
 
 ## Done when
 
-The OD-21 SD entry is implemented, including what happens to commands linked from a saved lesson and how **Đầu ra** lists a filed piece whose job row is gone. The retention sentence in **Cài đặt**, the queue, the job, and **Đầu ra** says the files stay on this computer. There is no 30-day timer. A test deletes an accepted job and still reads the accepted folder.
+The OD-21 SD entry is implemented, including what happens to commands linked from a saved lesson, remake source files that stayed with the job drafts, and how **Đầu ra** lists a filed piece whose job row is gone. The retention sentence in **Cài đặt**, the queue, the job, and **Đầu ra** says the files stay on this computer. There is no 30-day timer. Style-research posts stay until the operator regenerates that post’s style prompt (Q-24); this story does not invent a second deletion rule for those posts. A test deletes an accepted job and still reads the accepted folder.
 
 ## Coding prompt
 

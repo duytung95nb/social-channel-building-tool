@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "spike:script": "node --experimental-strip-types spikes/ms0/cli.ts script",
     "spike:render": "node --experimental-strip-types spikes/ms0/cli.ts render",
+    "spike:style-research": "node --experimental-strip-types spikes/ms0/cli.ts style-research",
     "pack:mac": "electron-vite build && node scripts/package-app.mjs --mac dmg --arm64",
     "pack:win:x64": "electron-vite build && node scripts/package-app.mjs --win nsis --x64",
     "pack:win:arm64": "electron-vite build && node scripts/package-app.mjs --win nsis --arm64"

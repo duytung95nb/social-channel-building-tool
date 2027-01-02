@@ -20,7 +20,7 @@ As an operator, I want the default run to wait so I can adjust and approve the s
 
 ## Done when
 
-A fresh brief starts in approval mode. Script completion enters **Awaiting script approval**. **Duyệt** (`approveScript`) moves to **Generating slides** and starts render. **Gửi lại** (`sendBackScript`) requires a reason, writes `regenerationCommands` in the same transition, and starts a `script` run. **Bỏ** still requires a reason. The operator can switch that run to automatic mode, which continues from the script to the slides with no approval stop. Neither mode accepts the piece without the operator. Tests cover both modes.
+A fresh original brief starts in approval mode. Submitting that completed brief is the brief approval stop (FR-63). Script completion enters **Awaiting script approval**. **Duyệt** (`approveScript`) moves to **Generating slides** and starts render. **Gửi lại** (`sendBackScript`) requires a reason, writes `regenerationCommands` in the same transition, and starts a `script` run. **Bỏ** still requires a reason. The operator can switch that run to automatic mode, which continues from the script to the slides with no approval stop. Neither mode accepts the piece without the operator. Remake topic wait is US-43 and US-44. Style-research criteria and prompt waits are US-49. Tests cover both carousel modes.
 
 ## Coding prompt
 

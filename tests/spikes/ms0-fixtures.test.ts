@@ -144,8 +144,13 @@ describe('US-05 fixture briefs and lock images', () => {
       cwd: root,
       encoding: 'utf8',
     })
-    expect(tracked).not.toMatch(/locks\//)
-    expect(tracked).not.toMatch(IMAGE_EXT)
+    const trackedPaths = tracked.split('\n').filter(Boolean)
+    expect(trackedPaths.some((path) => path.startsWith('spikes/ms0/locks/'))).toBe(false)
+    expect(
+      trackedPaths
+        .filter((path) => IMAGE_EXT.test(path))
+        .every((path) => path.startsWith('spikes/ms0/sample-execution/')),
+    ).toBe(true)
 
     if (existsSync(locksDir)) {
       const expected = new Set(

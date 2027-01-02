@@ -20,7 +20,7 @@ As an operator with a saved key and a finished slide, I want an update to wait u
 
 ## Done when
 
-The OD-23 entry, including the DP-06 backup decision, is implemented. In-flight work checkpoints before replacement. Migrations run from each prior schema fixture. Older prompt templates and model configs remain available for pending jobs. A `1.0.0-rc.1` build with a saved key and one finished slide updates to `rc.2` on both systems. Failure keeps the old version. Tests: migrate each fixture schema; resume a pending job that names an older template version.
+The OD-23 entry, including the DP-06 backup decision, is implemented. In-flight work checkpoints before replacement, including a style-research prompt write once US-49 exists. Migrations run from each prior schema fixture. Older prompt templates and model configs remain available for pending jobs. A `1.0.0-rc.1` build with a saved key and one finished slide updates to `rc.2` on both systems. Failure keeps the old version. Tests: migrate each fixture schema; resume a pending job that names an older template version.
 
 ## Coding prompt
 

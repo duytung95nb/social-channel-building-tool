@@ -138,7 +138,7 @@ In the discovery build order, after the carousel path is real:
 1. Video as shots of ≤10 seconds, two-strike repair per shot, assembly, CapCut pull-out, 14-layer prompt (FR-20–FR-25).
 2. Vision checks and the copyright pre-check (FR-26, FR-27, FR-28).
 3. Cost per finished piece, shipping with video (FR-31), and send-back counts, shipping with review (FR-32). Both are in place before video volume is scaled.
-4. Video remake of a piece from another social channel (FR-50, AC-26). Carousel remake is in the desktop MVP (D-36). Visual-style research from downloaded posts the operator attaches is in the desktop MVP (D-43, D-45, Q-21).
+4. Video remake of a piece from another social channel (FR-50, AC-26). Carousel remake is in the desktop MVP (D-36). Visual-style research is in the desktop MVP (D-43, D-45, D-56, Q-21).
 
 Both operators run carousel and video. The first phase builds carousel only (D-20). Quality-check accuracy decides whether M5 is reachable. Shipping the quality check before one carousel can be briefed, generated, and filed would automate review of a path that still depends on copy-paste, so the carousel path stays first. The weekly content slate is Later (D-15). Viewing and selecting the other operator’s records ships with the [hosted enhancement](hosted-enhancement.md) (D-28), before video.
 
