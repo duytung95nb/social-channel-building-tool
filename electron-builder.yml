@@ -13,6 +13,7 @@ directories:
 files:
   - out/**/*
   - package.json
+  - config/model-config.v1.json
   - '!spikes'
   - '!spikes/**'
   - '!.env'

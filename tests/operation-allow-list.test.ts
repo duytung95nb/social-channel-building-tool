@@ -30,7 +30,7 @@ describe('frozen identity and preload allow-list', () => {
     expect(productName).toBe('Carousel Studio')
   })
 
-  it('lists me, outputFolder, logRendererError, settings, and credential operations', () => {
+  it('lists me, outputFolder, logRendererError, settings, credential, and model-settings operations', () => {
     expect([...operationNames]).toEqual([
       'me',
       'outputFolder',
@@ -39,6 +39,7 @@ describe('frozen identity and preload allow-list', () => {
       'setCredential',
       'credential',
       'deleteCredential',
+      'updateModelSettings',
     ])
   })
 

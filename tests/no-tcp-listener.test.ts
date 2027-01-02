@@ -6,6 +6,8 @@ import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import packageJson from '../package.json'
 import strings from '../src/shared/locales/vi.json'
+import { defaultModelConfig } from '../src/main/model-config'
+import { modelChoicesFromDefaults } from '../src/shared/model-settings'
 import { sourceUrlForVersion } from '../src/shared/release'
 import { descendantPids, killTree, listeningTcp, waitForExit } from './helpers/electron-process'
 
@@ -27,6 +29,18 @@ type ReadyPayload = {
     profile: null
     outputFolderSet: boolean
     retention: string
+    modelConfig: {
+      script: string
+      rewritePrompts: string
+      image: string
+      imageQuality: string
+    }
+    modelChoices: {
+      script: string[]
+      rewritePrompts: string[]
+      image: string[]
+      imageQuality: string[]
+    }
   }
   outputFolder?: { status: string; outputFolder?: string; provesLaterWrite?: boolean }
   settings?: { version: string; sourceUrl: string }
@@ -120,6 +134,8 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     profile: null,
     outputFolderSet: false,
     retention: strings.app.retention,
+    modelConfig: defaultModelConfig(),
+    modelChoices: modelChoicesFromDefaults(defaultModelConfig()),
   })
   expect(payload.outputFolder).toEqual({
     status: 'unchecked',
@@ -138,6 +154,7 @@ it('launches the built shell with no dev server and no TCP listener', async () =
     'setCredential',
     'credential',
     'deleteCredential',
+    'updateModelSettings',
   ])
   expect(payload.hasIpcRenderer).toBe(false)
   expect(payload.hasRequire).toBe(false)

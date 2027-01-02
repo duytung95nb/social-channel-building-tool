@@ -22,6 +22,20 @@
     "openSource": "Mở mã nguồn",
     "back": "Quay lại"
   },
+  "modelSettings": {
+    "hint": "Thay đổi áp dụng cho brief tiếp theo, không đổi job đang chạy.",
+    "scriptLabel": "Mô hình viết kịch bản",
+    "rewritePromptsLabel": "Mô hình viết lại prompt",
+    "imageLabel": "Mô hình tạo ảnh",
+    "imageQualityLabel": "Chất lượng ảnh",
+    "save": "Lưu mô hình",
+    "qualityLow": "Thấp",
+    "qualityMedium": "Trung bình",
+    "qualityHigh": "Cao",
+    "qualityXhigh": "Rất cao",
+    "qualityMax": "Tối đa",
+    "qualityAuto": "Tự động"
+  },
   "credentials": {
     "anthropicLabel": "Khóa Anthropic",
     "openaiLabel": "Khóa OpenAI",
@@ -46,6 +60,8 @@
     "credential_required": "Hãy nhập khóa API.",
     "credential_provider": "Nhà cung cấp khóa không hợp lệ.",
     "credential_invalid": "Khóa API không hợp lệ.",
-    "credential_verify_failed": "Không thể xác minh khóa API."
+    "credential_verify_failed": "Không thể xác minh khóa API.",
+    "model_settings_invalid": "Mô hình hoặc chất lượng ảnh không hợp lệ.",
+    "model_settings_profile_required": "Hãy lưu tên hiển thị trước khi đổi mô hình."
   }
 }

@@ -14,6 +14,7 @@ import {
   readCredentialFromArgs,
   setCredentialFromArgs,
 } from './credentials'
+import { updateModelSettingsFromArgs } from './model-settings'
 import { publishVal11Probe } from './val11-probe'
 import {
   operationNames,
@@ -117,6 +118,8 @@ function handleOperation(
       return readCredentialFromArgs(args)
     case 'deleteCredential':
       return deleteCredentialFromArgs(args)
+    case 'updateModelSettings':
+      return updateModelSettingsFromArgs(args)
     default: {
       const unexpected: never = name
       throw new Error(`Unexpected operation ${unexpected}`)

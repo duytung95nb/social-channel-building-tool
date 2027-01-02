@@ -88,5 +88,7 @@ describe('Cài đặt version and source', () => {
     expect(appSource).not.toContain('checkForUpdate')
     expect(appSource).not.toContain('Brief mới')
     expect(appSource).toContain('window.studio.setCredential')
+    expect(appSource).toContain('window.studio.updateModelSettings')
+    expect(appSource).toContain("t('modelSettings.scriptLabel')")
   })
 })

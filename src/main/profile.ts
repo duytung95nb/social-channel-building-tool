@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { t } from '../shared/i18n'
 import { OUTPUT_FOLDER, type ProfileSummary } from '../shared/operations'
 import { getDb } from './db'
+import { defaultModelConfig } from './model-config'
 
 type ProfileRow = {
   id: string
@@ -47,13 +48,20 @@ export function createProfile(displayName: string): CreateProfileResult {
       outputFolder: OUTPUT_FOLDER,
       createdAt: new Date().toISOString(),
     }
-    // Styles and per-step model settings belong to later stories. Both columns are NOT NULL.
+    // defaultStyleId stays empty until US-15. modelConfig starts from the US-06 versioned defaults.
     database
       .prepare(
         `INSERT INTO profile (id, displayName, outputFolder, defaultStyleId, modelConfig, createdAt)
          VALUES (?, ?, ?, ?, ?, ?)`,
       )
-      .run(profile.id, profile.displayName, profile.outputFolder, '', '{}', profile.createdAt)
+      .run(
+        profile.id,
+        profile.displayName,
+        profile.outputFolder,
+        '',
+        JSON.stringify(defaultModelConfig()),
+        profile.createdAt,
+      )
     return { ok: true as const, profile }
   })()
 }
